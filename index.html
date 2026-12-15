@@ -6,6 +6,35 @@
   <meta name="theme-color" content="#0c0d0c">
   <meta name="description" content="Yusuf Magdy Training — a private coaching system for people who are ready to build undeniable strength, discipline, and confidence.">
   <title>YUSUF MAGDY — TRAINING, BUILT DIFFERENT</title>
+  <link rel="canonical" href="https://att645355.github.io/yusuf-magdy/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Yusuf Magdy">
+
+  <!-- Open Graph / WhatsApp, Facebook, Telegram link previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yusuf Magdy Training">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Yusuf Magdy — Training, built different">
+  <meta property="og:description" content="Online coaching that makes your discipline visible. Personal training plans, nutrition and weekly accountability.">
+  <meta property="og:url" content="https://att645355.github.io/yusuf-magdy/">
+  <meta property="og:image" content="https://att645355.github.io/yusuf-magdy/og-cover.jpg">
+  <meta property="og:image:secure_url" content="https://att645355.github.io/yusuf-magdy/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yusuf Magdy — make your discipline visible">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yusuf Magdy — Training, built different">
+  <meta name="twitter:description" content="Online coaching that makes your discipline visible. Personal training plans, nutrition and weekly accountability.">
+  <meta name="twitter:image" content="https://att645355.github.io/yusuf-magdy/og-cover.jpg">
+  <meta name="twitter:image:alt" content="Yusuf Magdy — make your discipline visible">
+
+  <!-- Icons -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
@@ -715,6 +744,31 @@
       .floating-wa { right: 16px; bottom: 16px; }
       .toast { right: 16px; bottom: 76px; left: 16px; max-width: none; }
     }
+
+    /* social + contact */
+    .nav-social { display: flex; align-items: center; gap: 8px; margin-left: 22px; }
+    .nav-social a {
+      display: grid;
+      width: 34px; height: 34px;
+      place-items: center;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .nav-social a:hover { background: var(--acid); border-color: var(--acid); transform: translateY(-2px); }
+    .footer-social { display: flex; gap: 10px; margin-top: 6px; }
+    .footer-social a {
+      display: grid;
+      width: 36px; height: 36px;
+      place-items: center;
+      border: 1px solid rgba(250,250,247,.22);
+      color: rgba(250,250,247,.75);
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .footer-social a:hover { background: var(--acid); border-color: var(--acid); color: var(--ink); }
+    .footer-phone { display: inline-flex; align-items: center; gap: 9px; direction: ltr; }
+    .floating-wa svg { flex: none; }
+    @media (max-width: 1100px) { .nav-social { display: none; } }
   </style>
 </head>
 <body>
@@ -736,6 +790,10 @@
         <a href="#free-guide">Free PDF</a>
         <a href="#story">Yusuf's story</a>
       </nav>
+      <div class="nav-social">
+        <a href="https://www.instagram.com/yousef_magdy6" target="_blank" rel="noopener me" aria-label="Yusuf Magdy on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="tel:+201033616765" aria-label="Call Yusuf Magdy on +20 103 361 6765" title="+20 103 361 6765"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.4 5.4l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2Z"/></svg></a>
+      </div>
       <a class="button nav-cta" href="#pricing">Join the standard <span class="button-arrow">↗</span></a>
       <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span></button>
     </div>
@@ -1012,13 +1070,19 @@
       </div>
       <div class="footer-links">
         <div class="footer-col"><strong>Explore</strong><a href="#method">The method</a><a href="#programs">Programs</a><a href="#pricing">Memberships</a></div>
-        <div class="footer-col"><strong>Connect</strong><a href="https://wa.me/201033616765" target="_blank" rel="noopener">WhatsApp</a><a href="#join">Start a conversation</a><a href="#top">Back to top ↑</a></div>
+        <div class="footer-col"><strong>Connect</strong><a href="https://wa.me/201033616765" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/yousef_magdy6" target="_blank" rel="noopener me">Instagram</a><a class="footer-phone" href="tel:+201033616765"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.4 5.4l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2Z"/></svg>+20 103 361 6765</a><a href="#join">Start a conversation</a><a href="#top">Back to top ↑</a>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/yousef_magdy6" target="_blank" rel="noopener me" aria-label="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://wa.me/201033616765" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.35-1.4a9.83 9.83 0 0 0 4.69 1.19c5.44 0 9.84-4.4 9.84-9.84C21.88 6.4 17.48 2 12.04 2Zm0 17.94c-1.5 0-2.98-.4-4.27-1.16l-.3-.18-3.17.83.85-3.09-.2-.32a8.1 8.1 0 0 1-1.24-4.3c0-4.5 3.66-8.16 8.16-8.16 4.5 0 8.16 3.66 8.16 8.16 0 4.5-3.66 8.16-8.16 8.16Zm4.48-6.1c-.24-.12-1.45-.72-1.68-.8-.22-.08-.38-.12-.55.12-.16.24-.63.8-.77.96-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.38.1-.5.12-.12.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.81-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.68 2.68 4.08 3.66.57.24 1.02.38 1.37.49.57.18 1.09.16 1.5.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg></a>
+            <a href="tel:+201033616765" aria-label="Call"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.4 5.4l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2Z"/></svg></a>
+          </div>
+        </div>
       </div>
     </div>
     <div class="shell footer-bottom"><span>© 2025 Yusuf Magdy Training</span><span>Built with discipline / Cairo, Egypt</span></div>
   </footer>
 
-  <a class="floating-wa" href="https://wa.me/201033616765?text=Hi%20Yusuf%2C%20I%27m%20ready%20to%20start%20training." target="_blank" rel="noopener" aria-label="Chat with Yusuf Magdy on WhatsApp"><span class="wa-dot"></span> Chat on WhatsApp</a>
+  <a class="floating-wa" href="https://wa.me/201033616765?text=Hi%20Yusuf%2C%20I%27m%20ready%20to%20start%20training." target="_blank" rel="noopener" aria-label="Chat with Yusuf Magdy on WhatsApp"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.35-1.4a9.83 9.83 0 0 0 4.69 1.19c5.44 0 9.84-4.4 9.84-9.84C21.88 6.4 17.48 2 12.04 2Zm0 17.94c-1.5 0-2.98-.4-4.27-1.16l-.3-.18-3.17.83.85-3.09-.2-.32a8.1 8.1 0 0 1-1.24-4.3c0-4.5 3.66-8.16 8.16-8.16 4.5 0 8.16 3.66 8.16 8.16 0 4.5-3.66 8.16-8.16 8.16Zm4.48-6.1c-.24-.12-1.45-.72-1.68-.8-.22-.08-.38-.12-.55.12-.16.24-.63.8-.77.96-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.38.1-.5.12-.12.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.81-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.68 2.68 4.08 3.66.57.24 1.02.38 1.37.49.57.18 1.09.16 1.5.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg> Chat on WhatsApp</a>
   <div class="toast" id="toast" role="status"></div>
 
   <script>
