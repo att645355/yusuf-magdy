@@ -1254,7 +1254,7 @@
     performance: { name: 'Performance', amount: 899, blurb: 'Full system with weekly accountability.' },
     inner: { name: 'Inner Circle', amount: 1499, blurb: 'High-touch coaching, two calls a month.' }
   };
-  var app, auth, db, fs, me = null, prof = null, mem = null, SET = {};
+  var app, auth, db, fs, me = null, prof = null, mem = null, memReady = false, SET = {};
   var S = { plan: 'performance', wallet: null, coupon: null, view: '', tab: 'orders', busy: false };
 
   function $(id) { return document.getElementById(id); }
@@ -1308,7 +1308,8 @@
 
   function loadProfile() {
     db.doc('users/' + me.uid).get().then(function (d) { prof = d.exists ? d.data() : {}; }).catch(function () { prof = {}; });
-    db.doc('members/' + me.uid).onSnapshot(function (d) { mem = d.exists ? d.data() : null; if (S.view === 'account') renderAccount(); });
+    memReady = false;
+    db.doc('members/' + me.uid).onSnapshot(function (d) { mem = d.exists ? d.data() : null; memReady = true; if (S.view === 'account') renderAccount(); });
   }
 
   function route() {
@@ -1488,7 +1489,8 @@
   }
   function renderAccount() {
     if (!me) { renderLogin('#/account'); return; }
-    if (!mem) { shell('<span class="ym-eyebrow">Members</span><h1 class="ym-h1">Loading...</h1>'); return; }
+    if (!memReady) { shell('<span class="ym-eyebrow">Members</span><h1 class="ym-h1">Loading...</h1>'); return; }
+    if (!mem) mem = {};
     var active = memberActive();
     var planName = mem.plan && PLANS[mem.plan] ? PLANS[mem.plan].name : (mem.planName || '-');
     var head = '<span class="ym-eyebrow">My page</span><h1 class="ym-h1">' + esc((prof && prof.name) || (me.email || '').split('@')[0]) + '</h1>' +
