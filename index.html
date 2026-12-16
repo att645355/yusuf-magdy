@@ -621,7 +621,7 @@
     .footer-brand .brand { color: var(--white); }
     .footer-brand .brand-mark { width:56px; height:56px; border-radius:50%; overflow:hidden; padding:0;
       border:2px solid var(--acid); background:#0b0b0b; box-shadow:0 0 0 4px rgba(201,255,26,.10); }
-    .footer-brand .brand-mark img { width:100%; height:100%; object-fit:cover; object-position:50% 28%; display:block; }
+    .footer-brand .brand-mark img { width:100%; height:100%; object-fit:cover; object-position:50% 50%; display:block; }
     .footer-brand .brand { align-items:center; }
     @media(max-width:640px){ .footer-brand .brand-mark { width:52px; height:52px; } }
     .footer-brand p { max-width: 260px; margin: 22px 0 0; font-size: 13px; line-height: 1.6; }
@@ -1205,7 +1205,7 @@
   <footer>
     <div class="shell footer-main">
       <div class="footer-brand">
-        <a class="brand" href="#top"><span class="brand-mark"><img src="images/ym-yusuf.jpg" alt="Yusuf Magdy"></span><span><span class="brand-name">Yusuf Magdy</span><span class="brand-sub">Private Training System</span></span></a>
+        <a class="brand" href="#top"><span class="brand-mark"><img src="images/ym-yusuf-face.jpg" alt="Yusuf Magdy"></span><span><span class="brand-name">Yusuf Magdy</span><span class="brand-sub">Private Training System</span></span></a>
         <p>Training for people who are ready to stop waiting and start building.</p>
       </div>
       <div class="footer-links">
@@ -2014,10 +2014,22 @@
             '<div class="ym-row" style="margin-top:10px"><a class="ym-btn sm" target="_blank" rel="noopener" href="https://wa.me/' + esc(ph.replace(/[^0-9]/g, '').replace(/^0/, '20')) + '?text=' + encodeURIComponent(txt) + '">Send on WhatsApp</a>' +
             '<button class="ym-btn ghost sm" data-ci="' + m.uid + '">Mark sent</button></div></div>';
         }).join('') + '</div>' : '') + '</div>';
+      function memberAvatar(u) {
+        var ph = (u && u.photo) || '';
+        if (ph) return '<img src="' + esc(ph) + '" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;flex:0 0 46px">';
+        var ch = ((u && u.name) || '?').trim().charAt(0).toUpperCase();
+        return '<div style="width:46px;height:46px;border-radius:50%;background:#c8f000;color:#0b0b0b;display:flex;align-items:center;justify-content:center;font:700 18px/1 system-ui,sans-serif;flex:0 0 46px">' + esc(ch) + '</div>';
+      }
       $('ymPane').innerHTML = checkBlock + '<div class="ym-list">' + rows.map(function (m) {
         var late = m.status !== 'active' || (m.paidUntil && m.paidUntil < now);
+        var u = m.user || {};
         return '<div class="ym-item"><div class="ym-row" style="justify-content:space-between"><span class="ym-tag ' + (late ? 'bad' : 'ok') + '">' + (late ? 'overdue' : 'active') + '</span><span class="meta">' + (m.paidUntil ? 'due ' + dshort(m.paidUntil) : '') + '</span></div>' +
-          '<h4 style="margin-top:8px">' + esc(m.planName || m.plan || '') + '</h4><div class="meta">' + esc(m.uid) + '</div>' +
+          '<div class="ym-row" style="gap:12px;align-items:center;margin-top:10px">' + memberAvatar(u) +
+          '<div style="min-width:0"><b style="display:block">' + esc(u.name || 'No name') + '</b>' +
+          '<div class="meta">' + esc(u.phone || 'no phone') + (u.age ? ' \u00b7 ' + esc(String(u.age)) + ' yrs' : '') + '</div>' +
+          '<div class="meta">' + esc(u.email || '') + '</div></div></div>' +
+          '<div class="meta" style="margin-top:8px">subscribed ' + (u.createdAt ? dshort(u.createdAt) : '\u2014') + ' \u00b7 ' + esc(m.uid) + '</div>' +
+          '<h4 style="margin-top:8px">' + esc(m.planName || m.plan || '') + '</h4>' +
           '<div class="ym-row" style="margin-top:12px"><button class="ym-btn sm" data-ext="' + m.uid + '">+30 days</button>' +
           '<button class="ym-btn ghost sm" data-due="' + m.uid + '">Mark overdue</button>' +
           '<a class="ym-btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('Hi, this is Yusuf Magdy Training. Weekly check-in: how is your weight and training going this week? Your page: https://att645355.github.io/yusuf-magdy/#/account') + '">Weekly message</a></div></div>';
