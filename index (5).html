@@ -1,0 +1,2572 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0d0c">
+  <meta name="description" content="Yusuf Magdy Training — a private coaching system for people who are ready to build undeniable strength, discipline, and confidence.">
+  <title>YUSUF MAGDY — TRAINING, BUILT DIFFERENT</title>
+  <link rel="canonical" href="https://att645355.github.io/yusuf-magdy/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Yusuf Magdy">
+
+  <!-- Open Graph / WhatsApp, Facebook, Telegram link previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yusuf Magdy Training">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Yusuf Magdy — Training, built different">
+  <meta property="og:description" content="Online coaching that makes your discipline visible. Personal training plans, nutrition and weekly accountability.">
+  <meta property="og:url" content="https://att645355.github.io/yusuf-magdy/">
+  <meta property="og:image" content="https://att645355.github.io/yusuf-magdy/images/ym-og.jpg">
+  <meta property="og:image:secure_url" content="https://att645355.github.io/yusuf-magdy/images/ym-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yusuf Magdy — make your discipline visible">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yusuf Magdy — Training, built different">
+  <meta name="twitter:description" content="Online coaching that makes your discipline visible. Personal training plans, nutrition and weekly accountability.">
+  <meta name="twitter:image" content="https://att645355.github.io/yusuf-magdy/images/ym-og.jpg">
+  <meta name="twitter:image:alt" content="Yusuf Magdy — make your discipline visible">
+
+  <!-- Icons -->
+  <link rel="icon" href="images/ym-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/ym-icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="images/ym-apple-touch-icon.png">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+      --ink: #0c0d0c;
+      --soft-ink: #171a18;
+      --paper: #f2f0eb;
+      --paper-2: #e4e3dd;
+      --line: rgba(12, 13, 12, .16);
+      --muted: #74766f;
+      --acid: #c9ff1a;
+      --acid-dark: #91be00;
+      --white: #fafaf7;
+      --shadow: 0 30px 100px rgba(0, 0, 0, .2);
+      --sans: 'DM Sans', Arial, sans-serif;
+      --display: 'Space Grotesk', Arial, sans-serif;
+      --mono: 'DM Mono', monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+    body.is-locked { overflow: hidden; }
+    ::selection { background: var(--acid); color: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button { border: 0; cursor: pointer; }
+
+    .topline {
+      position: fixed;
+      z-index: 100;
+      top: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--acid);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+    .shell { width: min(1240px, calc(100% - 64px)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font: 500 10px/1 var(--mono);
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--acid);
+      box-shadow: 0 0 0 5px rgba(201, 255, 26, .15);
+    }
+    .label {
+      color: var(--muted);
+      font: 500 10px/1.3 var(--mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .display {
+      font-family: var(--display);
+      letter-spacing: -.065em;
+      font-weight: 600;
+    }
+    .rule { border-top: 1px solid var(--line); }
+
+    .nav {
+      position: fixed;
+      z-index: 90;
+      top: 3px;
+      right: 0;
+      left: 0;
+      height: 76px;
+      border-bottom: 1px solid rgba(242, 240, 235, .14);
+      color: var(--white);
+      background: rgba(12, 13, 12, .72);
+      backdrop-filter: blur(18px);
+      transition: background .3s ease, color .3s ease, border-color .3s ease;
+    }
+    .nav.scrolled {
+      color: var(--ink);
+      background: rgba(242, 240, 235, .9);
+      border-color: var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: .02em;
+    }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      color: var(--white);
+      background: var(--acid);
+      color: var(--ink);
+      font: 700 12px var(--display);
+    }
+    .brand-name { font: 600 13px var(--display); text-transform: uppercase; }
+    .brand-sub {
+      display: block;
+      margin-top: 3px;
+      color: currentColor;
+      opacity: .6;
+      font: 9px var(--mono);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; align-items: center; gap: 38px; }
+    .nav-links a {
+      position: relative;
+      padding: 10px 0;
+      color: currentColor;
+      font: 500 10px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      opacity: .75;
+      transition: opacity .2s ease;
+    }
+    .nav-links a::after {
+      position: absolute;
+      right: 0;
+      bottom: 2px;
+      left: 0;
+      height: 2px;
+      background: var(--acid);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .25s ease;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      font: 600 10px var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+    }
+    .button:hover { transform: translateY(-3px); }
+    .button-dark { color: var(--white); background: var(--ink); }
+    .button-dark:hover { background: var(--soft-ink); }
+    .button-acid { color: var(--ink); background: var(--acid); }
+    .button-acid:hover { background: #dbff57; }
+    .button-outline { border-color: currentColor; color: currentColor; background: transparent; }
+    .button-outline:hover { color: var(--ink); background: var(--acid); border-color: var(--acid); }
+    .button-arrow { font-size: 15px; line-height: 0; }
+    .nav-cta { min-height: 42px; padding: 0 17px; color: var(--ink); background: var(--acid); }
+    .nav-auth { display: inline-flex; align-items: center; gap: 6px; }
+  .nav-auth .button { font-size: 11px; padding: 7px 10px; }
+  @media (max-width: 640px) { .nav-auth .button { font-size: 10px; padding: 6px 8px; } }
+  .mobile-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid currentColor;
+      color: currentColor;
+      background: transparent;
+    }
+    .mobile-toggle span, .mobile-toggle span::before, .mobile-toggle span::after {
+      display: block;
+      width: 16px;
+      height: 1px;
+      margin: auto;
+      background: currentColor;
+      transition: transform .25s ease;
+    }
+    .mobile-toggle span::before, .mobile-toggle span::after { content: ""; }
+    .mobile-toggle span::before { transform: translateY(-5px); }
+    .mobile-toggle span::after { transform: translateY(4px); }
+    .mobile-toggle.open span { background: transparent; }
+    .mobile-toggle.open span::before { transform: translateY(0) rotate(45deg); }
+    .mobile-toggle.open span::after { transform: translateY(-1px) rotate(-45deg); }
+
+    .hero {
+      position: relative;
+      min-height: 850px;
+      overflow: hidden;
+      color: var(--white);
+      background: var(--ink);
+    }
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      opacity: .15;
+      background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 80px 80px;
+      content: "";
+      mask-image: linear-gradient(90deg, black 0%, transparent 72%);
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      min-height: 850px;
+      padding-top: 79px;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 88px 20px 80px 0;
+    }
+    .hero-kicker { color: var(--acid); }
+    .hero-kicker::before { background: var(--acid); }
+    .hero-title {
+      max-width: 800px;
+      margin: 30px 0 25px -7px;
+      font-size: clamp(68px, 8.7vw, 148px);
+      line-height: .84;
+      text-transform: uppercase;
+    }
+    .hero-title em { color: var(--acid); font-style: normal; }
+    .hero-description {
+      max-width: 420px;
+      margin: 22px 0 36px;
+      color: rgba(250, 250, 247, .6);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .hero-actions .button-dark { color: var(--ink); background: var(--acid); }
+    .hero-actions .button-outline { color: var(--white); border-color: rgba(250,250,247,.3); }
+    .hero-stamp {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 74px;
+      color: rgba(250,250,247,.4);
+      font: 10px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .hero-stamp-line { width: 60px; height: 1px; background: currentColor; }
+    .hero-visual {
+      position: relative;
+      min-height: 100%;
+      background: #101916;
+      overflow: hidden;
+    }
+    .hero-visual::before {
+      position: absolute;
+      right: 11%;
+      bottom: 0;
+      width: 430px;
+      height: 75%;
+      border-radius: 48% 48% 0 0;
+      background: radial-gradient(ellipse at 50% 47%, rgba(178,255,21,.38), rgba(41,79,32,.3) 39%, transparent 67%);
+      content: "";
+      filter: blur(6px);
+    }
+    .hero-visual::after {
+      position: absolute;
+      top: 120px;
+      right: 11%;
+      width: 240px;
+      height: 240px;
+      border: 1px solid rgba(201,255,26,.65);
+      content: "";
+      transform: rotate(45deg);
+      clip-path: polygon(0 0, 100% 0, 100% 64%, 62% 64%, 62% 100%, 0 100%);
+    }
+    .hero-image {
+      position: absolute;
+      z-index: 2;
+      right: -4%;
+      bottom: 0;
+      width: 92%;
+      max-width: 660px;
+      height: 90%;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: saturate(.9) contrast(1.05);
+      animation: heroRise 1.1s .2s both cubic-bezier(.2,.8,.2,1);
+    }
+    @keyframes heroRise { from { opacity: 0; transform: translateY(35px) scale(1.03); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .hero-number {
+      position: absolute;
+      z-index: 3;
+      right: 22px;
+      bottom: 22px;
+      color: rgba(250,250,247,.4);
+      font: 10px var(--mono);
+      letter-spacing: .12em;
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+    }
+    .hero-side-note {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      left: 24px;
+      color: var(--acid);
+      font: 10px var(--mono);
+      letter-spacing: .14em;
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      transform: rotate(180deg);
+    }
+
+    .ticker {
+      display: flex;
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--acid);
+      border-bottom: 1px solid var(--ink);
+    }
+    .ticker-track {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      min-width: max-content;
+      padding: 16px 0;
+      animation: ticker 26s linear infinite;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 32px;
+      padding-right: 32px;
+      font: 600 11px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .ticker-item::after { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); content: ""; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    .section { padding: 150px 0; }
+    .section-dark { color: var(--white); background: var(--ink); }
+    .section-heading {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 72px;
+    }
+    .section-heading h2 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(48px, 6.6vw, 96px);
+      line-height: .9;
+      text-transform: uppercase;
+    }
+    .section-heading h2 .accent { color: var(--acid); }
+    .section-heading p {
+      max-width: 405px;
+      margin: 0 0 7px auto;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .section-dark .section-heading p { color: rgba(250,250,247,.52); }
+
+    .manifesto {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 70px;
+      align-items: end;
+    }
+    .manifesto-quote {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(35px, 4.7vw, 70px);
+      line-height: .98;
+      text-transform: uppercase;
+    }
+    .manifesto-quote span { color: var(--acid-dark); }
+    .manifesto-side { padding-bottom: 10px; }
+    .manifesto-side p { max-width: 310px; margin: 0 0 30px; color: var(--muted); line-height: 1.7; }
+    .manifesto-micro { display: flex; justify-content: space-between; padding-top: 17px; border-top: 1px solid var(--line); }
+    .manifesto-micro strong { font: 600 26px var(--display); }
+
+    .protocol-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(250,250,247,.18);
+      border: 1px solid rgba(250,250,247,.18);
+    }
+    .protocol-card {
+      min-height: 290px;
+      padding: 30px;
+      background: var(--ink);
+      transition: background .3s ease, color .3s ease, transform .3s ease;
+    }
+    .protocol-card:hover { color: var(--ink); background: var(--acid); transform: translateY(-9px); }
+    .protocol-index { display: flex; justify-content: space-between; color: var(--acid); font: 11px var(--mono); }
+    .protocol-card:hover .protocol-index { color: var(--ink); }
+    .protocol-card h3 { max-width: 240px; margin: 64px 0 17px; font: 600 25px/1 var(--display); letter-spacing: -.05em; text-transform: uppercase; }
+    .protocol-card p { max-width: 280px; margin: 0; color: rgba(250,250,247,.54); font-size: 14px; line-height: 1.6; }
+    .protocol-card:hover p { color: rgba(12,13,12,.68); }
+
+    .programs { background: var(--paper-2); }
+    .program-tabs { display: flex; gap: 8px; margin: -30px 0 38px; }
+    .program-tab {
+      padding: 12px 17px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: transparent;
+      font: 500 10px var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: all .2s ease;
+    }
+    .program-tab.active, .program-tab:hover { color: var(--ink); background: var(--acid); border-color: var(--acid); }
+    .program-panels { position: relative; }
+    .program-panel {
+      display: none;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 48px;
+      align-items: stretch;
+      animation: fadePanel .45s ease both;
+    }
+    .program-panel.active { display: grid; }
+    @keyframes fadePanel { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .program-visual {
+      position: relative;
+      min-height: 420px;
+      padding: 28px;
+      overflow: hidden;
+      color: var(--white);
+      background: var(--ink);
+    }
+    .program-visual::before { position: absolute; right: -90px; bottom: -120px; width: 400px; height: 400px; border: 1px solid var(--acid); border-radius: 50%; content: ""; box-shadow: 0 0 0 36px rgba(201,255,26,.06), 0 0 0 72px rgba(201,255,26,.04); }
+    .program-visual::after { position: absolute; top: 70px; left: 48px; width: 110px; height: 110px; border: 1px solid var(--acid); content: ""; transform: rotate(45deg); }
+    .program-no { position: relative; z-index: 1; color: var(--acid); font: 11px var(--mono); }
+    .program-visual h3 { position: absolute; z-index: 1; right: 30px; bottom: 50px; max-width: 300px; margin: 0; font-size: clamp(38px, 5vw, 68px); line-height: .85; text-align: right; text-transform: uppercase; }
+    .program-label { position: absolute; z-index: 1; bottom: 30px; left: 30px; color: rgba(250,250,247,.5); font: 10px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .program-info { display: flex; flex-direction: column; justify-content: center; padding: 30px 0; }
+    .program-info h3 { max-width: 520px; margin: 0 0 20px; font-size: clamp(36px, 4.8vw, 64px); line-height: .9; text-transform: uppercase; }
+    .program-info > p { max-width: 495px; margin: 0 0 30px; color: var(--muted); line-height: 1.7; }
+    .program-meta { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 520px; margin: 0 0 34px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .program-meta div { padding: 15px 12px 15px 0; border-right: 1px solid var(--line); }
+    .program-meta div:last-child { border: 0; padding-left: 12px; }
+    .program-meta strong { display: block; margin-bottom: 7px; font: 600 20px var(--display); }
+    .program-meta span { color: var(--muted); font: 9px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+    .program-includes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 25px; max-width: 520px; margin: 0 0 33px; padding: 0; list-style: none; }
+    .program-includes li { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+    .program-includes li::before { width: 5px; height: 5px; background: var(--acid-dark); content: ""; }
+
+    .pricing { position: relative; background: var(--ink); }
+    .pricing .section-heading h2 { color: var(--white); }
+    .pricing .section-heading h2 .accent { color: var(--acid); }
+    .pricing .section-heading p { color: rgba(250,250,247,.5); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 570px;
+      padding: 32px;
+      border: 1px solid rgba(250,250,247,.18);
+      color: var(--white);
+      background: #141614;
+      transition: transform .35s ease, border-color .35s ease, background .35s ease;
+    }
+    .price-card:hover { border-color: rgba(201,255,26,.75); transform: translateY(-10px); }
+    .price-card.featured { color: var(--ink); background: var(--acid); border-color: var(--acid); }
+    .price-badge { display: inline-flex; align-self: flex-start; padding: 7px 10px; color: var(--ink); background: var(--acid); font: 500 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .price-card.featured .price-badge { background: var(--ink); color: var(--acid); }
+    .price-card h3 { margin: 36px 0 13px; font-size: 29px; text-transform: uppercase; }
+    .price-card > p { min-height: 48px; margin: 0; color: rgba(250,250,247,.53); font-size: 13px; line-height: 1.6; }
+    .price-card.featured > p { color: rgba(12,13,12,.68); }
+    .price { display: flex; align-items: baseline; gap: 7px; margin: 30px 0; padding-bottom: 27px; border-bottom: 1px solid rgba(250,250,247,.17); }
+    .price-card.featured .price { border-color: rgba(12,13,12,.2); }
+    .price strong { font: 600 49px var(--display); letter-spacing: -.08em; }
+    .price span { font: 10px var(--mono); opacity: .58; }
+    .price-features { display: grid; gap: 14px; padding: 0; margin: 0 0 30px; list-style: none; }
+    .price-features li { display: flex; gap: 11px; color: rgba(250,250,247,.63); font-size: 13px; }
+    .price-card.featured .price-features li { color: rgba(12,13,12,.72); }
+    .price-features li::before { content: "—"; color: var(--acid); font-weight: 700; }
+    .price-card.featured .price-features li::before { color: var(--ink); }
+    .price-card .button { margin-top: auto; width: 100%; }
+    .price-card:not(.featured) .button-outline { color: var(--white); border-color: rgba(250,250,247,.3); }
+    .price-card:not(.featured) .button-outline:hover { color: var(--ink); border-color: var(--acid); }
+    .pricing-note { margin: 30px 0 0; color: rgba(250,250,247,.4); font: 10px var(--mono); letter-spacing: .04em; }
+
+    .free-guide { color: var(--white); background: #202820; }
+    .free-guide-inner { display: grid; grid-template-columns: 1fr .9fr; gap: 90px; align-items: center; }
+    .free-guide h2 { max-width: 620px; margin: 24px 0; font-size: clamp(47px, 6vw, 82px); line-height: .88; text-transform: uppercase; }
+    .free-guide h2 span { color: var(--acid); }
+    .free-guide-copy p { max-width: 410px; margin: 0 0 30px; color: rgba(250,250,247,.62); line-height: 1.65; }
+    .guide-card { position: relative; min-height: 390px; padding: 28px; overflow: hidden; border: 1px solid rgba(201,255,26,.45); background: #101510; }
+    .guide-card::before { position: absolute; right: -80px; bottom: -125px; width: 360px; height: 360px; border: 1px solid rgba(201,255,26,.55); border-radius: 50%; content: ""; }
+    .guide-card img { position: absolute; right: -2%; bottom: 0; z-index: 1; width: 57%; height: 95%; object-fit: contain; object-position: bottom center; filter: saturate(.86); }
+    .guide-card-top { position: relative; z-index: 2; display: flex; justify-content: space-between; color: var(--acid); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .guide-card-title { position: absolute; z-index: 2; bottom: 25px; left: 28px; max-width: 230px; margin: 0; font: 600 39px/.86 var(--display); letter-spacing: -.06em; text-transform: uppercase; }
+    .guide-card-title span { color: var(--acid); }
+    .free-guide .button { color: var(--ink); background: var(--acid); }
+    .free-guide .button:hover { background: var(--white); }
+
+    .proof { background: var(--paper); }
+    .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 62px; background: var(--line); border: 1px solid var(--line); }
+    .proof-card { min-height: 275px; padding: 28px; background: var(--paper); }
+    .proof-card blockquote { margin: 70px 0 30px; font: 500 20px/1.2 var(--display); letter-spacing: -.04em; }
+    .proof-card blockquote::before { display: block; margin-bottom: 17px; color: var(--acid-dark); content: "“"; font: 700 42px/0 var(--display); }
+    .proof-person { display: flex; align-items: center; gap: 9px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
+    .proof-person::before { width: 22px; height: 1px; background: var(--acid-dark); content: ""; }
+
+    .story { color: var(--white); background: #151a17; }
+    .story-inner { display: grid; grid-template-columns: .7fr 1.3fr; gap: 100px; align-items: center; }
+    .story-portrait { position: relative; min-height: 590px; overflow: hidden; background: #202c24; }
+    .story-portrait::before { position: absolute; right: 10%; bottom: -30px; width: 82%; height: 90%; border: 1px solid var(--acid); border-radius: 50% 50% 0 0; content: ""; }
+    .story-portrait img { position: absolute; right: -13%; bottom: -2%; width: 125%; height: 105%; object-fit: contain; object-position: bottom center; filter: saturate(.8); }
+    .story-copy .eyebrow { color: var(--acid); }
+    .story-copy h2 { max-width: 670px; margin: 27px 0; font-size: clamp(46px, 6.3vw, 90px); line-height: .88; text-transform: uppercase; }
+    .story-copy h2 span { color: var(--acid); }
+    .story-copy p { max-width: 515px; color: rgba(250,250,247,.57); font-size: 15px; line-height: 1.75; }
+    .story-signature { display: flex; align-items: center; gap: 16px; margin-top: 38px; color: var(--acid); font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .signature-line { width: 46px; height: 1px; background: var(--acid); }
+
+    .faq { background: var(--paper-2); }
+    .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 100px; }
+    .faq-intro h2 { max-width: 400px; margin: 26px 0; font-size: clamp(44px, 5vw, 73px); line-height: .9; text-transform: uppercase; }
+    .faq-intro p { max-width: 300px; color: var(--muted); line-height: 1.7; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      padding: 24px 0;
+      color: var(--ink);
+      background: transparent;
+      text-align: left;
+      font: 600 17px var(--display);
+      letter-spacing: -.03em;
+    }
+    .faq-symbol { color: var(--acid-dark); font: 24px var(--display); transition: transform .3s ease; }
+    .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+    .faq-answer > div { overflow: hidden; }
+    .faq-answer p { max-width: 600px; margin: 0; padding: 0 70px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .faq-item.open .faq-answer { grid-template-rows: 1fr; }
+    .faq-item.open .faq-answer p { padding-bottom: 24px; }
+    .faq-item.open .faq-symbol { transform: rotate(45deg); }
+
+    .join {
+      position: relative;
+      overflow: hidden;
+      padding: 125px 0;
+      color: var(--ink);
+      background: var(--acid);
+    }
+    .join::before, .join::after { position: absolute; border: 1px solid rgba(12,13,12,.25); border-radius: 50%; content: ""; }
+    .join::before { top: -220px; right: -100px; width: 570px; height: 570px; }
+    .join::after { right: 20px; bottom: -320px; width: 570px; height: 570px; }
+    .join-content { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 80px; align-items: end; }
+    .join h2 { max-width: 770px; margin: 25px 0 0; font-size: clamp(58px, 8.5vw, 120px); line-height: .8; text-transform: uppercase; }
+    .join-form { display: grid; gap: 10px; }
+    .join-form p { max-width: 330px; margin: 0 0 12px; color: rgba(12,13,12,.65); font-size: 14px; line-height: 1.6; }
+    .join-input { width: 100%; padding: 16px 0; border: 0; border-bottom: 1px solid rgba(12,13,12,.45); outline: 0; color: var(--ink); background: transparent; }
+    .join-input::placeholder { color: rgba(12,13,12,.54); }
+    .join-form .button { margin-top: 10px; }
+    .join-confirmation { display: none; padding: 16px; color: var(--ink); background: rgba(250,250,247,.55); font: 11px var(--mono); line-height: 1.5; }
+    .join-confirmation.show { display: block; }
+
+    footer { color: rgba(250,250,247,.55); background: var(--ink); }
+    .footer-main { display: flex; justify-content: space-between; gap: 40px; padding: 65px 0; }
+    .footer-brand .brand { color: var(--white); }
+    .footer-brand .brand-mark { width:56px; height:56px; border-radius:50%; overflow:hidden; padding:0;
+      border:2px solid var(--acid); background:#0b0b0b; box-shadow:0 0 0 4px rgba(201,255,26,.10); }
+    .footer-brand .brand-mark img { width:100%; height:100%; object-fit:cover; object-position:50% 28%; display:block; }
+    .footer-brand .brand { align-items:center; }
+    @media(max-width:640px){ .footer-brand .brand-mark { width:52px; height:52px; } }
+    .footer-brand p { max-width: 260px; margin: 22px 0 0; font-size: 13px; line-height: 1.6; }
+    .footer-links { display: flex; gap: 55px; }
+    .footer-col strong { display: block; margin-bottom: 18px; color: var(--acid); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .footer-col a { display: block; margin: 12px 0; color: rgba(250,250,247,.65); font-size: 13px; transition: color .2s ease; }
+    .footer-col a:hover { color: var(--acid); }
+    .footer-bottom { display: flex; justify-content: space-between; padding: 18px 0; border-top: 1px solid rgba(250,250,247,.17); color: rgba(250,250,247,.34); font: 9px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+
+    .floating-wa {
+      position: fixed;
+      z-index: 80;
+      right: 24px;
+      bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 17px;
+      color: var(--ink);
+      background: var(--acid);
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      font: 600 10px var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: transform .25s ease, background .25s ease;
+    }
+    .floating-wa:hover { background: var(--white); transform: translateY(-5px); }
+    .wa-dot { width: 7px; height: 7px; border-radius: 50%; background: #1daa61; }
+    .toast {
+      position: fixed;
+      z-index: 120;
+      right: 24px;
+      bottom: 88px;
+      max-width: 330px;
+      padding: 16px 19px;
+      color: var(--white);
+      background: var(--soft-ink);
+      border-left: 3px solid var(--acid);
+      box-shadow: var(--shadow);
+      font: 11px/1.5 var(--mono);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(15px);
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .shell { width: min(100% - 40px, 680px); }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .mobile-toggle { display: block; }
+      .nav.menu-open { background: rgba(12,13,12,.98); color: var(--white); }
+      .nav.menu-open .nav-links {
+        position: absolute;
+        top: 76px;
+        right: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 19px 20px 28px;
+        background: rgba(12,13,12,.98);
+        border-bottom: 1px solid rgba(250,250,247,.18);
+      }
+      .nav.menu-open .nav-links a { width: 100%; padding: 17px 0; border-bottom: 1px solid rgba(250,250,247,.1); }
+      .hero { min-height: 0; }
+      .hero-inner { display: flex; flex-direction: column; min-height: 0; padding-top: 79px; }
+      .hero-copy { min-height: 620px; padding: 90px 0 65px; }
+      .hero-title { font-size: clamp(57px, 14vw, 96px); }
+      .hero-description { max-width: 360px; }
+      .hero-visual { min-height: 570px; }
+      .hero-image { right: 0; width: 100%; height: 100%; }
+      .section { padding: 95px 0; }
+      .section-heading { display: block; margin-bottom: 52px; }
+      .section-heading h2 { margin: 25px 0 22px; }
+      .section-heading p { margin: 0; }
+      .manifesto, .story-inner, .faq-layout, .join-content, .free-guide-inner { grid-template-columns: 1fr; gap: 48px; }
+      .manifesto-side { padding: 0; }
+      .protocol-grid, .pricing-grid, .proof-grid { grid-template-columns: 1fr; }
+      .protocol-card { min-height: 230px; }
+      .protocol-card h3 { margin-top: 52px; }
+      .program-panel, .program-panel.active { grid-template-columns: 1fr; gap: 30px; }
+      .program-visual { min-height: 350px; }
+      .program-info { padding: 0; }
+      .story-portrait { min-height: 500px; max-width: 460px; }
+      .guide-card { min-height: 440px; max-width: 520px; }
+      .faq-answer p { padding-right: 0; }
+      .join-content { gap: 40px; }
+      .footer-main { display: block; }
+      .footer-links { margin-top: 50px; gap: 30px; }
+    }
+    @media (max-width: 520px) {
+      .shell { width: calc(100% - 32px); }
+      .brand-name { font-size: 12px; }
+      .hero-copy { min-height: 580px; padding-top: 80px; }
+      .hero-title { margin-top: 26px; font-size: clamp(52px, 16vw, 79px); }
+      .hero-description { font-size: 14px; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .hero-stamp { margin-top: 45px; }
+      .hero-visual { min-height: 480px; }
+      .hero-visual::after { top: 52px; right: 6%; width: 160px; height: 160px; }
+      .section { padding: 78px 0; }
+      .section-heading h2 { font-size: 49px; }
+      .manifesto-quote { font-size: 38px; }
+      .program-tabs { overflow-x: auto; margin-top: -14px; padding-bottom: 5px; }
+      .program-tab { white-space: nowrap; }
+      .program-meta { gap: 0; }
+      .program-meta strong { font-size: 17px; }
+      .program-includes { grid-template-columns: 1fr; }
+      .price-card { min-height: 0; padding: 25px; }
+      .price-card h3 { margin-top: 25px; }
+      .proof-card { min-height: 235px; }
+      .proof-card blockquote { margin-top: 50px; }
+      .story-portrait { min-height: 420px; }
+      .guide-card { min-height: 340px; }
+      .guide-card img { width: 62%; }
+      .story-copy h2, .faq-intro h2 { font-size: 50px; }
+      .faq-question { gap: 18px; font-size: 15px; }
+      .join { padding: 85px 0; }
+      .join h2 { font-size: 62px; }
+      .footer-links { flex-wrap: wrap; }
+      .footer-bottom { display: block; line-height: 2; }
+      .floating-wa { right: 16px; bottom: 16px; }
+      .toast { right: 16px; bottom: 76px; left: 16px; max-width: none; }
+    }
+
+    /* social + contact */
+    .nav-social { display: flex; align-items: center; gap: 8px; margin-left: 22px; }
+    .nav-social a {
+      display: grid;
+      width: 34px; height: 34px;
+      place-items: center;
+      border: 1px solid currentColor;
+      color: inherit;
+      opacity: .55;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .nav-social a:hover { opacity: 1; transform: translateY(-2px); }
+    .footer-social { display: flex; gap: 10px; margin-top: 6px; }
+    .footer-social a {
+      display: grid;
+      width: 36px; height: 36px;
+      place-items: center;
+      border: 1px solid rgba(250,250,247,.22);
+      color: rgba(250,250,247,.75);
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .footer-social a:hover { background: var(--acid); border-color: var(--acid); color: var(--ink); }
+    .footer-phone { display: inline-flex; align-items: center; gap: 9px; direction: ltr; }
+    .floating-wa svg { flex: none; }
+    @media (max-width: 1100px) { .nav-social { display: none; } }
+    .free-stuff { background: var(--ink); color: var(--white); }
+    .free-stuff .eyebrow { color: var(--acid); }
+    .free-stuff h2 { color: var(--white); }
+    .free-stuff .section-heading p { color: rgba(250,250,247,.6); }
+    .fs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .fs-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 210px; padding: 26px; border: 1px solid rgba(250,250,247,.18); background: rgba(250,250,247,.04); transition: border-color .2s ease, transform .2s ease; }
+    .fs-card:hover { border-color: var(--acid); transform: translateY(-3px); }
+    .fs-card .fs-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .fs-card .fs-tag { font: 600 9px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acid); }
+    .fs-card h3 { margin: 16px 0 6px; font: 700 24px/1.1 var(--display); letter-spacing: -.02em; }
+    .fs-card p { margin: 0 0 18px; color: rgba(250,250,247,.55); font-size: 13px; }
+    .fs-card .fs-dl { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--acid); color: var(--ink); font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; align-self: flex-start; }
+    .ym-google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px; margin-bottom: 16px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: 600 12px var(--sans); cursor: pointer; }
+    .ym-google:hover { border-color: var(--ink); }
+    .ym-or { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; color: var(--muted); font: 500 9px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .ym-or i { flex: 1; height: 1px; background: var(--line); }
+    .nav-signin { padding: 12px 18px; font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .ym-w img { border-radius: 11px; background: #fff; object-fit: cover; box-shadow: 0 1px 4px rgba(0,0,0,.14); }
+    .ym-w { align-items: center; text-align: center; }
+    /* ===== YM app (checkout, account, admin) ===== */
+    .ym-app{position:fixed;inset:0;z-index:200;background:var(--paper);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .ym-app[hidden]{display:none}
+    body.ym-lock{overflow:hidden}
+    .ym-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:18px;padding:14px 22px;background:rgba(12,13,12,.96);color:var(--white)}
+    .ym-top .ym-logo{display:grid;width:34px;height:34px;place-items:center;background:var(--acid);color:var(--ink);font:700 12px var(--display)}
+    .ym-top .ym-name{font:600 12px var(--display);text-transform:uppercase;letter-spacing:.08em}
+    .ym-top .ym-sp{flex:1}
+    .ym-top a,.ym-top button{color:inherit;background:none;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.8;padding:8px 0;border:0;cursor:pointer;white-space:nowrap}
+    @media(max-width:520px){.ym-top{gap:12px;padding:12px 14px}.ym-top .ym-name{display:none}.ym-top a,.ym-top button{font-size:9px}}
+    .ym-top a:hover,.ym-top button:hover{opacity:1}
+    .ym-wrap{max-width:1080px;margin:0 auto;padding:34px 22px 80px}
+    .ym-wrap.narrow{max-width:560px}
+    .ym-eyebrow{display:block;margin-bottom:10px;color:var(--muted);font:500 10px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+    .ym-h1{font:700 clamp(30px,5vw,46px)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 10px}
+    .ym-h2{font:700 20px var(--display);margin:34px 0 12px}
+    .ym-sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 22px;max-width:56ch}
+    .ym-card{background:var(--white);border:1px solid var(--line);padding:22px;margin-bottom:16px}
+    .ym-card.dark{background:var(--ink);color:var(--white);border-color:rgba(255,255,255,.12)}
+    .ym-grid{display:grid;gap:16px}
+    @media(min-width:820px){.ym-grid.two{grid-template-columns:1.05fr .95fr;align-items:start}}
+    .ym-field{margin-bottom:14px}
+    .ym-field label{display:block;margin-bottom:7px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .ym-input,.ym-select,.ym-area{width:100%;padding:13px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:400 14px var(--sans);outline:none}
+    .ym-input:focus,.ym-select:focus,.ym-area:focus{border-color:var(--ink)}
+    .ym-area{min-height:110px;resize:vertical}
+    .ym-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px 20px;background:var(--acid);color:var(--ink);font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;border:0;cursor:pointer}
+    .ym-btn:hover{opacity:.92}
+    .ym-btn:disabled{opacity:.45;cursor:not-allowed}
+    .ym-btn.ghost{background:transparent;border:1px solid var(--line);color:inherit}
+    .ym-btn.dark{background:var(--ink);color:var(--white)}
+    .ym-btn.sm{width:auto;padding:9px 14px;font-size:9px}
+    .ym-btn.danger{background:#ff3b30;color:#fff}
+    .ym-row{display:flex;gap:10px;flex-wrap:wrap}
+    .ym-price{display:flex;align-items:baseline;gap:8px;margin:6px 0 16px}
+    .ym-price b{font:700 40px var(--display);letter-spacing:-.03em}
+    .ym-price span{font:500 10px var(--mono);color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+    .ym-plan{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;color:inherit}
+    .ym-plan:last-child{border-bottom:0}
+    .ym-plan b{font:600 15px var(--display)}
+    .ym-plan small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+    .ym-plan .amt{font:700 16px var(--display);white-space:nowrap}
+    .ym-plan.sel{background:var(--paper-2)}
+    .ym-wallets{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0 18px}
+    .ym-w{display:flex;flex-direction:column;gap:7px;align-items:flex-start;padding:13px;border:1px solid var(--line);background:var(--paper);cursor:pointer;text-align:left}
+    .ym-w i{display:block;width:100%;height:5px;border-radius:3px}
+    .ym-w b{font:600 11px var(--mono);letter-spacing:.04em}
+    .ym-w.sel{border-color:var(--ink);background:var(--white);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+    .ym-note{padding:14px;border-left:3px solid var(--acid);background:var(--paper-2);font-size:13px;line-height:1.6;margin:14px 0}
+    .ym-note.warn{border-color:#ff9500}
+    .ym-note.err{border-color:#ff3b30}
+    .ym-copy{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:14px;background:var(--ink);color:var(--acid);font:600 16px var(--mono);letter-spacing:.06em;direction:ltr}
+    .ym-copy button{background:var(--acid);color:var(--ink);padding:7px 10px;font:600 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:0;cursor:pointer}
+    .ym-tag{display:inline-block;padding:4px 9px;font:600 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--paper-2);color:var(--muted)}
+    .ym-tag.ok{background:var(--acid);color:var(--ink)}
+    .ym-tag.pend{background:#ffe9c2;color:#8a5b00}
+    .ym-tag.bad{background:#ffd9d6;color:#a1140b}
+    .ym-list{display:grid;gap:12px}
+    .ym-item{padding:16px;border:1px solid var(--line);background:var(--white)}
+    .ym-item h4{margin:0 0 4px;font:600 15px var(--display)}
+    .ym-item p{margin:6px 0 0;font-size:13px;line-height:1.6;color:#33352f;white-space:pre-wrap}
+    .ym-item .meta{color:var(--muted);font:500 9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .ym-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+    .ym-tabs button{padding:9px 14px;background:var(--paper-2);font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:0;cursor:pointer}
+    .ym-tabs button.on{background:var(--ink);color:var(--acid)}
+    .ym-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+    .ym-kpi{padding:16px;background:var(--ink);color:var(--white)}
+    .ym-kpi b{display:block;font:700 28px var(--display);letter-spacing:-.02em}
+    .ym-kpi span{font:500 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(250,250,247,.55)}
+    .ym-table{width:100%;border-collapse:collapse;font-size:13px}
+    .ym-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font:500 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .ym-table td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+    .ym-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:400;padding:13px 20px;background:var(--ink);color:var(--acid);font:600 11px var(--mono);letter-spacing:.08em;opacity:0;pointer-events:none;transition:.25s ease}
+    .ym-toast.on{opacity:1;transform:translate(-50%,0)}
+    .ym-lockbox{max-width:520px;margin:40px auto;padding:30px;border:2px solid var(--ink);text-align:center}
+  
+  .lang-btn{font:inherit;font-size:11px;font-weight:600;letter-spacing:.14em;padding:8px 11px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;line-height:1;border-radius:2px}
+  .lang-btn:hover{opacity:.7}
+  .ym-lang{font:inherit;font-size:10px;letter-spacing:.1em;padding:6px 9px;border:1px solid rgba(12,13,12,.3);background:transparent;cursor:pointer}
+  html[dir="rtl"] body, html[dir="rtl"] .display, html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4, html[dir="rtl"] p, html[dir="rtl"] a, html[dir="rtl"] button, html[dir="rtl"] span, html[dir="rtl"] label, html[dir="rtl"] li, html[dir="rtl"] input, html[dir="rtl"] textarea, html[dir="rtl"] .hero-title, html[dir="rtl"] .eyebrow{font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif !important}
+  html[dir="rtl"] input[type="email"], html[dir="rtl"] input[type="password"], html[dir="rtl"] input[type="tel"], html[dir="rtl"] input[type="url"], html[dir="rtl"] input[type="number"]{direction:ltr;text-align:right}
+  html[dir="rtl"] *{letter-spacing:normal !important}
+  html[dir="rtl"] .nav-links,html[dir="rtl"] .nav-inner{direction:rtl}
+  html[dir="rtl"] .ym-plans{direction:rtl}
+  .ym-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 10px}
+  .ym-plan{border:2px solid var(--ink);padding:22px;text-align:center;background:#fff}
+  .ym-plan .ym-h2{margin:0 0 8px}
+  .ym-plan .ym-price{font-size:30px;font-weight:700;margin:14px 0 6px}
+  .ym-plan .ym-price span{font-size:11px;font-weight:500;opacity:.6}
+  .ym-plan .ym-btn{margin-top:12px;width:100%}
+  @media(max-width:820px){.ym-plans{grid-template-columns:1fr}}
+
+  .fs-price{font:600 11px var(--mono);letter-spacing:.08em;color:var(--acid)}
+  .fs-price s{opacity:.45;margin-inline-end:6px}
+  .ym-calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ym-calc-grid .full{grid-column:1/-1}
+  .ym-calc-res{margin-top:18px;border:2px solid var(--ink);padding:18px;background:#fff}
+  .ym-calc-res .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed rgba(12,13,12,.15);font-size:13px}
+  .ym-calc-res .row b{font-weight:700}
+  @media(max-width:640px){.ym-calc-grid{grid-template-columns:1fr}}
+  html[dir="rtl"] .floating-wa{right:auto;left:18px}
+  html[dir="rtl"] .section-heading h2{line-height:1.22}
+  html[dir="rtl"] .section-heading p{margin-top:10px}
+
+  }
+</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="topline" id="topline"></div>
+
+  <header class="nav" id="nav">
+    <div class="shell nav-inner">
+      <a class="button nav-signin" href="#/login" id="navSignIn">Sign in</a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#method">The method</a>
+        <a href="#programs">Programs</a>
+        <a href="#pricing">Memberships</a>
+        <a href="#free-stuff">Free</a>
+        <a href="#story">Yusuf's story</a>
+      </nav>
+      <div class="nav-social">
+        <a href="https://www.instagram.com/yousef_magdy6" target="_blank" rel="noopener me" aria-label="Yusuf Magdy on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="tel:+201033616765" aria-label="Call Yusuf Magdy on +20 103 361 6765" title="+20 103 361 6765"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.4 5.4l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2Z"/></svg></a>
+      </div>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">AR</button>
+      <a class="button nav-cta" href="#pricing">Join the standard <span class="button-arrow">↗</span></a>
+      <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow hero-kicker reveal">Online coaching / Cairo to everywhere</span>
+          <h1 class="display hero-title reveal">Make your<br><em>discipline</em><br>visible.</h1>
+          <p class="hero-description reveal">A clear online system to build strength, discipline, and visible progress.</p>
+          <div class="hero-actions reveal">
+            <a class="button button-dark" href="#pricing">Start training <span class="button-arrow">→</span></a>
+            <a class="button button-outline" href="#method"><span class="button-arrow">▷</span> See the method</a>
+          </div>
+          <div class="hero-stamp reveal"><span class="hero-stamp-line"></span> Built for the committed / 01—365</div>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-image" src="images/IMG_magdy.PNG" alt="Yusuf Magdy, online fitness coach">
+          <span class="hero-side-note">No shortcuts / only standards</span>
+          <span class="hero-number">Y.M. / 2025</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Training principles">
+      <div class="ticker-track">
+        <span class="ticker-item">Strength that shows</span><span class="ticker-item">Discipline over mood</span><span class="ticker-item">The Yusuf Magdy method</span><span class="ticker-item">Built, not wished for</span>
+        <span class="ticker-item">Strength that shows</span><span class="ticker-item">Discipline over mood</span><span class="ticker-item">The Yusuf Magdy method</span><span class="ticker-item">Built, not wished for</span>
+      </div>
+    </div>
+
+    <section class="section" id="method">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <span class="eyebrow">01 / The philosophy</span>
+          <div>
+            <h2 class="display">Your body is the <span class="accent">receipt.</span></h2>
+            <p>Training, food, recovery, and mindset moving in one direction.</p>
+          </div>
+        </div>
+        <div class="manifesto reveal">
+          <p class="display manifesto-quote">Less guessing. <span>More progress.</span></p>
+          <div class="manifesto-side">
+            <p>A repeatable system. Clear sessions. Weekly targets. Real accountability.</p>
+            <div class="manifesto-micro"><strong>03</strong><span class="label">Pillars that move<br>everything forward</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" aria-labelledby="protocol-title">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <span class="eyebrow">02 / The system</span>
+          <div>
+            <h2 class="display" id="protocol-title">Simple to <span class="accent">start.</span><br>Hard to fake.</h2>
+            <p>Clear training, honest feedback, better results.</p>
+          </div>
+        </div>
+        <div class="protocol-grid">
+          <article class="protocol-card reveal">
+            <div class="protocol-index"><span>01</span><span>Body</span></div>
+            <h3 class="display">Train with intent.</h3>
+            <p>Structured sessions that make your effort count, whether you train at home or in a fully equipped gym.</p>
+          </article>
+          <article class="protocol-card reveal">
+            <div class="protocol-index"><span>02</span><span>Fuel</span></div>
+            <h3 class="display">Eat like results matter.</h3>
+            <p>Flexible nutrition built around your actual life, your goal, and the food you will keep eating after week one.</p>
+          </article>
+          <article class="protocol-card reveal">
+            <div class="protocol-index"><span>03</span><span>Mind</span></div>
+            <h3 class="display">Become consistent.</h3>
+            <p>Weekly accountability that closes the gap between what you know and what you actually do.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section programs" id="programs">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <span class="eyebrow">03 / The programs</span>
+          <div>
+            <h2 class="display">Choose your <span class="accent">next level.</span></h2>
+            <p>Every program is designed around a different starting point. Pick the one that matches the standard you are ready to hold.</p>
+          </div>
+        </div>
+        <div class="program-tabs" role="tablist" aria-label="Training programs">
+          <button class="program-tab active" type="button" role="tab" aria-selected="true" data-program="build">Build strength</button>
+          <button class="program-tab" type="button" role="tab" aria-selected="false" data-program="cut">Cut with control</button>
+          <button class="program-tab" type="button" role="tab" aria-selected="false" data-program="reset">Reset the standard</button>
+        </div>
+        <div class="program-panels">
+          <article class="program-panel active" id="program-build" role="tabpanel">
+            <div class="program-visual">
+              <span class="program-no">PROGRAM / 01</span>
+              <h3 class="display">Build<br>different.</h3>
+              <span class="program-label">Strength / Muscle / Performance</span>
+            </div>
+            <div class="program-info">
+              <span class="label">For the person who wants to get noticeably stronger</span>
+              <h3 class="display">The strength architecture.</h3>
+              <p>A progressive system that takes the guesswork out of building a powerful body. Your numbers move. Your shape follows.</p>
+              <div class="program-meta"><div><strong>12</strong><span>Weeks</span></div><div><strong>04</strong><span>Check-ins / mo</span></div><div><strong>∞</strong><span>Support</span></div></div>
+              <ul class="program-includes"><li>Personal training plan</li><li>Exercise video library</li><li>Nutrition direction</li><li>Weekly progress review</li></ul>
+              <a class="button button-dark order-button" href="https://wa.me/201033616765?text=Hi%20Yusuf%2C%20I%27m%20interested%20in%20the%20Build%20Different%20program." target="_blank" rel="noopener">Order this program <span class="button-arrow">↗</span></a>
+            </div>
+          </article>
+          <article class="program-panel" id="program-cut" role="tabpanel">
+            <div class="program-visual">
+              <span class="program-no">PROGRAM / 02</span>
+              <h3 class="display">Cut<br>clean.</h3>
+              <span class="program-label">Definition / Energy / Confidence</span>
+            </div>
+            <div class="program-info">
+              <span class="label">For the person who wants to reveal the work</span>
+              <h3 class="display">The definition protocol.</h3>
+              <p>Lose fat without losing your strength, your energy, or your social life. A controlled approach built for a result that lasts.</p>
+              <div class="program-meta"><div><strong>08</strong><span>Weeks</span></div><div><strong>04</strong><span>Check-ins / mo</span></div><div><strong>∞</strong><span>Support</span></div></div>
+              <ul class="program-includes"><li>Goal-specific training</li><li>Calorie and macro guide</li><li>Weekly adjustments</li><li>Progress tracking</li></ul>
+              <a class="button button-dark order-button" href="https://wa.me/201033616765?text=Hi%20Yusuf%2C%20I%27m%20interested%20in%20the%20Cut%20Clean%20program." target="_blank" rel="noopener">Order this program <span class="button-arrow">↗</span></a>
+            </div>
+          </article>
+          <article class="program-panel" id="program-reset" role="tabpanel">
+            <div class="program-visual">
+              <span class="program-no">PROGRAM / 03</span>
+              <h3 class="display">Reset<br>fully.</h3>
+              <span class="program-label">Habits / Momentum / Clarity</span>
+            </div>
+            <div class="program-info">
+              <span class="label">For the person ready to stop starting over</span>
+              <h3 class="display">The consistency reset.</h3>
+              <p>Rebuild your routine from the ground up. This is the entry point for momentum, structure, and a standard you can repeat.</p>
+              <div class="program-meta"><div><strong>04</strong><span>Weeks</span></div><div><strong>02</strong><span>Check-ins / mo</span></div><div><strong>∞</strong><span>Support</span></div></div>
+              <ul class="program-includes"><li>Foundational workouts</li><li>Habit scorecard</li><li>Daily direction</li><li>Accountability check-ins</li></ul>
+              <a class="button button-dark order-button" href="https://wa.me/201033616765?text=Hi%20Yusuf%2C%20I%27m%20interested%20in%20the%20Reset%20Fully%20program." target="_blank" rel="noopener">Order this program <span class="button-arrow">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <span class="eyebrow">04 / Memberships</span>
+          <div>
+            <h2 class="display">Invest in the <span class="accent">standard.</span></h2>
+            <p>Choose your level of support. All plans are built to move you forward, not keep you subscribed.</p>
+          </div>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <span class="price-badge">Start here</span>
+            <h3 class="display">Foundation</h3>
+            <p>The direction you need to finally make your training consistent.</p>
+            <div class="price"><strong>499</strong><span>EGP / month</span></div>
+            <ul class="price-features"><li>Personalized training plan</li><li>Nutrition starter guide</li><li>Monthly progress review</li><li>Exercise technique library</li></ul>
+            <a class="button button-outline order-button" href="#/join?plan=foundation">Join this plan <span class="button-arrow">↗</span></a>
+          </article>
+          <article class="price-card featured reveal">
+            <span class="price-badge">Most chosen</span>
+            <h3 class="display">Performance</h3>
+            <p>The full system for visible progress and weekly accountability.</p>
+            <div class="price"><strong>899</strong><span>EGP / month</span></div>
+            <ul class="price-features"><li>Fully personalized program</li><li>Nutrition plan with adjustments</li><li>Weekly check-in and review</li><li>Direct WhatsApp support</li><li>Progress dashboard</li></ul>
+            <a class="button button-dark order-button" href="#/join?plan=performance">Join this plan <span class="button-arrow">↗</span></a>
+          </article>
+          <article class="price-card reveal">
+            <span class="price-badge">For the serious</span>
+            <h3 class="display">Inner Circle</h3>
+            <p>High-touch coaching for a complete transformation with no blind spots.</p>
+            <div class="price"><strong>1,499</strong><span>EGP / month</span></div>
+            <ul class="price-features"><li>Everything in Performance</li><li>Two calls every month</li><li>Priority WhatsApp access</li><li>Advanced nutrition strategy</li><li>Full lifestyle audit</li></ul>
+            <a class="button button-outline order-button" href="#/join?plan=inner">Apply for this plan <span class="button-arrow">↗</span></a>
+          </article>
+        </div>
+        <p class="pricing-note">All plans begin with a quick WhatsApp assessment so the right path is clear from day one.</p>
+      </div>
+    </section>
+
+    <section class="section free-guide" id="free-guide">
+      <div class="shell free-guide-inner">
+        <div class="free-guide-copy reveal">
+          <span class="eyebrow" style="color: var(--acid);">Free / Start today</span>
+          <h2 class="display">Your first week.<br><span>Already planned.</span></h2>
+          <p>Download Yusuf's free 7-day training plan. Simple sessions, clear targets, zero excuses.</p>
+          <a class="button download-pdf" id="freePdfBtn" href="Yusuf-Magdy-Free-Training-Plan.pdf" download="Yusuf-Magdy-Free-Training-Plan.pdf"><span class="button-arrow">↓</span> <span class="pdf-label">Download free PDF</span></a>
+        </div>
+        <div class="guide-card reveal">
+          <div class="guide-card-top"><span>Yusuf Magdy</span><span>7 days / 01</span></div>
+          <img src="images/IMG_magdy.PNG" alt="Yusuf Magdy on the free training guide cover">
+          <h3 class="guide-card-title display">The<br><span>starter</span><br>week.</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="section free-stuff" id="free-stuff">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Free / Take it now</span>
+          <div>
+            <h2 class="display">Free, and <span class="accent">actually useful.</span></h2>
+            <p>Guides and plans you can download right now. No account, no payment.</p>
+          </div>
+        </div>
+        <div class="fs-grid" id="fsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section proof">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <span class="eyebrow">05 / The proof</span>
+          <div><h2 class="display">Quiet work.<br><span class="accent">Loud results.</span></h2><p>Real people. Real consistency. Real results.</p></div>
+        </div>
+        <div class="proof-grid">
+          <div id="ymCmt"><div style="opacity:.6;font-size:14px">Loading reviews...</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story" id="story">
+      <div class="shell story-inner">
+        <div class="story-portrait reveal"><img src="images/IMG_magdy.PNG" alt="Yusuf Magdy training coach"></div>
+        <div class="story-copy reveal">
+          <span class="eyebrow">06 / Meet Yusuf</span>
+          <h2 class="display">The standard<br>starts <span>here.</span></h2>
+          <p>I built this system for people who are tired of temporary motivation. Clear plans, honest feedback, and a stronger identity.</p>
+          <div class="story-signature"><span class="signature-line"></span> Yusuf Magdy / Coach &amp; Founder</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <div class="shell faq-layout">
+        <div class="faq-intro reveal">
+          <span class="eyebrow">07 / No confusion</span>
+          <h2 class="display">Questions<br>before you <span class="accent">start?</span></h2>
+          <p>Good. Read the answers, then send the message. The first step should feel clear.</p>
+        </div>
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button class="faq-question" type="button" aria-expanded="true">Is the coaching fully online?<span class="faq-symbol">+</span></button>
+            <div class="faq-answer"><div><p>Yes. Everything is delivered online through your personalized plan and WhatsApp check-ins. You can train wherever you are, with the equipment you have.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">Do I need a gym to start?<span class="faq-symbol">+</span></button>
+            <div class="faq-answer"><div><p>No. Your program is built around your real environment. Tell Yusuf what equipment you have and the plan will meet you there.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">How do I choose the right membership?<span class="faq-symbol">+</span></button>
+            <div class="faq-answer"><div><p>Send a WhatsApp message with your goal, experience, and current routine. Yusuf will point you to the best starting level before you order.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">When do I receive my plan?<span class="faq-symbol">+</span></button>
+            <div class="faq-answer"><div><p>After your first WhatsApp assessment, your personalized direction is prepared and sent with clear next steps to get moving immediately.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="join" id="join">
+      <div class="shell join-content">
+        <div class="reveal"><span class="label">Your next chapter starts with one message.</span><h2 class="display">Make it<br><em>undeniable.</em></h2></div>
+        <form class="join-form reveal" id="joinForm">
+          <p>Leave your name and goal. We will open WhatsApp with your message ready to send.</p>
+          <input class="join-input" id="leadName" type="text" placeholder="Your name" aria-label="Your name" required>
+          <input class="join-input" id="leadGoal" type="text" placeholder="What are you working toward?" aria-label="Your training goal" required>
+          <button class="button button-dark" type="submit">Open WhatsApp <span class="button-arrow">↗</span></button>
+          <div class="join-confirmation" id="joinConfirmation" role="status">Opening your WhatsApp conversation…</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><span class="brand-mark"><img src="images/ym-yusuf.jpg" alt="Yusuf Magdy"></span><span><span class="brand-name">Yusuf Magdy</span><span class="brand-sub">Private Training System</span></span></a>
+        <p>Training for people who are ready to stop waiting and start building.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col"><strong>Explore</strong><a href="#method">The method</a><a href="#programs">Programs</a><a href="#pricing">Memberships</a></div>
+        <div class="footer-col"><strong>Connect</strong><a href="https://wa.me/201033616765" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/yousef_magdy6" target="_blank" rel="noopener me">Instagram</a><a class="footer-phone" href="tel:+201033616765"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.4 5.4l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2Z"/></svg>+20 103 361 6765</a><a href="#join">Start a conversation</a><a href="#top">Back to top ↑</a>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/yousef_magdy6" target="_blank" rel="noopener me" aria-label="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://wa.me/201033616765" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.35-1.4a9.83 9.83 0 0 0 4.69 1.19c5.44 0 9.84-4.4 9.84-9.84C21.88 6.4 17.48 2 12.04 2Zm0 17.94c-1.5 0-2.98-.4-4.27-1.16l-.3-.18-3.17.83.85-3.09-.2-.32a8.1 8.1 0 0 1-1.24-4.3c0-4.5 3.66-8.16 8.16-8.16 4.5 0 8.16 3.66 8.16 8.16 0 4.5-3.66 8.16-8.16 8.16Zm4.48-6.1c-.24-.12-1.45-.72-1.68-.8-.22-.08-.38-.12-.55.12-.16.24-.63.8-.77.96-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.38.1-.5.12-.12.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.81-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.68 2.68 4.08 3.66.57.24 1.02.38 1.37.49.57.18 1.09.16 1.5.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg></a>
+            <a href="tel:+201033616765" aria-label="Call"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.4 5.4l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="shell footer-bottom"><span>© 2026 Yusuf Magdy Training</span><span>Built with discipline / Cairo, Egypt</span></div>
+  </footer>
+
+  <a class="floating-wa" href="https://wa.me/201033616765?text=Hi%20Yusuf%2C%20I%27m%20ready%20to%20start%20training." target="_blank" rel="noopener" aria-label="Chat with Yusuf Magdy on WhatsApp"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.35-1.4a9.83 9.83 0 0 0 4.69 1.19c5.44 0 9.84-4.4 9.84-9.84C21.88 6.4 17.48 2 12.04 2Zm0 17.94c-1.5 0-2.98-.4-4.27-1.16l-.3-.18-3.17.83.85-3.09-.2-.32a8.1 8.1 0 0 1-1.24-4.3c0-4.5 3.66-8.16 8.16-8.16 4.5 0 8.16 3.66 8.16 8.16 0 4.5-3.66 8.16-8.16 8.16Zm4.48-6.1c-.24-.12-1.45-.72-1.68-.8-.22-.08-.38-.12-.55.12-.16.24-.63.8-.77.96-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.38.1-.5.12-.12.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.81-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.68 2.68 4.08 3.66.57.24 1.02.38 1.37.49.57.18 1.09.16 1.5.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg> Chat on WhatsApp</a>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const topline = document.getElementById('topline');
+    const mobileToggle = document.getElementById('mobileToggle');
+    const toast = document.getElementById('toast');
+    const whatsappNumber = '201033616765';
+
+    function onScroll() {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      topline.style.transform = `scaleX(${max ? window.scrollY / max : 0})`;
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    mobileToggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('menu-open');
+      mobileToggle.classList.toggle('open', open);
+      mobileToggle.setAttribute('aria-expanded', String(open));
+      mobileToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      document.body.classList.toggle('is-locked', open);
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('menu-open');
+      mobileToggle.classList.remove('open');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('is-locked');
+    }));
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(item => revealObserver.observe(item));
+
+    document.querySelectorAll('.program-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const program = tab.dataset.program;
+        document.querySelectorAll('.program-tab').forEach(item => {
+          const active = item === tab;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.program-panel').forEach(panel => panel.classList.toggle('active', panel.id === `program-${program}`));
+      });
+    });
+
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const item = question.closest('.faq-item');
+        const open = item.classList.toggle('open');
+        question.setAttribute('aria-expanded', String(open));
+      });
+    });
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      window.clearTimeout(window.toastTimer);
+      window.toastTimer = window.setTimeout(() => toast.classList.remove('show'), 3600);
+    }
+    document.querySelectorAll('.order-button').forEach(button => {
+      button.addEventListener('click', () => showToast('Opening WhatsApp — your next step is ready.'));
+    });
+
+    document.getElementById('joinForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.getElementById('leadName').value.trim();
+      const goal = document.getElementById('leadGoal').value.trim();
+      if (!name || !goal) return;
+      const message = `Hi Yusuf, my name is ${name}. I want to work toward: ${goal}. I am ready to start.`;
+      const confirmation = document.getElementById('joinConfirmation');
+      confirmation.classList.add('show');
+      showToast('Opening WhatsApp — finish your application there.');
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+    });
+  </script>
+  <div id="ymApp" class="ym-app" hidden></div>
+  <script>
+/* ===== Yusuf Magdy - member system (checkout, account, admin) ===== */
+(function () {
+  'use strict';
+  var FB = { apiKey: "AIzaSyCpkbDCEsKcSwdV5gIb0UgipqXzyToY-q0", authDomain: "yusuf-magdy.firebaseapp.com", projectId: "yusuf-magdy", storageBucket: "yusuf-magdy.firebasestorage.app", messagingSenderId: "944566753531", appId: "1:944566753531:web:0be086059efddccb29f85e" };
+  var ADMIN = 'att645355@gmail.com';
+  var PLANS = {
+    foundation: { name: 'Foundation', amount: 499, blurb: 'Direction, plan and monthly review.' },
+    performance: { name: 'Performance', amount: 899, blurb: 'Full system with weekly accountability.' },
+    inner: { name: 'Inner Circle', amount: 1499, blurb: 'High-touch coaching, two calls a month.' }
+  };
+  var app, auth, db, fs, me = null, prof = null, mem = null, memReady = false, memUnsub = null, SET = {};
+  var S = { plan: 'performance', wallet: null, coupon: null, view: '', tab: 'orders', busy: false };
+  var autoLanded = false;
+  try { window.YM_BUILD = '2026-12-16-signedin-ux'; } catch (e0) {}
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function money(n) { return Number(n || 0).toLocaleString('en-US'); }
+  function isAr() { try { return document.documentElement.dir === 'rtl'; } catch (e) { return false; } }
+  function plName(x) { var m = { 'Foundation': 'الأساس', 'Performance': 'الأداء', 'Inner Circle': 'الدائرة الخاصة' }; return isAr() ? (m[x] || x || '') : (x || ''); }
+  function egp(n) { return money(n) + (isAr() ? ' جنيه' : ' EGP'); }
+  function dt(ts) { try { return new Date(ts).toLocaleString(isAr() ? 'ar-EG' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+  function dshort(ts) { try { return new Date(ts).toLocaleDateString(isAr() ? 'ar-EG' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
+  function isAdmin() { return me && (me.email || '').toLowerCase() === ADMIN; }
+  function toast(m) { var t = $('ymToast'); if (!t) return; t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('on'); }, 2600); }
+  function go(h) { location.hash = h; }
+
+  function boot() {
+    if (!document.getElementById('ymApp')) return;
+    var s = document.createElement('script');
+    s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';
+    s.onload = function () {
+      var s2 = document.createElement('script');
+      s2.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js';
+      s2.onload = function () {
+        var s3 = document.createElement('script');
+        s3.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
+        s3.onload = start;
+        document.head.appendChild(s3);
+      };
+      document.head.appendChild(s2);
+    };
+    document.head.appendChild(s);
+  }
+
+  function start() {
+    app = firebase.initializeApp(FB);
+    auth = firebase.auth();
+    db = firebase.firestore();
+    fs = firebase.firestore.FieldValue;
+    auth.onAuthStateChanged(function (u) {
+      me = u;
+      if (u) loadProfile(); else { prof = null; mem = null; }
+      applyAuthToSite();
+      route();
+    });
+    db.doc('settings/site').onSnapshot(function (d) {
+      SET = d.exists ? d.data() : {};
+      SET.wallets = SET.wallets || [];
+      if (!S.wallet && SET.wallets.length) S.wallet = SET.wallets[0].id;
+      if (S.view === 'join') renderJoin();
+      if (S.view === 'admin' && S.tab === 'settings') renderAdmin();
+      applySettingsToSite();
+      renderFreeSection();
+    });
+    window.addEventListener('hashchange', route);
+    try { if (!sessionStorage.getItem('ym_visit')) { sessionStorage.setItem('ym_visit', '1'); track('visit'); } } catch (e) {}
+    route();
+  }
+
+  function loadProfile() {
+    db.doc('users/' + me.uid).get().then(function (d) { prof = d.exists ? d.data() : {}; }).catch(function () { prof = {}; });
+    memReady = false;
+    if (memUnsub) { try { memUnsub(); } catch (e) {} memUnsub = null; }
+    memUnsub = db.doc('members/' + me.uid).onSnapshot(function (d) { mem = d.exists ? d.data() : null; memReady = true; if (S.view === 'account') renderAccount(); }, function () { memReady = true; mem = {}; if (S.view === 'account') renderAccount(); });
+  }
+
+  var ROUTES = { join: 1, signup: 1, login: 1, account: 1, admin: 1, plans: 1, calc: 1 };
+  var ALIAS = { 'my-plan': 'account', myplan: 'account', plan: 'account', dashboard: 'account', profile: 'account', membership: 'account', subscriptions: 'account',
+    site: '', home: '', index: '', start: '', support: '', help: '', contact: '',
+    logout: 'logout', signout: 'logout', 'sign-out': 'logout', exit: 'logout' };
+  function route() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h && h.charAt(0) !== '/') {
+      closeApp();
+      var anchor = h.split('?')[0];
+      var el = document.getElementById(anchor);
+      if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); } }
+      else if (anchor === 'top' || anchor === '') { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e2) { window.scrollTo(0, 0); } }
+      return;
+    }
+    var view = h.split('?')[0].replace(/^\//, '') || '';
+    var q = {}; (h.split('?')[1] || '').split('&').forEach(function (p) { if (p) { var kv = p.split('='); q[kv[0]] = decodeURIComponent(kv[1] || ''); } });
+    if (q.plan && PLANS[q.plan]) S.plan = q.plan;
+    if (ALIAS.hasOwnProperty(view)) {
+      var tgt = ALIAS[view];
+      if (tgt === 'logout') {
+        if (memUnsub) { try { memUnsub(); } catch (e3) {} memUnsub = null; }
+        if (me && auth) auth.signOut().then(function () { go(''); }, function () { go(''); });
+        else go('');
+        return;
+      }
+      view = tgt;
+    }
+    if (view !== '' && !ROUTES[view]) {
+      var fallback = me ? '#/account' : '';
+      if (fallback) go(fallback); else closeApp();
+      return;
+    }
+    if (view === '') { closeApp(); return; }
+    if ((view === 'login' || view === 'signup') && me) { go('#/account'); return; }
+    openApp();
+    S.view = view; S.bare = false;
+    if (view === 'join') renderJoin();
+    else if (view === 'plans') renderPlans();
+    else if (view === 'calc') renderCalc();
+    else if (view === 'signup') { S.gateMode = 'signup'; renderAuthGate('#/account'); }
+    else if (view === 'login') renderLogin();
+    else if (view === 'account') renderAccount();
+    else if (view === 'admin') renderAdmin();
+    else renderNotFound();
+  }
+  function openApp() {
+    var a = $('ymApp');
+    if (a.hidden) { a.hidden = false; document.body.classList.add('ym-lock'); }
+    a.scrollTop = 0;
+  }
+  function closeApp() {
+    var a = $('ymApp');
+    if (!a.hidden) { a.hidden = true; document.body.classList.remove('ym-lock'); }
+  }
+  function shell(inner) {
+    var top = S.bare ? '' : ('<div class="ym-top"><a class="ym-logo" href="#/">YM</a><span class="ym-name">Yusuf Magdy</span><span class="ym-sp"></span>' +
+      (me ? '<a href="#/account">' + (isAdmin() ? 'Account' : 'My plan') + '</a>' : '') +
+      (isAdmin() ? '<a href="#/admin">Admin</a>' : '') +
+      '<a href="#/">' + (me ? 'Site' : 'Back to site') + '</a>' +
+      '<button type="button" class="ym-lang" data-lang="1">AR</button>' +
+      (me ? '<button type="button" id="ymOut">Sign out</button>' : '') +
+      '</div>');
+    $('ymApp').innerHTML = top + '<div class="ym-wrap' + (S.bare ? ' narrow' : '') + '">' + inner + '</div><div class="ym-toast" id="ymToast"></div>';
+    var out = $('ymOut');
+    if (out) out.onclick = function () { if (memUnsub) { try { memUnsub(); } catch (e) {} memUnsub = null; } auth.signOut().then(function () { go(''); }); };
+  }
+  function renderNotFound() { go(me ? '#/account' : ''); }
+
+  function renderLogin(nextHash) {
+    S.bare = true;
+    var nxt = nextHash || '#/account';
+    shell('<h1 class="ym-h1">Sign in</h1>' +
+      '<div class="ym-card">' + GOOGLE_BTN + '<div class="ym-field"><label>Email</label><input class="ym-input" id="liEmail" type="email" autocomplete="email" placeholder="you@email.com"></div>' +
+      '<div class="ym-field"><label>Password</label><input class="ym-input" id="liPass" type="password" autocomplete="current-password" placeholder="Your password"></div>' +
+      '<button class="ym-btn" id="liGo" type="button">Sign in</button>' +
+      '<div class="ym-row" style="margin-top:12px;justify-content:space-between"><button class="ym-btn ghost sm" id="liReset" type="button">Forgot password</button>' +
+      '<button class="ym-btn ghost sm" id="liNew" type="button">Create account</button></div>' +
+      '<div id="liMsg"></div></div>');
+    if ($('ymGoogle')) $('ymGoogle').onclick = function () { googleSignIn(nxt); };
+    $('liGo').onclick = function () { auth.signInWithEmailAndPassword($('liEmail').value.trim(), $('liPass').value).then(function () { go(nxt); }).catch(function (e) { $('liMsg').innerHTML = '<div class="ym-note err">' + esc(fbErr(e)) + '</div>'; }); };
+    $('liReset').onclick = function () {
+      var em = $('liEmail').value.trim();
+      if (!em) { $('liMsg').innerHTML = '<div class="ym-note warn">Write your email first, then tap again.</div>'; return; }
+      auth.sendPasswordResetEmail(em).then(function () { $('liMsg').innerHTML = '<div class="ym-note">Sent. Check your inbox (and spam) for the reset link.</div>'; }).catch(function (e) { $('liMsg').innerHTML = '<div class="ym-note err">' + esc(fbErr(e)) + '</div>'; });
+    };
+    $('liNew').onclick = function () { go('#/signup'); };
+  }
+  function renderAuthGate(next) {
+    S.bare = true;
+    var nextHash = next || '#/account';
+    var mode = S.gateMode || 'login';
+    var head = '<h1 class="ym-h1">' + (mode === 'login' ? 'Sign in' : 'Create account') + '</h1>';
+    var form = '<div class="ym-card">' + GOOGLE_BTN +
+      (mode === 'signup' ? '<div class="ym-field"><label>Name</label><input class="ym-input" id="gtName" placeholder="Full name"></div>' : '') +
+      '<div class="ym-field"><label>Email</label><input class="ym-input" id="gtEmail" type="email" placeholder="you@email.com"></div>' +
+      '<div class="ym-field"><label>Password</label><input class="ym-input" id="gtPass" type="password" placeholder="6+ characters"></div>' +
+      (mode === 'signup' ? '<div class="ym-field"><label>Phone / WhatsApp</label><input class="ym-input" id="gtPhone" placeholder="01xxxxxxxxx"></div>' : '') +
+      '<button class="ym-btn" id="gtGo" type="button">' + (mode === 'login' ? 'Sign in' : 'Create account') + '</button>' +
+      '<div class="ym-row" style="margin-top:12px;justify-content:space-between">' +
+      (mode === 'login' ? '<button class="ym-btn ghost sm" id="gtReset" type="button">Forgot password</button><button class="ym-btn ghost sm" id="gtSwap" type="button">Create account</button>'
+                        : '<button class="ym-btn ghost sm" id="gtSwap" type="button">I already have an account</button>') +
+      '</div><div id="gtMsg"></div></div>';
+    shell(head + form);
+    if ($('ymGoogle')) $('ymGoogle').onclick = function () { googleSignIn(mode === 'signup' ? '#/plans' : '#/join?plan=' + S.plan); };
+    $('gtSwap').onclick = function () { S.gateMode = (mode === 'login' ? 'signup' : 'login'); renderAuthGate(); };
+    if ($('gtReset')) $('gtReset').onclick = function () {
+      var em = $('gtEmail').value.trim();
+      if (!em) { $('gtMsg').innerHTML = '<div class="ym-note warn">Write your email first.</div>'; return; }
+      auth.sendPasswordResetEmail(em).then(function () { $('gtMsg').innerHTML = '<div class="ym-note">Sent. Check your inbox and spam.</div>'; }).catch(function (e) { $('gtMsg').innerHTML = '<div class="ym-note err">' + esc(fbErr(e)) + '</div>'; });
+    };
+    $('gtGo').onclick = function () {
+      var em = $('gtEmail').value.trim(), pw = $('gtPass').value;
+      var done = function () { S.gateMode = null; if (mode === 'signup') { go('#/plans'); } else { go(nextHash || '#/account'); } };
+      if (mode === 'login') auth.signInWithEmailAndPassword(em, pw).then(done).catch(function (e) { $('gtMsg').innerHTML = '<div class="ym-note err">' + esc(fbErr(e)) + '</div>'; });
+      else {
+        var nm = ($('gtName') || {}).value || '', ph = ($('gtPhone') || {}).value || '';
+        signUpAndContinue(nm.trim(), em, pw, ph.trim()).then(done).catch(function (e) { $('gtMsg').innerHTML = '<div class="ym-note err">' + esc(fbErr(e)) + '</div>'; });
+      }
+    };
+  }
+
+  function fbErr(e) {
+    var c = (e && e.code) || '';
+    if (c.indexOf('invalid-credential') > -1 || c.indexOf('wrong-password') > -1 || c.indexOf('user-not-found') > -1) return 'Email or password is wrong.';
+    if (c.indexOf('email-already-in-use') > -1) return 'That email already has an account. Sign in instead.';
+    if (c.indexOf('weak-password') > -1) return 'Password is too short (6 characters minimum).';
+    if (c.indexOf('invalid-email') > -1) return 'That email does not look right.';
+    if (c.indexOf('too-many-requests') > -1) return 'Too many tries. Wait a minute and try again.';
+    return (e && e.message) ? e.message : 'Something went wrong.';
+  }
+  var GOOGLE_BTN = '<button class="ym-google" type="button" id="ymGoogle"><img src="images/google.svg" width="18" height="18" alt=""> Continue with Google</button><div class="ym-or"><i></i><span>or</span><i></i></div>';
+
+  function googleSignIn(nextHash) {
+    var provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    auth.signInWithPopup(provider).then(function (cred) {
+      var u = cred.user;
+      return db.doc('users/' + u.uid).set({ name: u.displayName || '', email: u.email || '', phone: u.phoneNumber || '', createdAt: Date.now() }, { merge: true }).then(function () {
+        prof = { name: u.displayName || '', email: u.email || '' };
+        if (S.view === 'join') renderJoin(); else go(nextHash || '#/account');
+      });
+    }).catch(function (e) {
+      var c = (e && e.code) || '';
+      if (c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request') return;
+      var box = document.getElementById('liMsg') || document.getElementById('gtMsg') || document.getElementById('ymJoinMsg');
+      var msg = c === 'auth/unauthorized-domain' ? 'This domain is not authorised for Google sign-in yet.'
+        : c === 'auth/popup-blocked' ? 'Your browser blocked the Google window. Allow pop-ups and try again.'
+        : 'Google sign-in failed. Try email and password.';
+      if (box) box.innerHTML = '<div class="ym-note err">' + msg + '</div>';
+    });
+  }
+
+  function signUpAndContinue(name, email, pass, phone) {
+    return auth.createUserWithEmailAndPassword(email, pass).then(function (cred) {
+      var u = cred.user;
+      return db.doc('users/' + u.uid).set({ name: name, email: email, phone: phone || '', createdAt: Date.now() }, { merge: true }).then(function () { prof = { name: name, email: email, phone: phone }; return u; });
+    });
+  }
+
+  function planPrice(key) { return PLANS[key] ? PLANS[key].amount : 0; }
+  function couponDiscount(sub) {
+    if (!S.coupon) return 0;
+    var c = S.coupon, off = 0;
+    if (c.type === 'percent') off = Math.round(sub * (Number(c.value) / 100)); else off = Number(c.value);
+    if (c.maxOff) off = Math.min(off, Number(c.maxOff));
+    return Math.min(off, sub);
+  }
+
+  function renderJoin() {
+    if (!me) { renderAuthGate(); return; }
+    var p = PLANS[S.plan] || PLANS.performance;
+    var wallets = SET.wallets || [];
+    var wsel = wallets.filter(function (w) { return w.id === S.wallet; })[0] || wallets[0] || null;
+    var number = wsel ? (wsel.number || '') : '';
+    var sub = planPrice(S.plan), disc = couponDiscount(sub), tot = Math.max(0, sub - disc);
+    shell('<span class="ym-eyebrow">Join the standard</span><h1 class="ym-h1">Start your plan</h1>' +
+      '<p class="ym-sub">Pick the level of support, transfer the amount, and send the order. Yusuf confirms it and your page unlocks.</p>' +
+      '<div class="ym-grid two"><div>' +
+      '<div class="ym-card"><span class="ym-eyebrow">01 / Choose your plan</span>' +
+      Object.keys(PLANS).map(function (k) {
+        var x = PLANS[k];
+        return '<button class="ym-plan' + (k === S.plan ? ' sel' : '') + '" type="button" data-plan="' + k + '"><span><b>' + x.name + '</b><small>' + x.blurb + '</small></span><span class="amt">' + money(x.amount) + ' EGP</span></button>';
+      }).join('') + '</div>' +
+      '<div class="ym-card"><span class="ym-eyebrow">02 / Pay with a wallet</span>' +
+      (wallets.length ? '<div class="ym-wallets">' + wallets.map(function (w) {
+        return '<button class="ym-w' + (w.id === (wsel && wsel.id) ? ' sel' : '') + '" type="button" data-w="' + esc(w.id) + '"><img src="images/wallets/' + esc(w.id) + '.png" width="40" height="40" alt="' + esc(w.name) + '" loading="lazy"><b>' + esc(w.name) + '</b></button>';
+      }).join('') + '</div>' : '') +
+      (number
+        ? '<p class="ym-sub" style="margin-bottom:8px">Transfer <b>' + money(tot) + ' EGP</b> to this number:</p><div class="ym-copy"><span id="ymNum">' + esc(number) + '</span><button type="button" id="ymCopy">Copy</button></div>' +
+          '<p class="ym-sub" style="margin-top:10px;font-size:12px">' + esc(SET.payNote || 'Then paste the number you sent from below.') + '</p>'
+        : '<div class="ym-note warn">Wallet number is being set up. Message Yusuf on WhatsApp and he will send it right away.</div>') +
+      '</div></div>' +
+      '<div><div class="ym-card dark"><span class="ym-eyebrow" style="color:rgba(250,250,247,.5)">Order summary</span>' +
+      '<h3 class="ym-h2" style="margin-top:4px;color:var(--white)">' + p.name + '</h3>' +
+      '<div class="ym-price" style="color:var(--white)"><b>' + money(tot) + '</b><span>EGP / month</span></div>' +
+      (disc ? '<p class="ym-sub" style="color:rgba(250,250,247,.6);margin-bottom:10px">Coupon ' + esc(S.coupon.code) + ' - ' + money(disc) + ' EGP</p>' : '') +
+      '<div class="ym-field"><label style="color:rgba(250,250,247,.5)">Coupon code</label><div class="ym-row"><input class="ym-input" id="ymCoup" placeholder="Optional" value="' + (S.coupon ? esc(S.coupon.code) : '') + '" style="flex:1;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff"><button class="ym-btn sm" type="button" id="ymApply">Apply</button></div></div>' +
+      '<div id="ymCouponMsg"></div>' +
+      '<div class="ym-field"><label style="color:rgba(250,250,247,.5)">Your name</label><input class="ym-input" id="ymName" value="' + esc(prof && prof.name || '') + '" placeholder="Full name" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff"></div>' +
+      '<div class="ym-field"><label style="color:rgba(250,250,247,.5)">Phone / WhatsApp</label><input class="ym-input" id="ymPhone" value="' + esc(prof && prof.phone || '') + '" placeholder="01xxxxxxxxx" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff"></div>' +
+      '<div class="ym-field"><label style="color:rgba(250,250,247,.5)">Number you sent from</label><input class="ym-input" id="ymSender" placeholder="01xxxxxxxxx" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff"></div>' +
+      '<div class="ym-field"><label style="color:rgba(250,250,247,.5)">Transfer screenshot</label>' +
+      '<div class="ym-row" style="align-items:center;gap:10px"><button type="button" id="ymProofBtn" style="width:52px;height:52px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.3);color:#fff;font-size:22px;line-height:1;cursor:pointer">+</button>' +
+      '<img id="ymProofImg" alt="" style="display:none;width:52px;height:52px;object-fit:cover;border:1px solid rgba(255,255,255,.3)">' +
+      '<input type="file" id="ymProofFile" accept="image/*" style="display:none"></div></div>' +
+      '<button class="ym-btn" type="button" id="ymSubmit">Send the order</button>' +
+      '<div id="ymJoinMsg"></div></div>' +
+      (me ? '' : '<p class="ym-sub" style="font-size:12px">Already a member? <a href="#/login" style="text-decoration:underline">Sign in</a></p>') +
+      '</div></div>');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-plan]'), function (b) { b.onclick = function () { S.plan = b.getAttribute('data-plan'); renderJoin(); }; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-w]'), function (b) { b.onclick = function () { S.wallet = b.getAttribute('data-w'); renderJoin(); }; });
+    if ($('ymCopy')) $('ymCopy').onclick = function () { navigator.clipboard.writeText($('ymNum').textContent).then(function () { toast('Number copied'); }); };
+    if ($('ymApply')) $('ymApply').onclick = function () { applyCoupon($('ymCoup').value.trim()); };
+    if ($('ymSubmit')) $('ymSubmit').onclick = submitOrder;
+    if ($('ymProofBtn')) $('ymProofBtn').onclick = function () { $('ymProofFile').click(); };
+    if ($('ymProofFile')) $('ymProofFile').onchange = function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var mx = 720, sc = Math.min(1, mx / Math.max(img.width, img.height));
+          var c = document.createElement('canvas');
+          c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          S.proof = c.toDataURL('image/jpeg', 0.6);
+          var pv = $('ymProofImg'); if (pv) { pv.src = S.proof; pv.style.display = 'block'; }
+          var b = $('ymProofBtn'); if (b) b.style.display = 'none';
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(f);
+    };
+  }
+
+  function applyCoupon(code) {
+    var box = $('ymCouponMsg');
+    if (!code) { S.coupon = null; renderJoin(); return; }
+    db.collection('coupons').where('code', '==', code.toUpperCase()).limit(1).get().then(function (qs) {
+      if (qs.empty) { S.coupon = null; box.innerHTML = '<div class="ym-note err">That code does not exist.</div>'; return; }
+      var d = qs.docs[0], c = d.data(), now = Date.now();
+      if (c.active === false) { S.coupon = null; box.innerHTML = '<div class="ym-note err">That code is off.</div>'; return; }
+      if (c.expiresAt && c.expiresAt < now) { S.coupon = null; box.innerHTML = '<div class="ym-note err">That code has expired.</div>'; return; }
+      if (c.limit && (c.used || 0) >= c.limit) { S.coupon = null; box.innerHTML = '<div class="ym-note err">That code reached its limit.</div>'; return; }
+      c.id = d.id; c.code = c.code || code.toUpperCase();
+      S.coupon = c; renderJoin();
+      setTimeout(function () { var m = $('ymCouponMsg'); if (m) m.innerHTML = '<div class="ym-note">Coupon applied: -' + money(couponDiscount(planPrice(S.plan))) + ' EGP</div>'; }, 30);
+    }).catch(function () { box.innerHTML = '<div class="ym-note err">Could not check that code.</div>'; });
+  }
+
+  function submitOrder() {
+    if (S.busy) return;
+    var msg = $('ymJoinMsg');
+    var name = (($('ymName') || {}).value || '').trim();
+    var phone = (($('ymPhone') || {}).value || '').trim();
+    var sender = (($('ymSender') || {}).value || '').trim();
+    if (!name) { msg.innerHTML = '<div class="ym-note err">Write your name.</div>'; return; }
+    if (!phone) { msg.innerHTML = '<div class="ym-note err">Write your phone number.</div>'; return; }
+    var wsel = (SET.wallets || []).filter(function (w) { return w.id === S.wallet; })[0];
+    if (wsel && wsel.number && !sender) { msg.innerHTML = '<div class="ym-note err">Write the number you sent the money from.</div>'; return; }
+    S.busy = true; msg.innerHTML = '<div class="ym-note">Sending...</div>';
+    var after = me ? Promise.resolve(me) : signUpAndContinue(name, (($('ymEmail') || {}).value || '').trim(), (($('ymPass') || {}).value || ''), phone);
+    after.then(function (u) {
+      var sub = planPrice(S.plan), disc = couponDiscount(sub), tot = Math.max(0, sub - disc);
+      return db.collection('orders').add({
+        uid: u.uid, name: name, email: (u.email || ''), phone: phone,
+        plan: S.plan, planName: PLANS[S.plan].name, amount: tot, listPrice: sub, discount: disc,
+        coupon: S.coupon ? S.coupon.code : '', wallet: wsel ? wsel.name : '', sender: sender,
+        status: 'pending', createdAt: Date.now(), source: 'site', proof: S.proof || ''
+      }).then(function (ref) {
+        if (S.coupon && S.coupon.id) db.doc('coupons/' + S.coupon.id).update({ used: fs.increment(1) }).catch(function () {});
+        db.doc('users/' + u.uid).set({ name: name, phone: phone, email: u.email || '' }, { merge: true }).catch(function () {});
+        S.coupon = null; S.busy = false; S.proof = '';
+        shell('<span class="ym-eyebrow">Order received</span><h1 class="ym-h1">You are in the queue.</h1>' +
+          '<p class="ym-sub">Order <b>#' + ref.id.slice(-6).toUpperCase() + '</b> for <b>' + PLANS[S.plan].name + '</b> - ' + money(tot) + ' EGP. Yusuf confirms the transfer, then your plan and files unlock on your page.</p>' +
+          '<a class="ym-btn" href="#/account">Go to my page</a>');
+      });
+    }).catch(function (e) { S.busy = false; msg.innerHTML = '<div class="ym-note err">' + esc(fbErr(e)) + '</div>'; });
+  }
+
+  function memberActive() {
+    if (isAdmin()) return true;
+    if (!mem) return false;
+    if (mem.status === 'active' && (!mem.paidUntil || mem.paidUntil > Date.now())) return true;
+    return false;
+  }
+  function renderPlans() {
+    var ids = ['foundation', 'performance', 'inner'];
+    shell('<span class="ym-eyebrow">Memberships</span><h1 class="ym-h1">Choose your plan</h1>' +
+      '<p class="ym-sub" style="max-width:520px;margin:0 auto 8px">Pick the level of support you want. Payment comes next, only when you are ready for it.</p>' +
+      '<div class="ym-plans">' + ids.map(function (id) {
+        var pl = PLANS[id];
+        return '<div class="ym-plan"><h3 class="ym-h2">' + esc(pl.name) + '</h3><p class="ym-sub" style="font-size:12px;margin:0">' + esc(pl.blurb) + '</p>' +
+          '<div class="ym-price">' + money(pl.amount) + ' <span>' + (isAr() ? 'جنيه / شهر' : 'EGP / month') + '</span></div>' +
+          '<a class="ym-btn" href="#/join?plan=' + id + '">Choose this plan</a></div>';
+      }).join('') + '</div>' +
+      '<p class="ym-sub" style="font-size:12px;margin-top:18px">Already subscribed? <a href="#/account" style="text-decoration:underline">Go to your page</a></p>');
+  }
+
+
+  function renderCalc() {
+    var ar = isAr();
+    var L = function (en, a) { return ar ? a : en; };
+    shell('<span class="ym-eyebrow">' + L('Free tool', 'أداة مجانية') + '</span>' +
+      '<h1 class="ym-h1">' + L('Your body needs', 'احتياج جسمك') + '</h1>' +
+      '<p class="ym-sub" style="max-width:540px;margin:0 auto 6px">' + L('Enter your details and get your BMR, daily calories, macros and water. Then download it as a PDF.', 'دخّل بياناتك وهنحسب لك الـBMR والسعرات والماكروز والمية، وتنزّل النتيجة PDF.') + '</p>' +
+      '<p class="ym-sub" style="font-size:12px;margin-bottom:20px"><s style="opacity:.5">' + L('99 EGP', '٩٩ ج') + '</s> &nbsp;<b style="color:#111">' + L('0 EGP', '٠ جنيه') + '</b></p>' +
+      '<div class="ym-card" style="max-width:560px;margin:0 auto"><div class="ym-calc-grid">' +
+      '<div class="ym-field"><label>' + L('Gender', 'النوع') + '</label><select class="ym-input" id="cSex"><option value="m">' + L('Male', 'ذكر') + '</option><option value="f">' + L('Female', 'أنثى') + '</option></select></div>' +
+      '<div class="ym-field"><label>' + L('Age', 'السن') + '</label><input class="ym-input" id="cAge" type="number" inputmode="numeric" placeholder="25"></div>' +
+      '<div class="ym-field"><label>' + L('Weight (kg)', 'الوزن (كجم)') + '</label><input class="ym-input" id="cW" type="number" inputmode="decimal" placeholder="80"></div>' +
+      '<div class="ym-field"><label>' + L('Height (cm)', 'الطول (سم)') + '</label><input class="ym-input" id="cH" type="number" inputmode="numeric" placeholder="178"></div>' +
+      '<div class="ym-field full"><label>' + L('Activity', 'النشاط') + '</label><select class="ym-input" id="cAct">' +
+        '<option value="1.2">' + L('Sitting most of the day', 'قاعد معظم اليوم') + '</option>' +
+        '<option value="1.375" selected>' + L('Light: 1-3 sessions a week', 'خفيف: ١-٣ تمرينات أسبوعيًا') + '</option>' +
+        '<option value="1.55">' + L('Moderate: 3-5 sessions a week', 'متوسط: ٣-٥ تمرينات أسبوعيًا') + '</option>' +
+        '<option value="1.725">' + L('High: 6-7 sessions a week', 'عالي: ٦-٧ تمرينات أسبوعيًا') + '</option>' +
+        '<option value="1.9">' + L('Very high: training twice a day', 'عالي جدًا: تمرين مرتين يوميًا') + '</option></select></div>' +
+      '<div class="ym-field full"><label>' + L('Goal', 'الهدف') + '</label><select class="ym-input" id="cGoal">' +
+        '<option value="cut">' + L('Cut / lose fat', 'تنشيف / نزول دهون') + '</option>' +
+        '<option value="keep" selected>' + L('Stay the same', 'ثبات') + '</option>' +
+        '<option value="bulk">' + L('Build muscle', 'تضخيم / بناء عضل') + '</option></select></div>' +
+      '</div><button class="ym-btn" id="calcGo" type="button">' + L('Calculate', 'احسب') + '</button><div id="calcMsg"></div></div>' +
+      '<div id="calcOut"></div>');
+    $('calcGo').onclick = function () {
+      var sex = $('cSex').value, age = Number($('cAge').value), w = Number($('cW').value), h = Number($('cH').value);
+      var act = Number($('cAct').value), goal = $('cGoal').value;
+      if (!age || !w || !h || age < 12 || age > 90 || w < 30 || w > 250 || h < 120 || h > 230) {
+        $('calcMsg').innerHTML = '<div class="ym-note err">' + (ar ? 'راجع الأرقام: السن ١٢-٩٠، الوزن ٣٠-٢٥٠ كجم، الطول ١٢٠-٢٣٠ سم.' : 'Check the numbers: age 12-90, weight 30-250 kg, height 120-230 cm.') + '</div>';
+        return;
+      }
+      var bmr = Math.round(10 * w + 6.25 * h - 5 * age + (sex === 'm' ? 5 : -161));
+      var tdee = Math.round(bmr * act);
+      var target = goal === 'cut' ? Math.round(tdee - 500) : (goal === 'bulk' ? Math.round(tdee + 350) : tdee);
+      var protein = Math.round(w * (goal === 'cut' ? 2.2 : 2));
+      var fat = Math.round(target * 0.25 / 9);
+      var carbs = Math.max(0, Math.round((target - protein * 4 - fat * 9) / 4));
+      var water = Math.round(w * 35) / 1000;
+      var goalTxt = goal === 'cut' ? L('Fat loss', 'تنشيف') : (goal === 'bulk' ? L('Muscle gain', 'تضخيم') : L('Maintain', 'ثبات'));
+      var rows = [
+        [L('BMR (at rest)', 'الـBMR (راحة)'), bmr + ' kcal'],
+        [L('Maintenance calories', 'سعرات الثبات'), tdee + ' kcal'],
+        [L('Daily target', 'السعرات المستهدفة'), target + ' kcal'],
+        [L('Protein', 'بروتين'), protein + ' g'],
+        [L('Carbs', 'كارب'), carbs + ' g'],
+        [L('Fat', 'دهون'), fat + ' g'],
+        [L('Water', 'مية يومية'), water + ' L']
+      ];
+      $('calcOut').innerHTML = '<div class="ym-calc-res" style="max-width:560px;margin:18px auto 0">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>' + L('Your results', 'نتايجك') + '</b><span class="ym-tag">' + goalTxt + '</span></div>' +
+        rows.map(function (r) { return '<div class="row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') +
+        '<button class="ym-btn" id="calcPdf" type="button" style="margin-top:16px">' + L('Download the PDF', 'حمّل الـPDF') + '</button><div id="calcPdfMsg"></div></div>';
+      $('calcPdf').onclick = function () {
+        var body = '## Your numbers\n' +
+          '- Age: ' + age + ' / Gender: ' + (sex === 'm' ? 'Male' : 'Female') + '\n' +
+          '- Weight: ' + w + ' kg / Height: ' + h + ' cm\n' +
+          '- Goal: ' + (goal === 'cut' ? 'Fat loss' : (goal === 'bulk' ? 'Muscle gain' : 'Maintain')) + '\n\n' +
+          '## Daily targets\n' +
+          '- BMR at rest: ' + bmr + ' kcal\n' +
+          '- Maintenance: ' + tdee + ' kcal\n' +
+          '- Target calories: ' + target + ' kcal\n\n' +
+          '## Macros\n- Protein: ' + protein + ' g\n- Carbs: ' + carbs + ' g\n- Fat: ' + fat + ' g\n\n' +
+          '## Water\n- ' + water + ' litres a day\n\n' +
+          '## How to use it\n- Hold these numbers for 2 weeks, then adjust by 150-200 kcal based on the scale.\n- Keep protein fixed, move carbs around training.\n- Send this file to Yusuf on WhatsApp to build the plan around it.';
+        if (!window.YMAdmin || !window.YMAdmin.makePdf) { $('calcPdfMsg').innerHTML = '<div class="ym-note err">PDF engine still loading. Try again.</div>'; return; }
+        window.YMAdmin.makePdf('', 'Your body needs', 'Calories, macros and water', body, function (doc) {
+          doc.save('Yusuf-Magdy-Calorie-Targets.pdf');
+        }, function () { $('calcPdfMsg').innerHTML = '<div class="ym-note err">Could not build the PDF. Try again.</div>'; });
+      };
+    };
+  }
+
+  function renderAccount() {
+    if (!me) { renderLogin('#/account'); return; }
+    if (!memReady) { shell('<span class="ym-eyebrow">Members</span><h1 class="ym-h1">Loading...</h1>'); return; }
+    if (!mem) mem = {};
+    var active = memberActive();
+    var planName = plName(mem.plan && PLANS[mem.plan] ? PLANS[mem.plan].name : (mem.planName || '-'));
+    var head = '<h1 class="ym-h1">' + esc((prof && prof.name) || (me.email || '').split('@')[0]) + '</h1>';
+    var subscribed = !!(mem && (mem.plan || mem.planName));
+    if (!subscribed) {
+      shell(head + '<div class="ym-lockbox"><span class="ym-eyebrow">Not subscribed</span><h2 class="ym-h1" style="font-size:28px">You are not subscribed yet</h2>' +
+        '<p class="ym-sub" style="margin:0 auto 18px">Pick a plan and send the payment. Your plan, files and diet show up here the moment Yusuf confirms it.</p>' +
+        '<a class="ym-btn" href="#/plans">See the plans</a>' +
+        '<a class="ym-btn ghost" href="https://wa.me/' + esc(SET.whatsapp || '201033616765') + '?text=' + encodeURIComponent('Hi Yusuf, I want to start training.') + '" target="_blank" rel="noopener" style="margin-top:10px">Message Yusuf</a></div>' + ordersBlock());
+      loadOrders(); return;
+    }
+    if (!active) {
+      var overdue = !!(mem.paidUntil && Number(mem.paidUntil) < Date.now());
+      shell(head + '<div class="ym-lockbox"><span class="ym-eyebrow">Plan locked</span><h2 class="ym-h1" style="font-size:28px">' + (overdue ? 'Payment overdue' : 'Payment pending') + '</h2>' +
+        '<p class="ym-sub" style="margin:0 auto 18px">' + (overdue
+          ? 'Your subscription ended' + (mem.paidUntil ? ' on ' + dshort(mem.paidUntil) : '') + '. Files and diet plan stay locked until it is paid again.'
+          : 'Your files and diet plan are locked until the subscription is paid. Send the payment and Yusuf unlocks them right away.') + '</p>' +
+        '<a class="ym-btn" href="#/join?plan=' + (mem && mem.plan ? mem.plan : 'performance') + '">Pay now</a>' +
+        '<a class="ym-btn ghost" href="https://wa.me/' + esc(SET.whatsapp || '201033616765') + '?text=' + encodeURIComponent('Hi Yusuf, I want to renew my plan.') + '" target="_blank" rel="noopener" style="margin-top:10px">Message Yusuf</a></div>' + ordersBlock());
+      loadOrders(); return;
+    }
+    shell(head + '<div class="ym-card"><div class="ym-row" style="justify-content:space-between;align-items:center"><div><span class="ym-tag ok">Active</span><h3 class="ym-h2" style="margin:10px 0 2px">' + esc(planName) + '</h3>' +
+      '<p class="ym-sub" style="margin:0;font-size:12px">' + (mem.paidUntil ? 'Paid until ' + dshort(mem.paidUntil) : 'No renewal date set') + '</p></div>' +
+      '<a class="ym-btn ghost sm" href="#/join?plan=' + (mem.plan || 'performance') + '">Renew</a></div></div>' +
+      '<div id="ymDeliveries"><h2 class="ym-h2">From Yusuf</h2><div class="ym-list"><div class="ym-item"><p>Loading...</p></div></div></div>' + ordersBlock());
+    loadDeliveries();
+  }
+  function ordersBlock() { return '<h2 class="ym-h2">Your orders</h2><div class="ym-list" id="ymOrders"><div class="ym-item"><p>Loading...</p></div></div>'; }
+  function loadDeliveries() {
+    db.collection('deliveries').where('uid', '==', me.uid).get().then(function (qs) {
+      var rows = []; qs.forEach(function (d) { var x = d.data(); x.id = d.id; rows.push(x); });
+      rows.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+      var box = $('ymDeliveries');
+      if (!box) return;
+      if (!rows.length) box.innerHTML = '<h2 class="ym-h2">From Yusuf</h2><div class="ym-list"><div class="ym-item"><p>Nothing here yet. Your plan, files and diet show up the moment Yusuf sends them.</p></div></div>';
+      else box.innerHTML = '<h2 class="ym-h2">From Yusuf</h2><div class="ym-list">' + rows.map(function (r) {
+        var label = r.type === 'diet' ? 'Diet plan' : (r.type === 'file' ? 'File' : 'Note');
+        return '<div class="ym-item"><span class="ym-tag">' + esc(label) + '</span><h4 style="margin-top:8px">' + esc(r.title || label) + '</h4>' +
+          (r.body ? '<p>' + esc(r.body) + '</p>' : '') +
+          (r.url ? '<a class="ym-btn sm" style="margin-top:10px" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open file</a>' : '') +
+          '<div class="meta" style="margin-top:10px">' + dshort(r.createdAt) + '</div></div>';
+      }).join('') + '</div>';
+      loadOrders();
+      if (!rows.length) setTimeout(function () {
+        db.collection('deliveries').where('uid', '==', me.uid).get().then(function (q2) {
+          if (q2.empty || !$('ymDeliveries')) return;
+          var r2 = []; q2.forEach(function (d) { var x = d.data(); x.id = d.id; r2.push(x); });
+          r2.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+          $('ymDeliveries').innerHTML = '<h2 class="ym-h2">From Yusuf</h2><div class="ym-list">' + r2.map(function (r) {
+            var label = r.type === 'diet' ? 'Diet plan' : (r.type === 'file' ? 'File' : 'Note');
+            return '<div class="ym-item"><span class="ym-tag">' + esc(label) + '</span><h4 style="margin-top:8px">' + esc(r.title || label) + '</h4>' + (r.body ? '<p>' + esc(r.body) + '</p>' : '') + (r.url ? '<a class="ym-btn sm" style="margin-top:10px" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open file</a>' : '') + '</div>';
+          }).join('') + '</div>';
+        });
+      }, 1200);
+    }).catch(function () { var b = $('ymDeliveries'); if (b) b.innerHTML = '<h2 class="ym-h2">From Yusuf</h2><div class="ym-note err">Could not load your files. Refresh the page.</div>'; loadOrders(); });
+  }
+  function loadOrders() {
+    var box = $('ymOrders');
+    if (!box) return;
+    db.collection('orders').where('uid', '==', me.uid).get().then(function (qs) {
+      var rows = []; qs.forEach(function (d) { var x = d.data(); x.id = d.id; rows.push(x); });
+      rows.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+      if (!rows.length) { box.innerHTML = '<div class="ym-item"><p>No orders yet.</p></div>'; return; }
+      box.innerHTML = rows.map(function (o) {
+        var cls = o.status === 'confirmed' ? 'ok' : (o.status === 'rejected' ? 'bad' : 'pend');
+        return '<div class="ym-item"><div class="ym-row" style="justify-content:space-between"><span class="ym-tag ' + cls + '">' + esc(o.status) + '</span><span class="meta">' + dshort(o.createdAt) + '</span></div>' +
+          '<h4 style="margin-top:8px">' + esc(plName(o.planName || o.plan)) + ' - ' + egp(o.amount) + '</h4>' +
+          '<div class="meta">#' + esc((o.id || '').slice(-6).toUpperCase()) + (o.wallet ? ' - ' + esc(o.wallet) : '') + '</div></div>';
+      }).join('');
+    }).catch(function () { box.innerHTML = '<div class="ym-item"><p>Could not load orders.</p></div>'; });
+  }
+
+  function applyAuthToSite() {
+    var si = document.getElementById('navSignIn');
+    if (!si) return;
+    var box = document.getElementById('navAuth');
+    if (!box) {
+      box = document.createElement('span');
+      box.id = 'navAuth'; box.className = 'nav-auth';
+      si.parentNode.insertBefore(box, si.nextSibling);
+    }
+    if (me) {
+      si.style.display = 'none';
+      box.innerHTML = '<a class="button nav-signin" href="#/account">My plan</a>' +
+        (isAdmin() ? '<a class="button nav-signin" href="#/admin">Admin</a>' : '') +
+        '<button type="button" class="button nav-signin" id="navOut">Sign out</button>';
+      var o = document.getElementById('navOut');
+      if (o) o.onclick = function () { if (memUnsub) { try { memUnsub(); } catch (e) {} memUnsub = null; } if (auth) auth.signOut().then(function () { go(''); }, function () { go(''); }); };
+    } else {
+      si.style.display = '';
+      box.innerHTML = '';
+    }
+  }
+  function renderAdmin() { if (window.YMAdmin && window.YMAdmin.renderAdmin) return window.YMAdmin.renderAdmin(); }
+
+  function applySettingsToSite() {
+    var a = document.getElementById('freePdfBtn');
+    if (!a) return;
+    var url = SET.freePdfUrl || '';
+    var sec = document.getElementById('free-guide');
+    if (!url) { if (sec) sec.style.display = 'none'; return; }
+    a.setAttribute('href', url);
+    a.setAttribute('download', url.split('/').pop() || 'free-plan.pdf');
+    if (SET.freePdfName) {
+      var span = a.querySelector('.pdf-label');
+      if (span) span.textContent = SET.freePdfName;
+    }
+  }
+
+  function calcCardHtml() {
+    return '<article class="fs-card"><div><div class="fs-top"><span class="fs-tag">Free tool</span><span class="fs-price"><s>99 EGP</s> 0 EGP</span></div>' +
+      '<h3>Calorie &amp; macro calculator</h3><p>Your BMR, daily calories, macros and water, as a PDF in the same identity.</p></div>' +
+      '<a class="fs-dl" href="#/calc">Open the calculator <span>\u2192</span></a></article>';
+  }
+  function renderFreeSection() {
+    var grid = document.getElementById('fsGrid');
+    if (!grid) return;
+    var items = [];
+    if (SET.freePdfUrl) items.push({ title: SET.freePdfName || 'The 7-day starter week', url: SET.freePdfUrl, desc: 'Yusuf\u2019s free training week. Simple sessions, clear targets.', tag: 'Free PDF' });
+    db.collection('files').where('free', '==', true).get().then(function (qs) {
+      qs.forEach(function (d) {
+        var f = d.data();
+        items.push({ title: f.title || 'File', url: f.url || '', desc: f.desc || '', tag: 'Free' });
+      });
+      if (!items.length) { grid.innerHTML = '<div class="fs-card"><h3>Nothing here yet</h3><p>Free guides show up here.</p></div>' + calcCardHtml(); return; }
+      grid.innerHTML = items.map(function (i) {
+        return '<article class="fs-card"><div><div class="fs-top"><span class="fs-tag">' + esc(i.tag) + '</span></div>' +
+          '<h3>' + esc(i.title) + '</h3><p>' + esc(i.desc) + '</p></div>' +
+          (i.url ? '<a class="fs-dl" href="' + esc(i.url) + '" target="_blank" rel="noopener">Download <span>\u2193</span></a>' : '') + '</article>';
+      }).join('') + calcCardHtml();
+    }).catch(function () {
+      grid.innerHTML = items.map(function (i) {
+        return '<article class="fs-card"><div><div class="fs-top"><span class="fs-tag">' + esc(i.tag) + '</span></div><h3>' + esc(i.title) + '</h3><p>' + esc(i.desc) + '</p></div><a class="fs-dl" href="' + esc(i.url) + '" target="_blank" rel="noopener">Download <span>\u2193</span></a></article>';
+      }).join('') + calcCardHtml();
+    });
+  }
+
+  function track(kind) {
+    try {
+      var ref = db.doc('stats/overview');
+      db.runTransaction(function (tx) {
+        return tx.get(ref).then(function (d) {
+          var cur = d.exists ? d.data() : {};
+          var upd = { visits: cur.visits || 0, checkouts: cur.checkouts || 0, orders: cur.orders || 0, updatedAt: Date.now() };
+          if (kind === 'visit') upd.visits++;
+          if (kind === 'checkout_view') upd.checkouts++;
+          if (kind === 'order_created') upd.orders++;
+          tx.set(ref, upd);
+        });
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  window.YM = {
+    track: track, PLANS: PLANS, money: money, dt: dt, dshort: dshort, esc: esc, toast: toast,
+    isAdmin: isAdmin, shell: shell, go: go, S: S, renderAccount: renderAccount,
+    get db() { return db; }, get auth() { return auth; }, get me() { return me; }, get SET() { return SET; }, get fs() { return fs; }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+/* ===== Yusuf Magdy - admin panel + branded PDF ===== */
+(function () {
+  'use strict';
+  function A() { return window.YM; }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return A().esc(s); }
+  function money(n) { return A().money(n); }
+  function dt(t) { return A().dt(t); }
+  function dshort(t) { return A().dshort(t); }
+  var DAY = 86400000;
+  var TAB = 'orders';
+
+  function renderAdmin() {
+    var Y = A();
+    if (!Y || !Y.db) { return; }
+    if (!Y.me) { location.hash = '#/login'; return; }
+    if (!Y.isAdmin()) { Y.shell('<h1 class="ym-h1">Not allowed</h1><p class="ym-sub">This page is for Yusuf\'s admin account.</p><a class="ym-btn ghost" href="#/">Back</a>'); return; }
+    var tabs = [['orders', 'Orders'], ['members', 'Members'], ['send', 'Send'], ['files', 'Files'], ['coupons', 'Coupons'], ['stats', 'Stats'], ['settings', 'Settings']];
+    Y.shell('<span class="ym-eyebrow">Admin</span><h1 class="ym-h1">Control room</h1>' +
+      '<div class="ym-tabs">' + tabs.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" class="' + (TAB === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div><div id="ymPane"></div>');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) {
+      b.onclick = function () { TAB = b.getAttribute('data-tab'); renderAdmin(); };
+    });
+    if (TAB === 'orders') paneOrders();
+    else if (TAB === 'members') paneMembers();
+    else if (TAB === 'send') paneSend();
+    else if (TAB === 'files') paneFiles();
+    else if (TAB === 'coupons') paneCoupons();
+    else if (TAB === 'stats') paneStats();
+    else paneSettings();
+  }
+
+  /* ---- orders ---- */
+  function paneOrders() {
+    var db = A().db;
+    $('ymPane').innerHTML = '<div class="ym-list"><div class="ym-item"><p>Loading orders...</p></div></div>';
+    db.collection('orders').get().then(function (qs) {
+      var rows = []; qs.forEach(function (d) { var x = d.data(); x.id = d.id; rows.push(x); });
+      rows.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+      if (!rows.length) { $('ymPane').innerHTML = '<div class="ym-item"><p>No orders yet.</p></div>'; return; }
+      $('ymPane').innerHTML = '<div class="ym-list">' + rows.map(function (o) {
+        var cls = o.status === 'confirmed' ? 'ok' : (o.status === 'rejected' ? 'bad' : 'pend');
+        return '<div class="ym-item"><div class="ym-row" style="justify-content:space-between"><span class="ym-tag ' + cls + '">' + esc(o.status) + '</span><span class="meta">' + dt(o.createdAt) + '</span></div>' +
+          '<h4 style="margin-top:8px">' + esc(o.name || '') + ' - ' + esc(plName(o.planName || o.plan)) + ' - ' + egp(o.amount) + '</h4>' +
+          '<div class="meta">' + esc(o.email || '') + (o.phone ? ' - ' + esc(o.phone) : '') + (o.wallet ? ' - ' + esc(o.wallet) : '') + (o.sender ? ' - from ' + esc(o.sender) : '') + (o.coupon ? ' - coupon ' + esc(o.coupon) : '') + '</div>' +
+          (o.proof ? '<img src="' + o.proof + '" alt="transfer" style="max-width:170px;margin-top:10px;border:1px solid #ddd">' : '') +
+          (o.status === 'pending' ? '<div class="ym-row" style="margin-top:12px"><button class="ym-btn sm" data-ok="' + o.id + '">Confirm + activate</button><button class="ym-btn ghost sm" data-no="' + o.id + '">Reject</button></div>' : '') +
+          '</div>';
+      }).join('') + '</div>';
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ok]'), function (b) {
+        b.onclick = function () { confirmOrder(b.getAttribute('data-ok'), rows); };
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-no]'), function (b) {
+        b.onclick = function () { A().db.doc('orders/' + b.getAttribute('data-no')).update({ status: 'rejected', reviewedAt: Date.now() }).then(function () { A().toast('Order rejected'); paneOrders(); }); };
+      });
+    });
+  }
+  function confirmOrder(id, rows) {
+    var o = rows.filter(function (x) { return x.id === id; })[0];
+    if (!o) return;
+    var now = Date.now();
+    var paidUntil = now + 30 * DAY;
+    A().db.doc('orders/' + id).update({ status: 'confirmed', reviewedAt: now }).then(function () {
+      return A().db.doc('members/' + o.uid).set({ plan: o.plan, planName: o.planName || o.plan, status: 'active', since: now, paidUntil: paidUntil, nextDue: paidUntil, lastOrder: id, updatedAt: now }, { merge: true });
+    }).then(function () { A().toast('Confirmed - member activated for 30 days'); paneOrders(); })
+      .catch(function (e) { A().toast('Failed: ' + e.message); });
+  }
+
+  /* ---- members ---- */
+  function paneMembers() {
+    var db = A().db;
+    $('ymPane').innerHTML = '<div class="ym-list"><div class="ym-item"><p>Loading members...</p></div></div>';
+    Promise.all([db.collection('members').get(), db.collection('users').get()]).then(function (res) {
+      var qs = res[0], users = {};
+      res[1].forEach(function (d) { users[d.id] = d.data(); });
+      var rows = []; qs.forEach(function (d) { var x = d.data(); x.uid = d.id; x.user = users[d.id] || {}; rows.push(x); });
+      if (!rows.length) { $('ymPane').innerHTML = '<div class="ym-item"><p>No members yet. Confirm an order to create one.</p></div>'; return; }
+      var now = Date.now();
+      var due = rows.filter(function (m) { return !m.lastCheckin || (now - m.lastCheckin) > 7 * DAY; });
+      var checkBlock = '<div class="ym-card"><span class="ym-eyebrow">Weekly check-ins</span>' +
+        '<p class="ym-sub" style="margin-bottom:10px">' + (due.length ? due.length + ' member(s) need this week\u2019s check-in.' : 'Everyone is checked in this week.') + '</p>' +
+        (due.length ? '<div class="ym-list">' + due.map(function (m) {
+          var nm = (m.user && m.user.name) || 'there';
+          var ph = (m.user && m.user.phone) || '';
+          var txt = 'Hi ' + nm + ', this is Yusuf Magdy Training. Weekly check-in: what is your weight today and how did training go this week? Your page: https://att645355.github.io/yusuf-magdy/#/account';
+          return '<div class="ym-item"><div class="ym-row" style="justify-content:space-between"><b>' + esc(nm) + '</b><span class="meta">' + (m.lastCheckin ? 'last ' + dshort(m.lastCheckin) : 'never') + '</span></div>' +
+            '<div class="meta" style="margin-top:4px">' + esc(ph || m.uid.slice(0, 10)) + '</div>' +
+            '<div class="ym-row" style="margin-top:10px"><a class="ym-btn sm" target="_blank" rel="noopener" href="https://wa.me/' + esc(ph.replace(/[^0-9]/g, '').replace(/^0/, '20')) + '?text=' + encodeURIComponent(txt) + '">Send on WhatsApp</a>' +
+            '<button class="ym-btn ghost sm" data-ci="' + m.uid + '">Mark sent</button></div></div>';
+        }).join('') + '</div>' : '') + '</div>';
+      $('ymPane').innerHTML = checkBlock + '<div class="ym-list">' + rows.map(function (m) {
+        var late = m.status !== 'active' || (m.paidUntil && m.paidUntil < now);
+        return '<div class="ym-item"><div class="ym-row" style="justify-content:space-between"><span class="ym-tag ' + (late ? 'bad' : 'ok') + '">' + (late ? 'overdue' : 'active') + '</span><span class="meta">' + (m.paidUntil ? 'due ' + dshort(m.paidUntil) : '') + '</span></div>' +
+          '<h4 style="margin-top:8px">' + esc(m.planName || m.plan || '') + '</h4><div class="meta">' + esc(m.uid) + '</div>' +
+          '<div class="ym-row" style="margin-top:12px"><button class="ym-btn sm" data-ext="' + m.uid + '">+30 days</button>' +
+          '<button class="ym-btn ghost sm" data-due="' + m.uid + '">Mark overdue</button>' +
+          '<a class="ym-btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('Hi, this is Yusuf Magdy Training. Weekly check-in: how is your weight and training going this week? Your page: https://att645355.github.io/yusuf-magdy/#/account') + '">Weekly message</a></div></div>';
+      }).join('') + '</div>';
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ci]'), function (b) {
+        b.onclick = function () {
+          var uid = b.getAttribute('data-ci');
+          var m = rows.filter(function (x) { return x.uid === uid; })[0] || {};
+          var nm = (m.user && m.user.name) || '';
+          Promise.all([
+            A().db.doc('members/' + uid).set({ lastCheckin: Date.now() }, { merge: true }),
+            A().db.collection('deliveries').add({ uid: uid, type: 'note', title: 'Weekly check-in', body: 'How is your weight and training this week? Reply here or on WhatsApp.', url: '', createdAt: Date.now(), by: A().me.email })
+          ]).then(function () { A().toast('Check-in sent'); paneMembers(); });
+        };
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ext]'), function (b) {
+        b.onclick = function () {
+          var uid = b.getAttribute('data-ext');
+          var m = rows.filter(function (x) { return x.uid === uid; })[0] || {};
+          var base = (m.paidUntil && m.paidUntil > Date.now()) ? m.paidUntil : Date.now();
+          var next = base + 30 * DAY;
+          A().db.doc('members/' + uid).set({ status: 'active', paidUntil: next, nextDue: next, updatedAt: Date.now() }, { merge: true }).then(function () { A().toast('Extended'); paneMembers(); });
+        };
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-due]'), function (b) {
+        b.onclick = function () { A().db.doc('members/' + b.getAttribute('data-due')).set({ status: 'due', updatedAt: Date.now() }, { merge: true }).then(function () { A().toast('Marked overdue'); paneMembers(); }); };
+      });
+    });
+  }
+
+  /* ---- send ---- */
+  function paneSend() {
+    $('ymPane').innerHTML = '<div class="ym-card"><span class="ym-eyebrow">Send to one member</span>' +
+      '<div class="ym-field"><label>Member (email or uid)</label><input class="ym-input" id="sdWho" placeholder="member@email.com"></div>' +
+      '<div class="ym-field"><label>Type</label><select class="ym-select" id="sdType"><option value="file">File</option><option value="diet">Diet plan</option><option value="note">Note</option></select></div>' +
+      '<div class="ym-field"><label>Title</label><input class="ym-input" id="sdTitle" placeholder="Week 1 plan"></div>' +
+      '<div class="ym-field"><label>Message / details</label><textarea class="ym-area" id="sdBody" placeholder="Write what he needs to know..."></textarea></div>' +
+      '<div class="ym-field"><label>File link (Drive, PDF, anything)</label><input class="ym-input" id="sdUrl" placeholder="https://..."></div>' +
+      '<button class="ym-btn" id="sdGo" type="button">Send</button><div id="sdMsg"></div></div>' +
+      '<div class="ym-card"><span class="ym-eyebrow">Or make a branded PDF</span><p class="ym-sub">Write the plan, get a PDF in the site\'s own look, send it to the member.</p>' +
+      '<button class="ym-btn ghost" id="pdfOpen" type="button">Open the PDF builder</button></div>';
+    $('sdGo').onclick = function () {
+      var who = $('sdWho').value.trim(), type = $('sdType').value, title = $('sdTitle').value.trim(), body = $('sdBody').value, url = $('sdUrl').value.trim();
+      if (!who || !title) { $('sdMsg').innerHTML = '<div class="ym-note err">Member and title are required.</div>'; return; }
+      var db = A().db;
+      var q = who.indexOf('@') > -1 ? db.collection('users').where('email', '==', who).limit(1).get() : db.collection('users').doc(who).get().then(function (d) { return { empty: !d.exists, docs: [d] }; });
+      Promise.resolve(q).then(function (qs) {
+        if (!qs.empty && qs.docs && qs.docs.length && qs.docs[0].exists === false) { $('sdMsg').innerHTML = '<div class="ym-note err">No member with that id.</div>'; return; }
+        var doc = qs.docs[0];
+        if (!doc) { $('sdMsg').innerHTML = '<div class="ym-note err">No member with that email.</div>'; return; }
+        var uid = doc.id;
+        return db.collection('deliveries').add({ uid: uid, type: type, title: title, body: body, url: url, createdAt: Date.now(), by: A().me.email }).then(function () {
+          $('sdMsg').innerHTML = '<div class="ym-note">Sent. It is on his page now.</div>';
+          $('sdTitle').value = ''; $('sdBody').value = ''; $('sdUrl').value = '';
+        });
+      }).catch(function (e) { $('sdMsg').innerHTML = '<div class="ym-note err">' + esc(e.message) + '</div>'; });
+    };
+    $('pdfOpen').onclick = function () { buildPdf(); };
+  }
+
+  /* ---- files ---- */
+  function paneFiles() {
+    var db = A().db;
+    $('ymPane').innerHTML = '<div class="ym-card"><span class="ym-eyebrow">Add a file</span>' +
+      '<div class="ym-field"><label>Title</label><input class="ym-input" id="flTitle" placeholder="Push day plan"></div>' +
+      '<div class="ym-field"><label>Short line</label><input class="ym-input" id="flDesc" placeholder="What it is"></div>' +
+      '<div class="ym-field"><label>Link (PDF, Drive, anything)</label><input class="ym-input" id="flUrl" placeholder="https://..." dir="ltr"></div>' +
+      '<div class="ym-field"><label><input type="checkbox" id="flFree" checked> Free for everyone</label></div>' +
+      '<button class="ym-btn" id="flGo" type="button">Save file</button><div id="flMsg"></div></div><div id="flList" class="ym-list"></div>';
+    $('flGo').onclick = function () {
+      var t = $('flTitle').value.trim(), u = $('flUrl').value.trim();
+      if (!t || !u) { $('flMsg').innerHTML = '<div class="ym-note err">Title and link are required.</div>'; return; }
+      db.collection('files').add({ title: t, desc: $('flDesc').value.trim(), url: u, free: $('flFree').checked, createdAt: Date.now() }).then(function () {
+        $('flMsg').innerHTML = '<div class="ym-note">Saved. ' + ($('flFree').checked ? 'It is on the free section now.' : '') + '</div>';
+        $('flTitle').value = ''; $('flDesc').value = ''; $('flUrl').value = '';
+        listFiles();
+      }).catch(function (e) { $('flMsg').innerHTML = '<div class="ym-note err">' + esc(e.message) + '</div>'; });
+    };
+    listFiles();
+  }
+  function listFiles() {
+    A().db.collection('files').get().then(function (qs) {
+      var rows = []; qs.forEach(function (d) { var x = d.data(); x.id = d.id; rows.push(x); });
+      rows.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+      $('flList').innerHTML = rows.length ? rows.map(function (f) {
+        return '<div class="ym-item"><div class="ym-row" style="justify-content:space-between"><b>' + esc(f.title) + '</b><span class="ym-tag ' + (f.free ? 'ok' : '') + '">' + (f.free ? 'free' : 'paid') + '</span></div>' +
+          '<div class="meta" style="margin-top:6px">' + esc(f.desc || '') + ' - <span dir="ltr">' + esc(f.url) + '</span></div>' +
+          '<div class="ym-row" style="margin-top:10px"><button class="ym-btn ghost sm" data-ff="' + f.id + '">' + (f.free ? 'Make paid' : 'Make free') + '</button>' +
+          '<button class="ym-btn ghost sm" data-fd="' + f.id + '">Delete</button></div></div>';
+      }).join('') : '<div class="ym-item"><p>No files yet.</p></div>';
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ff]'), function (b) {
+        b.onclick = function () {
+          var id = b.getAttribute('data-ff');
+          var f = rows.filter(function (x) { return x.id === id; })[0];
+          A().db.doc('files/' + id).update({ free: !f.free }).then(function () { listFiles(); });
+        };
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-fd]'), function (b) {
+        b.onclick = function () { A().db.doc('files/' + b.getAttribute('data-fd')).delete().then(function () { listFiles(); }); };
+      });
+    });
+  }
+
+  /* ---- coupons ---- */
+  function paneCoupons() {
+    var db = A().db;
+    $('ymPane').innerHTML = '<div class="ym-card"><span class="ym-eyebrow">New coupon</span>' +
+      '<div class="ym-field"><label>Code</label><input class="ym-input" id="cpCode" placeholder="YUSUF20"></div>' +
+      '<div class="ym-field"><label>Type</label><select class="ym-select" id="cpType"><option value="percent">Percent %</option><option value="fixed">Fixed EGP</option></select></div>' +
+      '<div class="ym-field"><label>Value</label><input class="ym-input" id="cpVal" placeholder="20"></div>' +
+      '<div class="ym-field"><label>Max uses (empty = unlimited)</label><input class="ym-input" id="cpLimit" placeholder="50"></div>' +
+      '<div class="ym-field"><label>Expires (date)</label><input class="ym-input" id="cpExp" type="date"></div>' +
+      '<button class="ym-btn" id="cpGo" type="button">Create coupon</button><div id="cpMsg"></div></div><div id="cpList" class="ym-list"></div>';
+    $('cpGo').onclick = function () {
+      var code = $('cpCode').value.trim().toUpperCase();
+      var val = Number($('cpVal').value);
+      if (!code || !val) { $('cpMsg').innerHTML = '<div class="ym-note err">Code and value are required.</div>'; return; }
+      var exp = $('cpExp').value ? new Date($('cpExp').value).getTime() : 0;
+      db.collection('coupons').add({ code: code, type: $('cpType').value, value: val, limit: Number($('cpLimit').value) || 0, used: 0, expiresAt: exp, active: true, createdAt: Date.now() }).then(function () {
+        $('cpMsg').innerHTML = '<div class="ym-note">Coupon ' + esc(code) + ' created.</div>'; $('cpCode').value = ''; $('cpVal').value = ''; listCoupons();
+      });
+    };
+    listCoupons();
+  }
+  function listCoupons() {
+    var db = A().db;
+    db.collection('coupons').get().then(function (qs) {
+      var rows = []; qs.forEach(function (d) { var x = d.data(); x.id = d.id; rows.push(x); });
+      rows.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+      $('cpList').innerHTML = rows.length ? rows.map(function (c) {
+        return '<div class="ym-item"><div class="ym-row" style="justify-content:space-between"><b>' + esc(c.code) + '</b><span class="ym-tag ' + (c.active ? 'ok' : 'bad') + '">' + (c.active ? 'on' : 'off') + '</span></div>' +
+          '<div class="meta" style="margin-top:6px">' + (c.type === 'percent' ? c.value + '%' : money(c.value) + ' EGP') + ' - used ' + (c.used || 0) + (c.limit ? '/' + c.limit : '') + (c.expiresAt ? ' - expires ' + dshort(c.expiresAt) : '') + '</div>' +
+          '<button class="ym-btn ghost sm" style="margin-top:10px" data-tog="' + c.id + '">' + (c.active ? 'Turn off' : 'Turn on') + '</button></div>';
+      }).join('') : '<div class="ym-item"><p>No coupons yet.</p></div>';
+      Array.prototype.forEach.call(document.querySelectorAll('[data-tog]'), function (b) {
+        b.onclick = function () {
+          var id = b.getAttribute('data-tog');
+          var c = rows.filter(function (x) { return x.id === id; })[0];
+          A().db.doc('coupons/' + id).update({ active: !c.active }).then(function () { listCoupons(); });
+        };
+      });
+    });
+  }
+
+  /* ---- stats ---- */
+  function paneStats() {
+    var db = A().db;
+    $('ymPane').innerHTML = '<div class="ym-kpis" id="stK"></div><div class="ym-card"><p class="ym-sub" style="margin:0">Visits are page loads, checkouts are people who opened the payment page, orders are completed submissions. The gap between them is where people drop off.</p></div>';
+    Promise.all([db.doc('stats/overview').get(), db.collection('orders').get(), db.collection('members').get()]).then(function (r) {
+      var s = r[0].exists ? r[0].data() : {};
+      var orders = r[1].size, members = r[2].size, paid = 0;
+      r[2].forEach(function (d) { var m = d.data(); if (m.status === 'active' && (!m.paidUntil || m.paidUntil > Date.now())) paid++; });
+      var visits = s.visits || 0, chk = s.checkouts || 0;
+      var conv = visits ? Math.round((orders / visits) * 100) : 0;
+      $('stK').innerHTML = kpi(visits, 'Visitors') + kpi(chk, 'Opened checkout') + kpi(orders, 'Orders') + kpi(paid + '/' + members, 'Active members') + kpi(conv + '%', 'Visit to order');
+    });
+  }
+  function kpi(v, l) { return '<div class="ym-kpi"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>'; }
+
+  /* ---- settings ---- */
+  function paneSettings() {
+    var S = A().SET || {};
+    var wallets = S.wallets || [];
+    $('ymPane').innerHTML = '<div class="ym-card"><span class="ym-eyebrow">Wallet numbers</span>' +
+      wallets.map(function (w, i) {
+        return '<div class="ym-field"><label>' + esc(w.name) + '</label><input class="ym-input" data-wnum="' + i + '" value="' + esc(w.number || '') + '" placeholder="01xxxxxxxxx" dir="ltr"></div>';
+      }).join('') +
+      '<button class="ym-btn" id="stW" type="button">Save wallet numbers</button></div>' +
+      '<div class="ym-card"><span class="ym-eyebrow">Free PDF</span>' +
+      '<div class="ym-field"><label>Link</label><input class="ym-input" id="stPdf" value="' + esc(S.freePdfUrl || '') + '" placeholder="Yusuf-Magdy-Free-Training-Plan.pdf" dir="ltr"></div>' +
+      '<div class="ym-field"><label>Label</label><input class="ym-input" id="stPdfName" value="' + esc(S.freePdfName || '') + '"></div>' +
+      '<button class="ym-btn" id="stP" type="button">Save free PDF</button>' +
+      '<p class="ym-sub" style="margin:12px 0 0;font-size:12px">Leave the link empty to remove the free PDF from the site.</p></div>' +
+      '<div id="stMsg"></div>';
+    $('stW').onclick = function () {
+      var next = wallets.map(function (w, i) {
+        var el = document.querySelector('[data-wnum="' + i + '"]');
+        return { id: w.id, name: w.name, ar: w.ar || '', color: w.color || '#111', number: (el ? el.value.trim() : '') };
+      });
+      A().db.doc('settings/site').set({ wallets: next }, { merge: true }).then(function () { A().toast('Saved'); });
+    };
+    $('stP').onclick = function () {
+      A().db.doc('settings/site').set({ freePdfUrl: $('stPdf').value.trim(), freePdfName: $('stPdfName').value.trim() }, { merge: true }).then(function () { A().toast('Saved'); });
+    };
+  }
+
+  /* ---- branded PDF builder ---- */
+  function buildPdf() {
+    var Y = A();
+    Y.shell('<span class="ym-eyebrow">PDF builder</span><h1 class="ym-h1">Make a plan PDF</h1>' +
+      '<p class="ym-sub">Type the text. The PDF comes out in the site\'s own look: black, neon, Yusuf\'s photo on the cover.</p>' +
+      '<div class="ym-card"><div class="ym-field"><label>Client name</label><input class="ym-input" id="pdName" placeholder="Ahmed"></div>' +
+      '<div class="ym-field"><label>Title</label><input class="ym-input" id="pdTitle" value="Training and nutrition plan"></div>' +
+      '<div class="ym-field"><label>Subtitle</label><input class="ym-input" id="pdSub" placeholder="4 weeks - Performance plan"></div>' +
+      '<div class="ym-field"><label>Body (use "## " for a section heading, "- " for a bullet)</label><textarea class="ym-area" id="pdBody" style="min-height:260px" placeholder="## Training\n- Day 1: Push\n- Day 2: Pull\n\n## Nutrition\n- Protein 150g\n- Water 3L"></textarea></div>' +
+      '<div class="ym-row"><button class="ym-btn" id="pdMake" type="button">Build PDF</button><button class="ym-btn ghost" id="pdBack" type="button">Back</button></div><div id="pdMsg"></div></div>');
+    $('pdBack').onclick = function () { TAB = 'send'; renderAdmin(); };
+    $('pdMake').onclick = function () {
+      $('pdMsg').innerHTML = '<div class="ym-note">Building...</div>';
+      makePdf($('pdName').value.trim(), $('pdTitle').value.trim() || 'Plan', $('pdSub').value.trim(), $('pdBody').value, function (doc) {
+        doc.save('Yusuf-Magdy-' + ($('pdName').value.trim() || 'plan').replace(/\s+/g, '-') + '.pdf');
+        $('pdMsg').innerHTML = '<div class="ym-note">Done. The PDF is downloading.</div>';
+      }, function (e) { $('pdMsg').innerHTML = '<div class="ym-note err">' + esc(e.message || 'PDF failed') + '</div>'; });
+    };
+  }
+
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = res; s.onerror = function () { rej(new Error('Could not load ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function makePdf(name, title, sub, body, done, fail) {
+    loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').then(function () {
+      return new Promise(function (res) {
+        var im = new Image();
+        im.onload = function () {
+          try {
+            var S = 640, c = document.createElement('canvas'); c.width = S; c.height = S;
+            var cx = c.getContext('2d');
+            cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+            var side = Math.round(im.width * 0.46);
+            if (side > im.height) side = im.height;
+            var sx = Math.round((im.width - side) / 2);
+            var sy = Math.round(im.height * 0.01);
+            if (sy + side > im.height) sy = im.height - side;
+            cx.drawImage(im, sx, sy, side, side, 0, 0, S, S);
+            res(c.toDataURL('image/jpeg', 0.95));
+          } catch (e) { res(null); }
+        };
+        im.onerror = function () { res(null); };
+        im.src = 'images/IMG_magdy.PNG';
+      });
+    }).then(function (photo) {
+      var jsPDF = window.jspdf.jsPDF;
+      var doc = new jsPDF({ unit: 'pt', format: 'a4' });
+      var W = 595.28, H = 841.89, M = 48, ACID = [201, 255, 26], INK = [12, 13, 12], GREY = [120, 122, 115];
+      // cover
+      doc.setFillColor(INK[0], INK[1], INK[2]); doc.rect(0, 0, W, H, 'F');
+      doc.setFillColor(ACID[0], ACID[1], ACID[2]); doc.rect(0, 0, W, 6, 'F');
+      // dark identity header band (black + neon, same as the site)
+      var BAND = [16, 19, 11];
+      doc.setFillColor(BAND[0], BAND[1], BAND[2]); doc.rect(0, 0, W, 218, 'F');
+      doc.setFillColor(ACID[0], ACID[1], ACID[2]); doc.rect(0, 218, W, 3, 'F');
+      var PS = 96;
+      if (photo) {
+        doc.addImage(photo, 'JPEG', M, 56, PS, PS);
+        doc.setDrawColor(ACID[0], ACID[1], ACID[2]); doc.setLineWidth(2.6); doc.rect(M, 56, PS, PS, 'S');
+      } else {
+        doc.setFillColor(ACID[0], ACID[1], ACID[2]); doc.rect(M, 56, PS, PS, 'F');
+        doc.setTextColor(INK[0], INK[1], INK[2]); doc.setFont('helvetica', 'bold'); doc.setFontSize(26); doc.text('YM', M + 26, 114);
+      }
+      doc.setTextColor(ACID[0], ACID[1], ACID[2]); doc.setFontSize(10); doc.setFont('helvetica', 'normal');
+      doc.text('YUSUF MAGDY  /  PRIVATE TRAINING SYSTEM', M, 190);
+      doc.setTextColor(250, 250, 247); doc.setFont('helvetica', 'bold'); doc.setFontSize(34);
+      var lines = doc.splitTextToSize(title, W - M * 2 - 10);
+      doc.text(lines.slice(0, 3), M, 272);
+      var y = 272 + lines.slice(0, 3).length * 38;
+      if (sub) { doc.setFont('helvetica', 'normal'); doc.setFontSize(13); doc.setTextColor(190, 190, 185); doc.text(doc.splitTextToSize(sub, W - M * 2), M, y + 12); }
+      if (name) { doc.setFontSize(11); doc.setTextColor(ACID[0], ACID[1], ACID[2]); doc.text('PREPARED FOR ' + String(name).toUpperCase(), M, H - 96); }
+      doc.setFontSize(9); doc.setTextColor(120, 120, 115); doc.text('Built with discipline / Cairo, Egypt', M, H - 60);
+      // body pages
+      function pageHeader() {
+        doc.setFillColor(BAND[0], BAND[1], BAND[2]); doc.rect(0, 0, W, 64, 'F');
+        doc.setFillColor(ACID[0], ACID[1], ACID[2]); doc.rect(0, 64, W, 2.4, 'F');
+        doc.setTextColor(ACID[0], ACID[1], ACID[2]); doc.setFont('helvetica', 'bold'); doc.setFontSize(8);
+        doc.text('YUSUF MAGDY  /  PRIVATE TRAINING SYSTEM', M, 38);
+      }
+      doc.addPage(); pageHeader();
+      var py = 104;
+      function newPage() { doc.addPage(); pageHeader(); py = 104; }
+      var blocks = String(body || '').split(/\n/);
+      blocks.forEach(function (raw) {
+        var line = raw.replace(/\s+$/, '');
+        if (py > H - 70) newPage();
+        if (/^##\s+/.test(line)) {
+          py += 8;
+          doc.setFillColor(ACID[0], ACID[1], ACID[2]); doc.rect(M, py - 11, 24, 3, 'F');
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(INK[0], INK[1], INK[2]);
+          doc.text(line.replace(/^##\s+/, ''), M, py + 8); py += 30;
+        } else if (/^[-*]\s+/.test(line)) {
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(40, 42, 38);
+          var t = doc.splitTextToSize(line.replace(/^[-*]\s+/, ''), W - M * 2 - 18);
+          doc.setFillColor(ACID[0], ACID[1], ACID[2]); doc.circle(M + 3, py - 3, 2.2, 'F');
+          doc.text(t, M + 18, py);
+          py += t.length * 15 + 6;
+        } else if (line === '') {
+          py += 8;
+        } else {
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(40, 42, 38);
+          var t2 = doc.splitTextToSize(line, W - M * 2);
+          doc.text(t2, M, py);
+          py += t2.length * 15 + 4;
+        }
+      });
+      var pages = doc.getNumberOfPages();
+      for (var i = 2; i <= pages; i++) {
+        doc.setPage(i);
+        doc.setFontSize(8); doc.setTextColor(150, 150, 145);
+        doc.text('Yusuf Magdy Training  /  page ' + (i - 1) + ' of ' + (pages - 1), M, H - 34);
+        doc.setFillColor(ACID[0], ACID[1], ACID[2]); doc.rect(0, H - 6, W, 6, 'F');
+      }
+      done(doc);
+    }).catch(fail);
+  }
+
+  var orig = window.renderAdmin;
+  window.renderAdmin = renderAdmin;
+  window.YMAdmin = { renderAdmin: renderAdmin, makePdf: makePdf };
+})();
+
+  </script>
+
+<script>
+(function () {
+  var DICT = {"YUSUF MAGDY — TRAINING, BUILT DIFFERENT": "يوسف مجدي — تدريب بمعايير مختلفة", "Sign in": "تسجيل الدخول", "The method": "الطريقة", "Programs": "البرامج", "Memberships": "الاشتراكات", "Free": "مجاني", "Yusuf's story": "قصة يوسف", "Join the standard": "ابدأ المعيار", "Online coaching / Cairo to everywhere": "تدريب أونلاين / من القاهرة للعالم", "Make your": "خلي", "discipline": "انضباطك", "visible.": "ظاهر.", "A clear online system to build strength, discipline, and visible progress.": "نظام أونلاين واضح يبني القوة والانضباط والتقدم اللي تشوفه بعينك.", "Start training": "ابدأ التدريب", "See the method": "شوف الطريقة", "Built for the committed / 01—365": "مصمّم للملتزمين / ٠١—٣٦٥", "No shortcuts / only standards": "مفيش طرق مختصرة / معايير بس", "Y.M. / 2025": "ي.م / ٢٠٢٥", "Strength that shows": "قوة تبان", "Discipline over mood": "الانضباط قبل المزاج", "The Yusuf Magdy method": "طريقة يوسف مجدي", "Built, not wished for": "مبني، مش أمنيات", "01 / The philosophy": "٠١ / الفلسفة", "Your body is the": "جسمك هو", "receipt.": "الإيصال.", "Training, food, recovery, and mindset moving in one direction.": "تمرين وأكل وراحة وتفكير ماشيين في اتجاه واحد.", "Less guessing.": "تخمين أقل.", "More progress.": "تقدم أكتر.", "A repeatable system. Clear sessions. Weekly targets. Real accountability.": "نظام تقدر تكرره. تمرينات واضحة. أهداف أسبوعية. متابعة حقيقية.", "Pillars that move": "أعمدة تحرّك", "everything forward": "كل حاجة لقدام", "02 / The system": "٠٢ / النظام", "Simple to": "سهل", "start.": "تبدأ.", "Hard to fake.": "صعب تتظاهر بيه.", "Clear training, honest feedback, better results.": "تمرين واضح، رأي صريح، نتايج أحسن.", "Body": "الجسم", "Train with intent.": "اتمرن بهدف.", "Structured sessions that make your effort count, whether you train at home or in a fully equipped gym.": "جلسات منظّمة بتخلي مجهودك يجيب نتيجة، سواء بتتمرن في البيت أو في جيم كامل.", "Fuel": "الوقود", "Eat like results matter.": "كل كأن النتيجة فارقة.", "Flexible nutrition built around your actual life, your goal, and the food you will keep eating after week one.": "تغذية مرنة مبنية على حياتك الحقيقية وهدفك والأكل اللي هتكمل عليه بعد أول أسبوع.", "Mind": "العقل", "Become consistent.": "خليك ثابت.", "Weekly accountability that closes the gap between what you know and what you actually do.": "متابعة أسبوعية تقفل الفرق بين اللي تعرفه واللي بتعمله فعلاً.", "03 / The programs": "٠٣ / البرامج", "Choose your": "اختار", "next level.": "مستواك الجاي.", "Every program is designed around a different starting point. Pick the one that matches the standard you are ready to hold.": "كل برنامج مبني على نقطة بداية مختلفة. اختار اللي يناسب المعيار اللي مستعد تلتزم بيه.", "Build strength": "ابني قوة", "Cut with control": "نشّف بتحكم", "Reset the standard": "ابدأ من جديد بمعيار", "PROGRAM / 01": "برنامج / ٠١", "Build": "ابني", "different.": "بشكل مختلف.", "Strength / Muscle / Performance": "قوة / عضل / أداء", "For the person who wants to get noticeably stronger": "للي عايز يبقى أقوى بشكل واضح", "The strength architecture.": "هندسة القوة.", "A progressive system that takes the guesswork out of building a powerful body. Your numbers move. Your shape follows.": "نظام متدرج بيشيل التخمين من بناء جسم قوي. أرقامك بتتحرك، وشكلك بيمشي وراها.", "Weeks": "أسابيع", "Sessions": "جلسات", "Check-ins / mo": "متابعات / شهر", "Support": "دعم", "Personal training plan": "خطة تمرين شخصية", "Exercise video library": "مكتبة فيديوهات التمرين", "Nutrition direction": "توجيه غذائي", "Weekly progress review": "مراجعة تقدم أسبوعية", "Order this program": "اطلب البرنامج", "PROGRAM / 02": "برنامج / ٠٢", "Cut": "نشّف", "clean.": "بشكل نظيف.", "Definition / Energy / Confidence": "تعريف / طاقة / ثقة", "For the person who wants to reveal the work": "للي عايز يظهر نتيجة شغله", "The definition protocol.": "بروتوكول التعريف.", "Lose fat without losing your strength, your energy, or your social life. A controlled approach built for a result that lasts.": "نزّل دهون من غير ما تخسر قوتك ولا طاقتك ولا حياتك الاجتماعية. طريقة محسوبة بنتيجة بتفضل.", "Goal-specific training": "تمرين مخصوص لهدفك", "Calorie and macro guide": "دليل السعرات والماكروز", "Weekly adjustments": "تعديلات أسبوعية", "Progress tracking": "متابعة التقدم", "PROGRAM / 03": "برنامج / ٠٣", "Reset": "ابدأ من جديد", "fully.": "بالكامل.", "Habits / Momentum / Clarity": "عادات / استمرارية / وضوح", "For the person ready to stop starting over": "للي جاهز يبطّل يبدأ من الأول كل مرة", "The consistency reset.": "إعادة ضبط الاستمرارية.", "Rebuild your routine from the ground up. This is the entry point for momentum, structure, and a standard you can repeat.": "ابني روتينك من الصفر. دي نقطة البداية للاستمرارية والنظام والمعيار اللي تقدر تكرره.", "Foundational workouts": "تمرينات أساسية", "Habit scorecard": "كارت تقييم العادات", "Daily direction": "توجيه يومي", "Accountability check-ins": "متابعات والتزام", "04 / Memberships": "٠٤ / الاشتراكات", "Invest in the": "استثمر في", "standard.": "المعيار.", "Choose your level of support. All plans are built to move you forward, not keep you subscribed.": "اختار مستوى الدعم. كل الخطط مبنية تقدّمك، مش تخلّيك مشترك وخلاص.", "Start here": "ابدأ من هنا", "Foundation": "الأساس", "The direction you need to finally make your training consistent.": "التوجيه اللي محتاجه عشان تمرينك يبقى منتظم أخيرًا.", "EGP / month": "جنيه / شهر", "Personalized training plan": "خطة تمرين مخصصة", "Nutrition starter guide": "دليل تغذية للمبتدئين", "Monthly progress review": "مراجعة تقدم شهرية", "Exercise technique library": "مكتبة تقنية التمرين", "Join this plan": "اشترك في الخطة دي", "Most chosen": "الأكثر اختيارًا", "Performance": "الأداء", "The full system for visible progress and weekly accountability.": "النظام الكامل لتقدم واضح ومتابعة أسبوعية.", "Fully personalized program": "برنامج مخصص بالكامل", "Nutrition plan with adjustments": "خطة تغذية بتعديلات", "Weekly check-in and review": "متابعة ومراجعة أسبوعية", "Direct WhatsApp support": "دعم مباشر على واتساب", "Progress dashboard": "لوحة التقدم", "For the serious": "للجادين", "Inner Circle": "الدائرة الخاصة", "High-touch coaching for a complete transformation with no blind spots.": "تدريب قريب جدًا لتحول كامل بدون نقاط عمياء.", "Everything in Performance": "كل حاجة في الأداء", "Two calls every month": "مكالمتين كل شهر", "Priority WhatsApp access": "أولوية في الواتساب", "Advanced nutrition strategy": "استراتيجية تغذية متقدمة", "Full lifestyle audit": "تقييم شامل لنمط الحياة", "Apply for this plan": "قدّم على الخطة دي", "All plans begin with a quick WhatsApp assessment so the right path is clear from day one.": "كل الخطط بتبدأ بتقييم سريع على واتساب عشان الطريق الصح يبقى واضح من أول يوم.", "Free / Start today": "مجاني / ابدأ النهاردة", "Your first week.": "أول أسبوع ليك.", "Already planned.": "متخطّط بالفعل.", "Download Yusuf's free 7-day training plan. Simple sessions, clear targets, zero excuses.": "حمّل خطة يوسف المجانية لـ٧ أيام. جلسات بسيطة، أهداف واضحة، وصفر أعذار.", "Download free PDF": "حمّل الـPDF المجاني", "Yusuf Magdy": "يوسف مجدي", "7 days / 01": "٧ أيام / ٠١", "The": "", "starter": "البداية", "week.": "أسبوع.", "Free / Take it now": "مجاني / خده دلوقتي", "Free, and": "مجاني، و", "actually useful.": "مفيد فعلاً.", "Guides and plans you can download right now. No account, no payment.": "أدلة وخطط تقدر تحمّلها دلوقتي. بدون حساب، بدون دفع.", "05 / The proof": "٠٥ / الدليل", "Quiet work.": "شغل هادي.", "Loud results.": "نتايج عالية.", "Real people. Real consistency. Real results.": "ناس حقيقية. استمرارية حقيقية. نتايج حقيقية.", "For the first time, I stopped negotiating with myself.": "لأول مرة بطّلت أفاوض نفسي.", "Omar / Performance member": "عمر / عضو الأداء", "The plan fit my life. That is why I finally stayed with it.": "الخطة ناسبت حياتي. عشان كده أخيرًا كملت عليها.", "Khaled / Foundation member": "خالد / عضو الأساس", "My strength changed, but my discipline changed more.": "قوتي اتغيرت، بس انضباطي اتغير أكتر.", "Ahmed / Inner Circle member": "أحمد / عضو الدائرة الخاصة", "06 / Meet Yusuf": "٠٦ / تعرّف على يوسف", "The standard": "المعيار", "starts": "يبدأ", "here.": "من هنا.", "I built this system for people who are tired of temporary motivation. Clear plans, honest feedback, and a stronger identity.": "بنيت النظام ده لناس تعبت من الحماس المؤقت. خطط واضحة، رأي صريح، وهوية أقوى.", "Yusuf Magdy / Coach & Founder": "يوسف مجدي / مدرب ومؤسس", "07 / No confusion": "٠٧ / بدون لبس", "Questions": "أسئلة", "before you": "قبل ما", "start?": "تبدأ؟", "Good. Read the answers, then send the message. The first step should feel clear.": "تمام. اقرأ الإجابات، وبعدها ابعت الرسالة. أول خطوة لازم تكون واضحة.", "Is the coaching fully online?": "التدريب أونلاين بالكامل؟", "Yes. Everything is delivered online through your personalized plan and WhatsApp check-ins. You can train wherever you are, with the equipment you have.": "أيوه. كل حاجة بتوصلك أونلاين من خلال خطتك المخصصة ومتابعة الواتساب. تقدر تتمرن في أي مكان وبأي أدوات متاحة.", "Do I need a gym to start?": "محتاج جيم عشان أبدأ؟", "No. Your program is built around your real environment. Tell Yusuf what equipment you have and the plan will meet you there.": "لأ. برنامجك مبني على بيئتك الحقيقية. قول ليوسف الأدوات اللي عندك والخطة هتتقابل معاك هناك.", "How do I choose the right membership?": "أختار الاشتراك المناسب إزاي؟", "Send a WhatsApp message with your goal, experience, and current routine. Yusuf will point you to the best starting level before you order.": "ابعت رسالة واتساب بهدفك وخبرتك وروتينك الحالي. يوسف هيدلك على أفضل مستوى تبدأ منه قبل ما تطلب.", "When do I receive my plan?": "أستلم خطتي إمتى؟", "After your first WhatsApp assessment, your personalized direction is prepared and sent with clear next steps to get moving immediately.": "بعد أول تقييم على واتساب، اتجاهك المخصص بيتجهز ويتبعتلك مع خطوات واضحة تبدأ بيها فورًا.", "Your next chapter starts with one message.": "فصلك الجاي يبدأ برسالة واحدة.", "Make it": "خليها", "undeniable.": "مش قابلة للنفي.", "Leave your name and goal. We will open WhatsApp with your message ready to send.": "سيب اسمك وهدفك. هنفتح واتساب ورسالتك جاهزة للإرسال.", "Open WhatsApp": "افتح واتساب", "Opening your WhatsApp conversation…": "بنجهّز محادثة الواتساب…", "YM": "ي.م", "Private Training System": "نظام تدريب خاص", "Training for people who are ready to stop waiting and start building.": "تدريب لناس جاهزة تبطّل استنى وتبدأ تبني.", "Explore": "اتصفح", "Connect": "تواصل", "WhatsApp": "واتساب", "Instagram": "إنستجرام", "Start a conversation": "ابدأ محادثة", "Back to top ↑": "لأعلى الصفحة ↑", "© 2026 Yusuf Magdy Training": "© ٢٠٢٦ يوسف مجدي للتدريب", "Built with discipline / Cairo, Egypt": "مبني بانضباط / القاهرة، مصر", "Chat on WhatsApp": "اتكلم على واتساب", "Create account": "إنشاء حساب", "Continue with Google": "المتابعة بجوجل", "Email": "البريد الإلكتروني", "Password": "كلمة السر", "Forgot password": "نسيت كلمة السر", "I already have an account": "عندي حساب بالفعل", "Name": "الاسم", "Phone / WhatsApp": "الموبايل / واتساب", "6+ characters": "٦ أحرف على الأقل", "you@email.com": "بريدك@مثال.com", "Full name": "الاسم الكامل", "01xxxxxxxxx": "٠١xxxxxxxxx", "Your password": "كلمة السر", "Email or password is wrong.": "البريد أو كلمة السر غلط.", "That email already has an account. Sign in instead.": "البريد ده عليه حساب بالفعل. سجّل دخول.", "Password is too short (6 characters minimum).": "كلمة السر قصيرة (٦ أحرف على الأقل).", "That email does not look right.": "البريد ده شكله غلط.", "Too many tries. Wait a minute and try again.": "محاولات كتير. استنى دقيقة وجرب تاني.", "Write your email first, then tap again.": "اكتب بريدك الأول وبعدين دوس تاني.", "Write your email first.": "اكتب بريدك الأول.", "Sent. Check your inbox (and spam) for the reset link.": "اتبعت. شوف بريدك (والسبام) على لينك إعادة التعيين.", "Sent. Check your inbox and spam.": "اتبعت. شوف بريدك والسبام.", "Google sign-in failed. Try email and password.": "تسجيل جوجل فشل. جرب البريد وكلمة السر.", "This domain is not authorised for Google sign-in yet.": "الدومين ده لسه مش مصرّح له بتسجيل جوجل.", "Your browser blocked the Google window. Allow pop-ups and try again.": "المتصفح منع نافذة جوجل. اسمح بالنوافذ المنبثقة وجرب تاني.", "My plan": "خطتي", "Site": "الموقع", "Sign out": "تسجيل خروج", "Account": "الحساب", "Admin": "الأدمن", "Back to site": "رجوع للموقع", "Loading...": "بيحمّل...", "Members": "الأعضاء", "Not subscribed": "غير مشترك", "You are not subscribed yet": "لسه مشتركتش", "Pick a plan and send the payment. Your plan, files and diet show up here the moment Yusuf confirms it.": "اختار خطة وابعت الدفع. خطتك وملفاتك والدايت بيظهروا هنا أول ما يوسف يأكد.", "See the plans": "شوف الخطط", "Message Yusuf": "كلم يوسف", "Plan locked": "الخطة مقفولة", "Payment due": "الدفع مستحق", "Payment overdue": "الدفع متأخر", "Payment pending": "الدفع في الانتظار", "Your files and diet plan are locked until the subscription is paid. Send the payment and Yusuf unlocks them right away.": "ملفاتك وخطة الدايت مقفولين لحد ما الاشتراك يتدفع. ابعت الدفع ويوسف هيفتحهم على طول.", "Pay now": "ادفع دلوقتي", "Active": "نشط", "Renew": "تجديد", "From Yusuf": "من يوسف", "Nothing here yet. Your plan, files and diet show up the moment Yusuf sends them.": "لسه مفيش حاجة. خطتك وملفاتك والدايت بيظهروا أول ما يوسف يبعتهم.", "Your orders": "طلباتك", "No orders yet.": "مفيش طلبات لسه.", "Could not load orders.": "مش قادرين نحمّل الطلبات.", "Could not load your files. Refresh the page.": "مش قادرين نحمّل ملفاتك. اعمل ريفريش للصفحة.", "Paid until": "مدفوع لحد", "No renewal date set": "مفيش تاريخ تجديد", "Your subscription ended": "اشتراكك انتهى", "Order received": "تم استلام الطلب", "You are in the queue.": "إنت في الدور.", "Open file": "افتح الملف", "Diet plan": "خطة دايت", "File": "ملف", "Note": "ملاحظة", "Nothing here yet.": "لسه مفيش حاجة هنا.", "Start your plan": "ابدأ خطتك", "Pick the level of support, transfer the amount, and send the order. Yusuf confirms it and your page unlocks.": "اختار مستوى الدعم، حوّل المبلغ، وابعت الطلب. يوسف يأكده وصفحتك تتفتح.", "01 / Choose your plan": "٠١ / اختار خطتك", "02 / Pay with a wallet": "٠٢ / ادفع بمحفظة", "Number you sent from": "الرقم اللي حوّلت منه", "Transfer screenshot": "صورة التحويل", "Send the order": "ابعت الطلب", "Coupon": "كوبون", "Apply": "تطبيق", "Copy": "نسخ", "Number copied": "تم نسخ الرقم", "Send": "إرسال", "Already a member?": "عضو بالفعل؟", "Choose a plan": "اختار خطة", "Choose this plan": "اختار الخطة دي", "Plans": "الخطط", "See plans": "شوف الخطط", "Direction, plan and monthly review.": "توجيه وخطة ومراجعة شهرية.", "Full system with weekly accountability.": "النظام الكامل بمتابعة أسبوعية.", "High-touch coaching, two calls a month.": "تدريب قريب، مكالمتين كل شهر.", "EGP": "جنيه", "Order": "طلب", "Total": "الإجمالي", "Discount": "الخصم", "pending": "في الانتظار", "confirmed": "مؤكد", "rejected": "مرفوض", "active": "نشط", "expired": "منتهي", "PENDING": "في الانتظار", "CONFIRMED": "مؤكد", "REJECTED": "مرفوض", "ACTIVE": "نشط", "Control room": "غرفة التحكم", "Orders": "الطلبات", "Files": "الملفات", "Coupons": "الكوبونات", "Stats": "الإحصائيات", "Settings": "الإعدادات", "Choose your plan": "اختار خطتك", "Pick the level of support you want. Payment comes next, only when you are ready for it.": "اختار مستوى الدعم اللي عايزه. الدفع الخطوة اللي بعدها، وقت ما تكون جاهز.", "Already subscribed?": "مشترك بالفعل؟", "Go to your page": "روح لصفحتك", "Your plan": "خطتك", "Free tool": "أداة مجانية", "Calorie & macro calculator": "حاسبة السعرات والماكروز", "Your BMR, daily calories, macros and water, as a PDF in the same identity.": "الـBMR والسعرات والماكروز والمية اليومية، في ملف PDF بنفس هوية الموقع.", "Open the calculator": "افتح الحاسبة", "99 EGP": "٩٩ ج", "0 EGP": "٠ جنيه", "The 7-day starter week": "أسبوع البداية (٧ أيام)", "Yusuf’s free training week. Simple sessions, clear targets.": "أسبوع يوسف المجاني. جلسات بسيطة وأهداف واضحة.", "DOWNLOAD": "تحميل", "Download": "تحميل"};
+  var PH = {'you@email.com':'بريدك@مثال.com','Full name':'الاسم الكامل','6+ characters':'٦ أحرف على الأقل','Your password':'كلمة السر','01xxxxxxxxx':'٠١xxxxxxxxx','you@example.com':'بريدك@مثال.com'};
+  var LANG = 'en';
+  try { LANG = localStorage.getItem('ym_lang') || 'en'; } catch (e) {}
+  function walk(root, fn) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(fn);
+  }
+  function apply() {
+    var ar = LANG === 'ar';
+    document.documentElement.lang = ar ? 'ar' : 'en';
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    document.querySelectorAll('.lang-btn, .ym-lang').forEach(function (b) { b.textContent = ar ? 'EN' : 'AR'; });
+    if (!ar) return;
+    walk(document.body, function (node) {
+      var raw = node.nodeValue, key = raw.trim();
+      if (!key || !/[A-Za-z]/.test(key)) return;
+      var ar2 = DICT[key];
+      if (ar2 !== undefined && raw.indexOf(ar2) === -1) node.nodeValue = raw.replace(key, ar2);
+    });
+    document.querySelectorAll('[placeholder]').forEach(function (el) {
+      var v = el.getAttribute('placeholder');
+      if (PH[v]) el.setAttribute('placeholder', PH[v]);
+    });
+  }
+  window.YM_APPLY_LANG = apply;
+  function toggle() {
+    LANG = (LANG === 'ar') ? 'en' : 'ar';
+    try { localStorage.setItem('ym_lang', LANG); } catch (e) {}
+    location.reload();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.lang-btn, .ym-lang') : null;
+    if (t) { e.preventDefault(); toggle(); }
+  }, true);
+  var pending = null;
+  function schedule() { if (pending) clearTimeout(pending); pending = setTimeout(function () { pending = null; apply(); }, 120); }
+  function start() {
+    apply();
+    var mo = new MutationObserver(function () { if (LANG === 'ar') schedule(); });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: false });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+
+
+
+
+
+<script>
+/* ===== Yusuf Magdy - live comments + star ratings ===== */
+(function () {
+  'use strict';
+  function A() { return window.YM || {}; }
+  function esc(s) { return A().esc ? A().esc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function isAr() { try { return (localStorage.getItem('ym_lang') || 'en') === 'ar'; } catch (e) { return false; } }
+  var T = {
+    title: ['Real members. Real words.', 'أعضاء حقيقيون. كلام حقيقي.'],
+    sub: ['Signed-in members rate the coaching. Nobody else can post.', 'الأعضاء المسجلون بس يقدروا يقيّموا ويكتبوا. الزائر بيقرأ فقط.'],
+    avg: ['rating', 'تقييم'],
+    none: ['No reviews yet. Be the first.', 'مفيش تقييمات لسه. كن أول واحد.'],
+    signin: ['Sign in to leave a review', 'سجّل دخول عشان تكتب تقييم'],
+    yours: ['Your rating', 'تقييمك'],
+    ph: ['Write what changed for you...', 'اكتب إيه اللي اتغير معاك...'],
+    send: ['Post review', 'انشر التقييم'],
+    thanks: ['Posted. Thank you.', 'تم النشر. شكرًا ليك.'],
+    need: ['Pick a star rating first.', 'اختار تقييم بالنجوم الأول.'],
+    needtxt: ['Write a few words first.', 'اكتب كام كلمة الأول.'],
+    del: ['Delete', 'حذف'],
+    confirm: ['Delete this review?', 'تمسح التقييم ده؟'],
+    member: ['Member', 'عضو'],
+    loading: ['Loading reviews...', 'بيحمّل التقييمات...']
+  };
+  function t(k) { var v = T[k] || ['', '']; return isAr() ? v[1] : v[0]; }
+
+  var host = null, listEl = null, avgEl = null, formEl = null;
+  var items = [], unsub = null, starVal = 0, myPhoto = '', mountedLang = null, me = null;
+
+  function stars(n, size) {
+    var out = '';
+    for (var i = 1; i <= 5; i++) out += '<span style="color:' + (i <= Math.round(n) ? '#c8f000' : 'rgba(255,255,255,.22)') + ';font-size:' + (size || 15) + 'px;line-height:1">&#9733;</span>';
+    return out;
+  }
+  function avatar(name, photo) {
+    if (photo) return '<img src="' + esc(photo) + '" alt="" style="width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 42px">';
+    var ch = (name || '?').trim().charAt(0).toUpperCase();
+    return '<div style="width:42px;height:42px;border-radius:50%;background:#c8f000;color:#0b0b0b;display:flex;align-items:center;justify-content:center;font:700 17px/1 system-ui,sans-serif;flex:0 0 42px">' + esc(ch) + '</div>';
+  }
+  function when(ts) {
+    if (!ts) return '';
+    try { var d = new Date(ts); return d.toLocaleDateString(isAr() ? 'ar-EG' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); } catch (e) { return ''; }
+  }
+
+  function paint() {
+    if (!host) return;
+    mountedLang = isAr() ? 'ar' : 'en';
+    var total = items.length, sum = 0;
+    items.forEach(function (c) { sum += (Number(c.rating) || 0); });
+    var avg = total ? (sum / total) : 0;
+
+    var html = '';
+    html += '<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px">' +
+      '<div><h2 class="display" style="margin:0 0 6px">' + esc(t('title')) + '</h2>' +
+      '<p style="margin:0;opacity:.72;font-size:14px">' + esc(t('sub')) + '</p></div>' +
+      '<div style="text-align:center;min-width:120px"><div style="font:700 34px/1 system-ui,sans-serif;color:#c8f000">' + (total ? avg.toFixed(1) : '—') + '</div>' +
+      '<div style="margin:4px 0 2px">' + stars(avg, 15) + '</div>' +
+      '<div style="font-size:12px;opacity:.6">' + total + ' ' + esc(t('avg')) + '</div></div></div>';
+
+    html += '<div id="ymCmtList" style="display:flex;flex-direction:column;gap:10px;max-height:380px;overflow-y:auto;padding-right:4px">';
+    if (!total) html += '<div style="opacity:.6;font-size:14px;padding:8px 0">' + esc(t('none')) + '</div>';
+    items.forEach(function (c) {
+      html += '<div style="display:flex;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:12px 14px">' +
+        avatar(c.name, c.photo) +
+        '<div style="flex:1;min-width:0">' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:14px">' + esc(c.name || t('member')) + '</b>' +
+        '<span>' + stars(Number(c.rating) || 0, 13) + '</span>' +
+        '<span style="font-size:11px;opacity:.5">' + esc(when(c.createdAt)) + '</span>' +
+        (me && me.email === 'att645355@gmail.com' ? '<button type="button" data-cdel="' + esc(c.id) + '" title="' + esc(t('del')) + '" style="margin-left:auto;background:none;border:0;color:#ff5a5a;cursor:pointer;font-size:16px;line-height:1">&times;</button>' : '') +
+        '</div><div style="font-size:14px;opacity:.85;margin-top:4px;white-space:pre-wrap;word-break:break-word">' + esc(c.text || '') + '</div>' +
+        '</div></div>';
+    });
+    html += '</div>';
+
+    if (me) {
+      html += '<div style="margin-top:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px">' +
+        '<div style="font-size:12px;opacity:.6;margin-bottom:8px">' + esc(t('yours')) + '</div>' +
+        '<div id="ymStarPick" style="display:flex;gap:6px;margin-bottom:10px;cursor:pointer">';
+      for (var i = 1; i <= 5; i++) html += '<span data-star="' + i + '" style="font-size:26px;line-height:1;color:' + (i <= starVal ? '#c8f000' : 'rgba(255,255,255,.22)') + '">&#9733;</span>';
+      html += '</div>' +
+        '<textarea id="ymCmtText" maxlength="500" placeholder="' + esc(t('ph')) + '" style="width:100%;min-height:76px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:10px;color:inherit;padding:10px;font:inherit;resize:vertical"></textarea>' +
+        '<button type="button" id="ymCmtSend" style="margin-top:10px;background:#c8f000;color:#0b0b0b;border:0;border-radius:10px;padding:11px 20px;font:700 14px/1 system-ui,sans-serif;cursor:pointer">' + esc(t('send')) + '</button>' +
+        '</div>';
+    } else {
+      html += '<div style="margin-top:16px"><button type="button" id="ymCmtSignin" style="background:none;border:1px solid #c8f000;color:#c8f000;border-radius:10px;padding:11px 20px;font:700 14px/1 system-ui,sans-serif;cursor:pointer">' + esc(t('signin')) + '</button></div>';
+    }
+
+    host.innerHTML = html;
+    listEl = document.getElementById('ymCmtList');
+    wire();
+  }
+
+  function wire() {
+    var pick = document.getElementById('ymStarPick');
+    if (pick) pick.addEventListener('click', function (e) {
+      var s = e.target.getAttribute && e.target.getAttribute('data-star');
+      if (!s) return;
+      starVal = Number(s);
+      Array.prototype.forEach.call(pick.children, function (el, i) {
+        el.style.color = (i + 1) <= starVal ? '#c8f000' : 'rgba(255,255,255,.22)';
+      });
+    });
+    var send = document.getElementById('ymCmtSend');
+    if (send) send.onclick = submit;
+    var si = document.getElementById('ymCmtSignin');
+    if (si) si.onclick = function () { if (A().go) A().go('login'); else location.hash = '#/login'; };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-cdel]'), function (b) {
+      b.onclick = function () {
+        if (!confirm(t('confirm'))) return;
+        var db = A().db; if (!db) return;
+        db.collection('comments').doc(b.getAttribute('data-cdel')).delete().catch(function () { if (A().toast) A().toast('Could not delete'); });
+      };
+    });
+  }
+
+  function submit() {
+    var ta = document.getElementById('ymCmtText');
+    var txt = ta ? ta.value.trim() : '';
+    if (!starVal) { if (A().toast) A().toast(t('need')); return; }
+    if (txt.length < 2) { if (A().toast) A().toast(t('needtxt')); return; }
+    var db = A().db, u = A().me;
+    if (!db || !u) return;
+    var name = (u.displayName || (u.email || '').split('@')[0] || 'Member');
+    var btn = document.getElementById('ymCmtSend'); if (btn) { btn.disabled = true; btn.style.opacity = '.6'; }
+    var photo = myPhoto || '';
+    if (!photo) {
+      db.doc('users/' + u.uid).get().then(function (d) { return d.exists ? (d.data().photo || '') : ''; }).catch(function () { return ''; })
+        .then(function (p) { return save(p); });
+    } else save(photo);
+    function save(p) {
+      return db.collection('comments').add({ uid: u.uid, name: name, photo: p, rating: starVal, text: txt, createdAt: Date.now() })
+        .then(function () { starVal = 0; if (A().toast) A().toast(t('thanks')); })
+        .catch(function () { if (A().toast) A().toast('Could not post. Try again.'); })
+        .then(function () { if (btn) { btn.disabled = false; btn.style.opacity = '1'; } });
+    }
+  }
+
+  function mount() {
+    var grid = document.querySelector('.proof-grid');
+    if (!grid || !A().db) return false;
+    grid.style.display = 'block';
+    grid.innerHTML = '<div id="ymCmt"></div>';
+    host = document.getElementById('ymCmt');
+    if (!host) return false;
+    host.style.cssText = 'background:#0b0b0b;border:1px solid rgba(201,255,26,.28);border-radius:20px;padding:22px;color:#f2f0eb';
+    host.innerHTML = '<div style="opacity:.6;font-size:14px">' + esc(t('loading')) + '</div>';
+    me = A().me || null;
+    subscribe();
+    paint();
+    return true;
+  }
+
+  function subscribe() {
+    var db = A().db; if (!db) return;
+    if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
+    try {
+      unsub = db.collection('comments').orderBy('createdAt', 'desc').limit(50).onSnapshot(function (snap) {
+        items = [];
+        snap.forEach(function (d) { var v = d.data() || {}; v.id = d.id; items.push(v); });
+        paint();
+      }, function () { items = []; paint(); });
+    } catch (e) {}
+  }
+
+  function boot() {
+    if (!mount()) {
+      var tries = 0;
+      var iv = setInterval(function () {
+        tries++;
+        if (mount() || tries > 40) clearInterval(iv);
+      }, 500);
+    }
+    setInterval(function () {
+      var lang = isAr() ? 'ar' : 'en';
+      if (mountedLang && lang !== mountedLang) paint();
+      var m = A().me || null;
+      if ((m && m.uid) !== (me && me.uid)) { me = m; if (host) paint(); }
+    }, 900);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
+</body>
+</html>
