@@ -1282,6 +1282,7 @@
   };
   var app, auth, db, fs, me = null, prof = null, mem = null, memReady = false, memUnsub = null, SET = {};
   var S = { plan: 'performance', wallet: null, coupon: null, view: '', tab: 'orders', busy: false };
+  try { window.YM_BUILD = '2026-12-16-routing-fix'; } catch (e0) {}
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
@@ -1341,11 +1342,38 @@
     memUnsub = db.doc('members/' + me.uid).onSnapshot(function (d) { mem = d.exists ? d.data() : null; memReady = true; if (S.view === 'account') renderAccount(); }, function () { memReady = true; mem = {}; if (S.view === 'account') renderAccount(); });
   }
 
+  var ROUTES = { join: 1, signup: 1, login: 1, account: 1, admin: 1 };
+  var ALIAS = { 'my-plan': 'account', myplan: 'account', plan: 'account', dashboard: 'account', profile: 'account', membership: 'account', subscriptions: 'account',
+    site: '', home: '', index: '', start: '', support: '', help: '', contact: '',
+    logout: 'logout', signout: 'logout', 'sign-out': 'logout', exit: 'logout' };
   function route() {
     var h = (location.hash || '').replace(/^#/, '');
+    if (h && h.charAt(0) !== '/') {
+      closeApp();
+      var anchor = h.split('?')[0];
+      var el = document.getElementById(anchor);
+      if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); } }
+      else if (anchor === 'top' || anchor === '') { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e2) { window.scrollTo(0, 0); } }
+      return;
+    }
     var view = h.split('?')[0].replace(/^\//, '') || '';
     var q = {}; (h.split('?')[1] || '').split('&').forEach(function (p) { if (p) { var kv = p.split('='); q[kv[0]] = decodeURIComponent(kv[1] || ''); } });
     if (q.plan && PLANS[q.plan]) S.plan = q.plan;
+    if (ALIAS.hasOwnProperty(view)) {
+      var tgt = ALIAS[view];
+      if (tgt === 'logout') {
+        if (memUnsub) { try { memUnsub(); } catch (e3) {} memUnsub = null; }
+        if (me && auth) auth.signOut().then(function () { go(''); }, function () { go(''); });
+        else go('');
+        return;
+      }
+      view = tgt;
+    }
+    if (view !== '' && !ROUTES[view]) {
+      var fallback = me ? '#/account' : '';
+      if (fallback) go(fallback); else closeApp();
+      return;
+    }
     if (view === '') { closeApp(); return; }
     openApp();
     S.view = view; S.bare = false;
@@ -1376,7 +1404,7 @@
     var out = $('ymOut');
     if (out) out.onclick = function () { if (memUnsub) { try { memUnsub(); } catch (e) {} memUnsub = null; } auth.signOut().then(function () { go(''); }); };
   }
-  function renderNotFound() { shell('<h1 class="ym-h1">Page not found</h1><p class="ym-sub">That link does not exist.</p><a class="ym-btn ghost" href="#/">Back to the site</a>'); }
+  function renderNotFound() { go(me ? '#/account' : ''); }
 
   function renderLogin(nextHash) {
     S.bare = true;
