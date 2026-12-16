@@ -113,7 +113,7 @@
     .nav {
       position: fixed;
       z-index: 90;
-      top: 3px;
+      top: 37px;
       right: 0;
       left: 0;
       height: 76px;
@@ -895,11 +895,23 @@
   html[dir="rtl"] .floating-wa{right:auto;left:18px}
   html[dir="rtl"] .section-heading h2{line-height:1.22}
   html[dir="rtl"] .section-heading p{margin-top:10px}
+
+  .ym-mq{position:fixed;top:3px;left:0;right:0;height:34px;z-index:95;overflow:hidden;display:flex;align-items:center;
+    background:var(--ink);color:var(--acid);border-bottom:1px solid rgba(242,240,235,.14)}
+  .ym-mq-track{display:inline-flex;align-items:center;white-space:nowrap;animation:mqscroll 34s linear infinite;will-change:transform}
+  .ym-mq:hover .ym-mq-track,.ym-mq:active .ym-mq-track,.ym-mq.paused .ym-mq-track{animation-play-state:paused}
+  html[dir="rtl"] .ym-mq-track{animation-direction:reverse}
+  @keyframes mqscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .ym-mq-item{display:inline-flex;align-items:center;gap:9px;padding:0 16px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:none}
+  .ym-mq-dot{width:5px;height:5px;border-radius:50%;background:var(--acid);display:inline-block;flex:none}
+  .ym-mq .nav{top:37px}
+  @media(max-width:640px){.ym-mq{height:30px}.ym-mq-item{font-size:10px;padding:0 12px}}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="topline" id="topline"></div>
+  <div class="ym-mq" id="ymMq" aria-hidden="true"><div class="ym-mq-track" id="ymMqTrack"></div></div>
 
   <header class="nav" id="nav">
     <div class="shell nav-inner">
@@ -2337,6 +2349,26 @@
     mo.observe(document.body, { childList: true, subtree: true, characterData: false });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+
+
+<script>
+(function () {
+  var track = document.getElementById('ymMqTrack');
+  if (!track) return;
+  var ar = document.documentElement.dir === 'rtl';
+  var main = ar
+    ? 'أول أسبوع ليك. متخطّط بالفعل. حمّل خطة يوسف المجانية لـ٧ أيام. جلسات بسيطة، أهداف واضحة، وصفر أعذار.'
+    : "Your first week. Already planned. Download Yusuf's free 7-day plan. Simple sessions, clear targets, zero excuses.";
+  var tag = ar ? 'أسبوع البداية (٧ أيام)' : 'The 7-day starter week';
+  var cta = ar ? 'مجاني — حمّل الآن' : 'Free — download now';
+  function item(t) { return '<span class="ym-mq-item"><span class="ym-mq-dot"></span>' + t + '</span>'; }
+  var one = item(main) + item(tag) + item(cta);
+  track.innerHTML = (one + one + one + one) + (one + one + one + one);
+  var mq = document.getElementById('ymMq');
+  mq.addEventListener('touchstart', function () { mq.classList.add('paused'); }, { passive: true });
+  mq.addEventListener('touchend', function () { setTimeout(function () { mq.classList.remove('paused'); }, 1200); }, { passive: true });
 })();
 </script>
 
