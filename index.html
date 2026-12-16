@@ -896,22 +896,51 @@
   html[dir="rtl"] .section-heading h2{line-height:1.22}
   html[dir="rtl"] .section-heading p{margin-top:10px}
 
-  .ym-mq{position:relative;margin-top:79px;height:36px;overflow:hidden;display:flex;align-items:center;direction:ltr;
-    background:var(--ink);color:var(--acid);border-top:1px solid rgba(242,240,235,.14);border-bottom:1px solid rgba(242,240,235,.14)}
-  .ym-mq-track{display:inline-flex;align-items:center;white-space:nowrap;animation:mqscroll 34s linear infinite;will-change:transform}
-  .ym-mq:hover .ym-mq-track,.ym-mq:active .ym-mq-track,.ym-mq.paused .ym-mq-track{animation-play-state:paused}
-  .ym-mq-track{direction:ltr}
-  html[dir="rtl"] .ym-mq-item{direction:rtl}
-  @keyframes mqscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  .ym-mq-item{display:inline-flex;align-items:center;gap:9px;padding:0 16px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:none}
-  .ym-mq-dot{width:5px;height:5px;border-radius:50%;background:var(--acid);display:inline-block;flex:none}
-  @media(max-width:640px){.ym-mq{height:30px}.ym-mq-item{font-size:10px;padding:0 12px}}
+  /* ---- ad carousel (replaces the marquee) ---- */
+  .ym-ads{position:relative;margin-top:79px;background:var(--ink);border-bottom:1px solid rgba(242,240,235,.14);padding:14px 0 10px}
+  .ym-ads-viewport{overflow:hidden;max-width:1240px;margin:0 auto;padding:0 18px}
+  .ym-ads-track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1);will-change:transform}
+  .ym-ad{flex:0 0 100%;box-sizing:border-box;display:flex;align-items:center;gap:22px;padding:18px 24px;min-height:156px;
+    background:radial-gradient(120% 140% at 12% 20%,rgba(200,240,0,.16),transparent 60%),linear-gradient(120deg,#0e1200,#0b0b0b 62%);
+    border:1px solid rgba(200,240,0,.34);border-radius:18px;position:relative;overflow:hidden}
+  .ym-ad::after{content:"";position:absolute;inset:auto -60px -90px auto;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,rgba(200,240,0,.16),transparent 70%);pointer-events:none}
+  html[dir="rtl"] .ym-ad::after{inset:auto auto -90px -60px}
+  .ym-ad-media{flex:0 0 132px;width:132px;height:132px;border-radius:14px;overflow:hidden;background:#0b0b0b;position:relative;z-index:1}
+  .ym-ad-media img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .ym-ad-body{flex:1;min-width:0;position:relative;z-index:1;text-align:start}
+  .ym-ad-eyebrow{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.18em;color:var(--acid);text-transform:uppercase}
+  .ym-ad-title{margin:9px 0 6px;font:600 clamp(19px,2.1vw,27px)/1.16 var(--display);letter-spacing:-.02em;color:#f2f0eb}
+  .ym-ad-sub{margin:0;font-size:13.5px;line-height:1.55;color:rgba(242,240,235,.76);max-width:58ch}
+  .ym-ad-cta{display:inline-flex;align-items:center;gap:9px;margin-top:14px;background:var(--acid);color:#0b0b0b;border:0;
+    border-radius:999px;padding:11px 22px;font:700 13px/1 var(--sans,system-ui,sans-serif);text-decoration:none;cursor:pointer}
+  .ym-ad-cta:hover{filter:brightness(1.08)}
+  .ym-ads-dots{display:flex;gap:7px;justify-content:center;align-items:center;margin-top:10px}
+  .ym-ads-dot{width:7px;height:7px;border-radius:999px;background:rgba(242,240,235,.28);border:0;padding:0;cursor:pointer;transition:width .3s,background .3s}
+  .ym-ads-dot.on{width:20px;background:var(--acid)}
+  .ym-ads-nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid rgba(242,240,235,.3);
+    background:rgba(11,11,11,.7);color:#f2f0eb;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
+  .ym-ads-nav.prev{left:6px}.ym-ads-nav.next{right:6px}
+  html[dir="rtl"] .ym-ads-nav.prev{left:auto;right:6px}
+  html[dir="rtl"] .ym-ads-nav.next{right:auto;left:6px}
+  .ym-ads-nav[hidden]{display:none}
+  @media(max-width:760px){
+    .ym-ads{padding:10px 0 8px}
+    .ym-ads-viewport{padding:0 12px}
+    .ym-ad{flex-direction:column;align-items:stretch;gap:12px;padding:12px 14px 16px;min-height:0}
+    .ym-ad-media{flex:0 0 auto;width:100%;height:150px;border-radius:12px}
+    .ym-ad-media img{object-position:top center}
+    .ym-ad-title{margin:7px 0 5px;font-size:19px}
+    .ym-ad-sub{font-size:12.5px}
+    .ym-ad-cta{margin-top:12px;width:100%;justify-content:center;padding:12px 18px}
+    .ym-ads-nav{display:none}
+  }
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="topline" id="topline"></div>
-  <div class="ym-mq" id="ymMq" aria-hidden="true"><div class="ym-mq-track" id="ymMqTrack"></div></div>
+  <section class="ym-ads" id="ymAds" aria-label="Announcements"><div class="ym-ads-viewport"><div class="ym-ads-track" id="ymAdsTrack"></div></div><button class="ym-ads-nav prev" type="button" id="ymAdsPrev" aria-label="Previous" hidden>&#8249;</button><button class="ym-ads-nav next" type="button" id="ymAdsNext" aria-label="Next" hidden>&#8250;</button><div class="ym-ads-dots" id="ymAdsDots"></div></section>
 
   <header class="nav" id="nav">
     <div class="shell nav-inner">
@@ -1148,9 +1177,7 @@
           <div><h2 class="display">Quiet work.<br><span class="accent">Loud results.</span></h2><p>Real people. Real consistency. Real results.</p></div>
         </div>
         <div class="proof-grid">
-          <article class="proof-card reveal"><blockquote>For the first time, I stopped negotiating with myself.</blockquote><div class="proof-person">Omar / Performance member</div></article>
-          <article class="proof-card reveal"><blockquote>The plan fit my life. That is why I finally stayed with it.</blockquote><div class="proof-person">Khaled / Foundation member</div></article>
-          <article class="proof-card reveal"><blockquote>My strength changed, but my discipline changed more.</blockquote><div class="proof-person">Ahmed / Inner Circle member</div></article>
+          <div id="ymCmt"><div style="opacity:.6;font-size:14px">Loading reviews...</div></div>
         </div>
       </div>
     </section>
@@ -2244,12 +2271,16 @@
         var im = new Image();
         im.onload = function () {
           try {
-            var S = 300, c = document.createElement('canvas'); c.width = S; c.height = S;
+            var S = 640, c = document.createElement('canvas'); c.width = S; c.height = S;
             var cx = c.getContext('2d');
-            var side = Math.min(im.width, im.height);
-            var sx = (im.width - side) / 2, sy = Math.min((im.height - side) / 2, im.height * 0.18);
+            cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+            var side = Math.round(im.width * 0.46);
+            if (side > im.height) side = im.height;
+            var sx = Math.round((im.width - side) / 2);
+            var sy = Math.round(im.height * 0.01);
+            if (sy + side > im.height) sy = im.height - side;
             cx.drawImage(im, sx, sy, side, side, 0, 0, S, S);
-            res(c.toDataURL('image/jpeg', 0.92));
+            res(c.toDataURL('image/jpeg', 0.95));
           } catch (e) { res(null); }
         };
         im.onerror = function () { res(null); };
@@ -2262,19 +2293,20 @@
       // cover
       doc.setFillColor(INK[0], INK[1], INK[2]); doc.rect(0, 0, W, H, 'F');
       doc.setFillColor(ACID[0], ACID[1], ACID[2]); doc.rect(0, 0, W, 6, 'F');
+      var PS = 92;
       if (photo) {
-        doc.addImage(photo, 'JPEG', M, 88, 54, 54);
-        doc.setDrawColor(ACID[0], ACID[1], ACID[2]); doc.setLineWidth(2); doc.rect(M, 88, 54, 54, 'S');
+        doc.addImage(photo, 'JPEG', M, 74, PS, PS);
+        doc.setDrawColor(ACID[0], ACID[1], ACID[2]); doc.setLineWidth(2.4); doc.rect(M, 74, PS, PS, 'S');
       } else {
-        doc.setFillColor(ACID[0], ACID[1], ACID[2]); doc.rect(M, 92, 46, 46, 'F');
-        doc.setTextColor(INK[0], INK[1], INK[2]); doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.text('YM', M + 13, 122);
+        doc.setFillColor(ACID[0], ACID[1], ACID[2]); doc.rect(M, 74, PS, PS, 'F');
+        doc.setTextColor(INK[0], INK[1], INK[2]); doc.setFont('helvetica', 'bold'); doc.setFontSize(26); doc.text('YM', M + 24, 130);
       }
       doc.setTextColor(ACID[0], ACID[1], ACID[2]); doc.setFontSize(10); doc.setFont('helvetica', 'normal');
-      doc.text('YUSUF MAGDY  /  PRIVATE TRAINING SYSTEM', M, 170);
+      doc.text('YUSUF MAGDY  /  PRIVATE TRAINING SYSTEM', M, 196);
       doc.setTextColor(250, 250, 247); doc.setFont('helvetica', 'bold'); doc.setFontSize(34);
       var lines = doc.splitTextToSize(title, W - M * 2 - 10);
-      doc.text(lines.slice(0, 3), M, 220);
-      var y = 220 + lines.slice(0, 3).length * 38;
+      doc.text(lines.slice(0, 3), M, 244);
+      var y = 244 + lines.slice(0, 3).length * 38;
       if (sub) { doc.setFont('helvetica', 'normal'); doc.setFontSize(13); doc.setTextColor(190, 190, 185); doc.text(doc.splitTextToSize(sub, W - M * 2), M, y + 12); }
       if (name) { doc.setFontSize(11); doc.setTextColor(ACID[0], ACID[1], ACID[2]); doc.text('PREPARED FOR ' + String(name).toUpperCase(), M, H - 96); }
       doc.setFontSize(9); doc.setTextColor(120, 120, 115); doc.text('Built with discipline / Cairo, Egypt', M, H - 60);
@@ -2376,24 +2408,304 @@
 
 <script>
 (function () {
-  var track = document.getElementById('ymMqTrack');
-  if (!track) return;
-  var ar = false;
-  try { ar = (localStorage.getItem('ym_lang') || 'en') === 'ar'; } catch (e) {}
-  if (document.documentElement.dir === 'rtl') ar = true;
-  var main = ar
-    ? 'أول أسبوع ليك. متخطّط بالفعل. حمّل خطة يوسف المجانية لـ٧ أيام. جلسات بسيطة، أهداف واضحة، وصفر أعذار.'
-    : "Your first week. Already planned. Download Yusuf's free 7-day plan. Simple sessions, clear targets, zero excuses.";
-  var tag = ar ? 'أسبوع البداية (٧ أيام)' : 'The 7-day starter week';
-  var cta = ar ? 'مجاني — حمّل الآن' : 'Free — download now';
-  function item(t) { return '<span class="ym-mq-item"><span class="ym-mq-dot"></span>' + t + '</span>'; }
-  var one = item(main) + item(tag) + item(cta);
-  track.innerHTML = (one + one + one + one) + (one + one + one + one);
-  var mq = document.getElementById('ymMq');
-  mq.addEventListener('touchstart', function () { mq.classList.add('paused'); }, { passive: true });
-  mq.addEventListener('touchend', function () { setTimeout(function () { mq.classList.remove('paused'); }, 1200); }, { passive: true });
+  'use strict';
+  var root = document.getElementById('ymAds');
+  if (!root) return;
+  var trackEl = document.getElementById('ymAdsTrack');
+  var dotsEl = document.getElementById('ymAdsDots');
+  var prevBtn = document.getElementById('ymAdsPrev');
+  var nextBtn = document.getElementById('ymAdsNext');
+
+  /* Ads list. Add more objects here (or later from the admin panel) - the carousel
+     handles any number: swipe, dots, arrows and autoplay. */
+  var ADS = window.YM_ADS || [
+    {
+      id: 'free-week',
+      eyebrow: { en: 'Free / start today', ar: 'مجاني / ابدأ النهاردة' },
+      title: { en: 'Your first week. Already planned.', ar: 'أول أسبوع ليك. متخطّط بالفعل.' },
+      sub: {
+        en: "Download Yusuf's free 7-day training plan. Simple sessions, clear targets, zero excuses.",
+        ar: 'حمّل خطة يوسف المجانية ٧ أيام. جلسات بسيطة، أهداف واضحة، وصفر أعذار.'
+      },
+      cta: { en: 'Download the plan', ar: 'حمّل الخطة' },
+      href: '#free-guide',
+      img: 'images/IMG_magdy.PNG'
+    }
+  ];
+  window.YM_ADS = ADS;
+
+  var i = 0, timer = null, paused = false, lang = 'en';
+
+  function isAr() { try { return (localStorage.getItem('ym_lang') || 'en') === 'ar'; } catch (e) { return false; } }
+  function txt(v) { if (v == null) return ''; return typeof v === 'string' ? v : (v[lang] || v.en || ''); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+  function render() {
+    lang = isAr() ? 'ar' : 'en';
+    trackEl.innerHTML = ADS.map(function (a) {
+      return '<div class="ym-ad" data-ad="' + esc(a.id || '') + '">' +
+        (a.img ? '<div class="ym-ad-media"><img src="' + esc(a.img) + '" alt=""></div>' : '') +
+        '<div class="ym-ad-body">' +
+        (a.eyebrow ? '<span class="ym-ad-eyebrow">' + esc(txt(a.eyebrow)) + '</span>' : '') +
+        '<h3 class="ym-ad-title">' + esc(txt(a.title)) + '</h3>' +
+        (a.sub ? '<p class="ym-ad-sub">' + esc(txt(a.sub)) + '</p>' : '') +
+        '<button type="button" class="ym-ad-cta" data-ad-go="' + esc(a.id || '') + '">' + esc(txt(a.cta)) + ' &#8594;</button>' +
+        '</div></div>';
+    }).join('');
+    dotsEl.innerHTML = ADS.length > 1 ? ADS.map(function (_, n) {
+      return '<button type="button" class="ym-ads-dot' + (n === i ? ' on' : '') + '" data-dot="' + n + '" aria-label="Ad ' + (n + 1) + '"></button>';
+    }).join('') : '';
+    if (prevBtn) prevBtn.hidden = ADS.length < 2;
+    if (nextBtn) nextBtn.hidden = ADS.length < 2;
+    Array.prototype.forEach.call(trackEl.querySelectorAll('[data-ad-go]'), function (b) {
+      b.onclick = function () { go(b.getAttribute('data-ad-go')); };
+    });
+    Array.prototype.forEach.call(dotsEl.querySelectorAll('[data-dot]'), function (b) {
+      b.onclick = function () { show(Number(b.getAttribute('data-dot')), true); };
+    });
+    show(i, false);
+  }
+
+  function show(n, reset) {
+    if (!ADS.length) return;
+    i = (n + ADS.length) % ADS.length;
+    trackEl.style.transform = 'translateX(' + (-100 * i) + '%)';
+    Array.prototype.forEach.call(dotsEl.children, function (d, k) { d.className = 'ym-ads-dot' + (k === i ? ' on' : ''); });
+    if (reset) restart();
+  }
+
+  function restart() {
+    if (timer) clearInterval(timer);
+    if (ADS.length < 2) return;
+    timer = setInterval(function () { if (!paused && !document.hidden) show(i + 1, false); }, 6000);
+  }
+
+  function go(id) {
+    var ad = ADS.filter(function (a) { return (a.id || '') === id; })[0];
+    var target = (ad && ad.target) || (ad && ad.href) || '#free';
+    var el = null;
+    if (target.charAt(0) === '#') el = document.getElementById(target.slice(1));
+    if (!el) el = document.getElementById('fsGrid');
+    if (el) {
+      var sec = el.closest('section') || el;
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.YM && window.YM.track) { try { window.YM.track('ad_click', { id: id }); } catch (e) {} }
+      return;
+    }
+    location.hash = target;
+  }
+
+  if (prevBtn) prevBtn.onclick = function () { show(i - 1, true); };
+  if (nextBtn) nextBtn.onclick = function () { show(i + 1, true); };
+
+  root.addEventListener('mouseenter', function () { paused = true; });
+  root.addEventListener('mouseleave', function () { paused = false; });
+
+  var x0 = null;
+  root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; paused = true; }, { passive: true });
+  root.addEventListener('touchend', function (e) {
+    if (x0 != null) {
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1), true);
+      x0 = null;
+    }
+    setTimeout(function () { paused = false; }, 1500);
+  }, { passive: true });
+
+  var lastLang = null;
+  render();
+  lastLang = lang;
+  restart();
+  setInterval(function () {
+    var l = isAr() ? 'ar' : 'en';
+    if (l !== lastLang) { lastLang = l; render(); restart(); }
+  }, 900);
 })();
+
 </script>
 
+
+<script>
+/* ===== Yusuf Magdy - live comments + star ratings ===== */
+(function () {
+  'use strict';
+  function A() { return window.YM || {}; }
+  function esc(s) { return A().esc ? A().esc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function isAr() { try { return (localStorage.getItem('ym_lang') || 'en') === 'ar'; } catch (e) { return false; } }
+  var T = {
+    title: ['Real members. Real words.', 'أعضاء حقيقيون. كلام حقيقي.'],
+    sub: ['Signed-in members rate the coaching. Nobody else can post.', 'الأعضاء المسجلون بس يقدروا يقيّموا ويكتبوا. الزائر بيقرأ فقط.'],
+    avg: ['rating', 'تقييم'],
+    none: ['No reviews yet. Be the first.', 'مفيش تقييمات لسه. كن أول واحد.'],
+    signin: ['Sign in to leave a review', 'سجّل دخول عشان تكتب تقييم'],
+    yours: ['Your rating', 'تقييمك'],
+    ph: ['Write what changed for you...', 'اكتب إيه اللي اتغير معاك...'],
+    send: ['Post review', 'انشر التقييم'],
+    thanks: ['Posted. Thank you.', 'تم النشر. شكرًا ليك.'],
+    need: ['Pick a star rating first.', 'اختار تقييم بالنجوم الأول.'],
+    needtxt: ['Write a few words first.', 'اكتب كام كلمة الأول.'],
+    del: ['Delete', 'حذف'],
+    confirm: ['Delete this review?', 'تمسح التقييم ده؟'],
+    member: ['Member', 'عضو'],
+    loading: ['Loading reviews...', 'بيحمّل التقييمات...']
+  };
+  function t(k) { var v = T[k] || ['', '']; return isAr() ? v[1] : v[0]; }
+
+  var host = null, listEl = null, avgEl = null, formEl = null;
+  var items = [], unsub = null, starVal = 0, myPhoto = '', mountedLang = null, me = null;
+
+  function stars(n, size) {
+    var out = '';
+    for (var i = 1; i <= 5; i++) out += '<span style="color:' + (i <= Math.round(n) ? '#c8f000' : 'rgba(255,255,255,.22)') + ';font-size:' + (size || 15) + 'px;line-height:1">&#9733;</span>';
+    return out;
+  }
+  function avatar(name, photo) {
+    if (photo) return '<img src="' + esc(photo) + '" alt="" style="width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 42px">';
+    var ch = (name || '?').trim().charAt(0).toUpperCase();
+    return '<div style="width:42px;height:42px;border-radius:50%;background:#c8f000;color:#0b0b0b;display:flex;align-items:center;justify-content:center;font:700 17px/1 system-ui,sans-serif;flex:0 0 42px">' + esc(ch) + '</div>';
+  }
+  function when(ts) {
+    if (!ts) return '';
+    try { var d = new Date(ts); return d.toLocaleDateString(isAr() ? 'ar-EG' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); } catch (e) { return ''; }
+  }
+
+  function paint() {
+    if (!host) return;
+    mountedLang = isAr() ? 'ar' : 'en';
+    var total = items.length, sum = 0;
+    items.forEach(function (c) { sum += (Number(c.rating) || 0); });
+    var avg = total ? (sum / total) : 0;
+
+    var html = '';
+    html += '<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px">' +
+      '<div><h2 class="display" style="margin:0 0 6px">' + esc(t('title')) + '</h2>' +
+      '<p style="margin:0;opacity:.72;font-size:14px">' + esc(t('sub')) + '</p></div>' +
+      '<div style="text-align:center;min-width:120px"><div style="font:700 34px/1 system-ui,sans-serif;color:#c8f000">' + (total ? avg.toFixed(1) : '—') + '</div>' +
+      '<div style="margin:4px 0 2px">' + stars(avg, 15) + '</div>' +
+      '<div style="font-size:12px;opacity:.6">' + total + ' ' + esc(t('avg')) + '</div></div></div>';
+
+    html += '<div id="ymCmtList" style="display:flex;flex-direction:column;gap:10px;max-height:380px;overflow-y:auto;padding-right:4px">';
+    if (!total) html += '<div style="opacity:.6;font-size:14px;padding:8px 0">' + esc(t('none')) + '</div>';
+    items.forEach(function (c) {
+      html += '<div style="display:flex;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:12px 14px">' +
+        avatar(c.name, c.photo) +
+        '<div style="flex:1;min-width:0">' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:14px">' + esc(c.name || t('member')) + '</b>' +
+        '<span>' + stars(Number(c.rating) || 0, 13) + '</span>' +
+        '<span style="font-size:11px;opacity:.5">' + esc(when(c.createdAt)) + '</span>' +
+        (me && me.email === 'att645355@gmail.com' ? '<button type="button" data-cdel="' + esc(c.id) + '" title="' + esc(t('del')) + '" style="margin-left:auto;background:none;border:0;color:#ff5a5a;cursor:pointer;font-size:16px;line-height:1">&times;</button>' : '') +
+        '</div><div style="font-size:14px;opacity:.85;margin-top:4px;white-space:pre-wrap;word-break:break-word">' + esc(c.text || '') + '</div>' +
+        '</div></div>';
+    });
+    html += '</div>';
+
+    if (me) {
+      html += '<div style="margin-top:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px">' +
+        '<div style="font-size:12px;opacity:.6;margin-bottom:8px">' + esc(t('yours')) + '</div>' +
+        '<div id="ymStarPick" style="display:flex;gap:6px;margin-bottom:10px;cursor:pointer">';
+      for (var i = 1; i <= 5; i++) html += '<span data-star="' + i + '" style="font-size:26px;line-height:1;color:' + (i <= starVal ? '#c8f000' : 'rgba(255,255,255,.22)') + '">&#9733;</span>';
+      html += '</div>' +
+        '<textarea id="ymCmtText" maxlength="500" placeholder="' + esc(t('ph')) + '" style="width:100%;min-height:76px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:10px;color:inherit;padding:10px;font:inherit;resize:vertical"></textarea>' +
+        '<button type="button" id="ymCmtSend" style="margin-top:10px;background:#c8f000;color:#0b0b0b;border:0;border-radius:10px;padding:11px 20px;font:700 14px/1 system-ui,sans-serif;cursor:pointer">' + esc(t('send')) + '</button>' +
+        '</div>';
+    } else {
+      html += '<div style="margin-top:16px"><button type="button" id="ymCmtSignin" style="background:none;border:1px solid #c8f000;color:#c8f000;border-radius:10px;padding:11px 20px;font:700 14px/1 system-ui,sans-serif;cursor:pointer">' + esc(t('signin')) + '</button></div>';
+    }
+
+    host.innerHTML = html;
+    listEl = document.getElementById('ymCmtList');
+    wire();
+  }
+
+  function wire() {
+    var pick = document.getElementById('ymStarPick');
+    if (pick) pick.addEventListener('click', function (e) {
+      var s = e.target.getAttribute && e.target.getAttribute('data-star');
+      if (!s) return;
+      starVal = Number(s);
+      Array.prototype.forEach.call(pick.children, function (el, i) {
+        el.style.color = (i + 1) <= starVal ? '#c8f000' : 'rgba(255,255,255,.22)';
+      });
+    });
+    var send = document.getElementById('ymCmtSend');
+    if (send) send.onclick = submit;
+    var si = document.getElementById('ymCmtSignin');
+    if (si) si.onclick = function () { if (A().go) A().go('login'); else location.hash = '#/login'; };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-cdel]'), function (b) {
+      b.onclick = function () {
+        if (!confirm(t('confirm'))) return;
+        var db = A().db; if (!db) return;
+        db.collection('comments').doc(b.getAttribute('data-cdel')).delete().catch(function () { if (A().toast) A().toast('Could not delete'); });
+      };
+    });
+  }
+
+  function submit() {
+    var ta = document.getElementById('ymCmtText');
+    var txt = ta ? ta.value.trim() : '';
+    if (!starVal) { if (A().toast) A().toast(t('need')); return; }
+    if (txt.length < 2) { if (A().toast) A().toast(t('needtxt')); return; }
+    var db = A().db, u = A().me;
+    if (!db || !u) return;
+    var name = (u.displayName || (u.email || '').split('@')[0] || 'Member');
+    var btn = document.getElementById('ymCmtSend'); if (btn) { btn.disabled = true; btn.style.opacity = '.6'; }
+    var photo = myPhoto || '';
+    if (!photo) {
+      db.doc('users/' + u.uid).get().then(function (d) { return d.exists ? (d.data().photo || '') : ''; }).catch(function () { return ''; })
+        .then(function (p) { return save(p); });
+    } else save(photo);
+    function save(p) {
+      return db.collection('comments').add({ uid: u.uid, name: name, photo: p, rating: starVal, text: txt, createdAt: Date.now() })
+        .then(function () { starVal = 0; if (A().toast) A().toast(t('thanks')); })
+        .catch(function () { if (A().toast) A().toast('Could not post. Try again.'); })
+        .then(function () { if (btn) { btn.disabled = false; btn.style.opacity = '1'; } });
+    }
+  }
+
+  function mount() {
+    var grid = document.querySelector('.proof-grid');
+    if (!grid || !A().db) return false;
+    grid.style.display = 'block';
+    grid.innerHTML = '<div id="ymCmt"></div>';
+    host = document.getElementById('ymCmt');
+    if (!host) return false;
+    host.innerHTML = '<div style="opacity:.6;font-size:14px">' + esc(t('loading')) + '</div>';
+    me = A().me || null;
+    subscribe();
+    paint();
+    return true;
+  }
+
+  function subscribe() {
+    var db = A().db; if (!db) return;
+    if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
+    try {
+      unsub = db.collection('comments').orderBy('createdAt', 'desc').limit(50).onSnapshot(function (snap) {
+        items = [];
+        snap.forEach(function (d) { var v = d.data() || {}; v.id = d.id; items.push(v); });
+        paint();
+      }, function () { items = []; paint(); });
+    } catch (e) {}
+  }
+
+  function boot() {
+    if (!mount()) {
+      var tries = 0;
+      var iv = setInterval(function () {
+        tries++;
+        if (mount() || tries > 40) clearInterval(iv);
+      }, 500);
+    }
+    setInterval(function () {
+      var lang = isAr() ? 'ar' : 'en';
+      if (mountedLang && lang !== mountedLang) paint();
+      var m = A().me || null;
+      if ((m && m.uid) !== (me && me.uid)) { me = m; if (host) paint(); }
+    }, 900);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
 </body>
 </html>
