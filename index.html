@@ -867,7 +867,23 @@
     .ym-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:400;padding:13px 20px;background:var(--ink);color:var(--acid);font:600 11px var(--mono);letter-spacing:.08em;opacity:0;pointer-events:none;transition:.25s ease}
     .ym-toast.on{opacity:1;transform:translate(-50%,0)}
     .ym-lockbox{max-width:520px;margin:40px auto;padding:30px;border:2px solid var(--ink);text-align:center}
-  </style>
+  
+  .lang-btn{font:inherit;font-size:11px;font-weight:600;letter-spacing:.14em;padding:8px 11px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;line-height:1;border-radius:2px}
+  .lang-btn:hover{opacity:.7}
+  .ym-lang{font:inherit;font-size:10px;letter-spacing:.1em;padding:6px 9px;border:1px solid rgba(12,13,12,.3);background:transparent;cursor:pointer}
+  html[dir="rtl"] body{font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif}
+  html[dir="rtl"] *{letter-spacing:normal !important}
+  html[dir="rtl"] .nav-links,html[dir="rtl"] .nav-inner{direction:rtl}
+  html[dir="rtl"] .ym-plans{direction:rtl}
+  .ym-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 10px}
+  .ym-plan{border:2px solid var(--ink);padding:22px;text-align:center;background:#fff}
+  .ym-plan .ym-h2{margin:0 0 8px}
+  .ym-plan .ym-price{font-size:30px;font-weight:700;margin:14px 0 6px}
+  .ym-plan .ym-price span{font-size:11px;font-weight:500;opacity:.6}
+  .ym-plan .ym-btn{margin-top:12px;width:100%}
+  @media(max-width:820px){.ym-plans{grid-template-columns:1fr}}
+</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="topline" id="topline"></div>
@@ -886,6 +902,7 @@
         <a href="https://www.instagram.com/yousef_magdy6" target="_blank" rel="noopener me" aria-label="Yusuf Magdy on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
         <a href="tel:+201033616765" aria-label="Call Yusuf Magdy on +20 103 361 6765" title="+20 103 361 6765"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.4 5.4l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2Z"/></svg></a>
       </div>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">AR</button>
       <a class="button nav-cta" href="#pricing">Join the standard <span class="button-arrow">↗</span></a>
       <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span></button>
     </div>
@@ -1349,7 +1366,7 @@
     memUnsub = db.doc('members/' + me.uid).onSnapshot(function (d) { mem = d.exists ? d.data() : null; memReady = true; if (S.view === 'account') renderAccount(); }, function () { memReady = true; mem = {}; if (S.view === 'account') renderAccount(); });
   }
 
-  var ROUTES = { join: 1, signup: 1, login: 1, account: 1, admin: 1 };
+  var ROUTES = { join: 1, signup: 1, login: 1, account: 1, admin: 1, plans: 1 };
   var ALIAS = { 'my-plan': 'account', myplan: 'account', plan: 'account', dashboard: 'account', profile: 'account', membership: 'account', subscriptions: 'account',
     site: '', home: '', index: '', start: '', support: '', help: '', contact: '',
     logout: 'logout', signout: 'logout', 'sign-out': 'logout', exit: 'logout' };
@@ -1386,6 +1403,7 @@
     openApp();
     S.view = view; S.bare = false;
     if (view === 'join') renderJoin();
+    else if (view === 'plans') renderPlans();
     else if (view === 'signup') { S.gateMode = 'signup'; renderAuthGate('#/account'); }
     else if (view === 'login') renderLogin();
     else if (view === 'account') renderAccount();
@@ -1406,6 +1424,7 @@
       (me ? '<a href="#/account">' + (isAdmin() ? 'Account' : 'My plan') + '</a>' : '') +
       (isAdmin() ? '<a href="#/admin">Admin</a>' : '') +
       '<a href="#/">' + (me ? 'Site' : 'Back to site') + '</a>' +
+      '<button type="button" class="ym-lang" data-lang="1">AR</button>' +
       (me ? '<button type="button" id="ymOut">Sign out</button>' : '') +
       '</div>');
     $('ymApp').innerHTML = top + '<div class="ym-wrap' + (S.bare ? ' narrow' : '') + '">' + inner + '</div><div class="ym-toast" id="ymToast"></div>';
@@ -1449,7 +1468,7 @@
                         : '<button class="ym-btn ghost sm" id="gtSwap" type="button">I already have an account</button>') +
       '</div><div id="gtMsg"></div></div>';
     shell(head + form);
-    if ($('ymGoogle')) $('ymGoogle').onclick = function () { googleSignIn('#/join?plan=' + S.plan); };
+    if ($('ymGoogle')) $('ymGoogle').onclick = function () { googleSignIn(mode === 'signup' ? '#/plans' : '#/join?plan=' + S.plan); };
     $('gtSwap').onclick = function () { S.gateMode = (mode === 'login' ? 'signup' : 'login'); renderAuthGate(); };
     if ($('gtReset')) $('gtReset').onclick = function () {
       var em = $('gtEmail').value.trim();
@@ -1458,7 +1477,7 @@
     };
     $('gtGo').onclick = function () {
       var em = $('gtEmail').value.trim(), pw = $('gtPass').value;
-      var done = function () { S.gateMode = null; if (nextHash && nextHash.indexOf('/join') === 0) { go(nextHash); } else { go(nextHash || '#/account'); } };
+      var done = function () { S.gateMode = null; if (mode === 'signup') { go('#/plans'); } else { go(nextHash || '#/account'); } };
       if (mode === 'login') auth.signInWithEmailAndPassword(em, pw).then(done).catch(function (e) { $('gtMsg').innerHTML = '<div class="ym-note err">' + esc(fbErr(e)) + '</div>'; });
       else {
         var nm = ($('gtName') || {}).value || '', ph = ($('gtPhone') || {}).value || '';
@@ -1633,6 +1652,19 @@
     if (mem.status === 'active' && (!mem.paidUntil || mem.paidUntil > Date.now())) return true;
     return false;
   }
+  function renderPlans() {
+    var ids = ['foundation', 'performance', 'inner'];
+    shell('<span class="ym-eyebrow">Memberships</span><h1 class="ym-h1">Choose your plan</h1>' +
+      '<p class="ym-sub" style="max-width:520px;margin:0 auto 8px">Pick the level of support you want. Payment comes next, only when you are ready for it.</p>' +
+      '<div class="ym-plans">' + ids.map(function (id) {
+        var pl = PLANS[id];
+        return '<div class="ym-plan"><h3 class="ym-h2">' + esc(pl.name) + '</h3><p class="ym-sub" style="font-size:12px;margin:0">' + esc(pl.blurb) + '</p>' +
+          '<div class="ym-price">' + money(pl.amount) + ' <span>EGP / month</span></div>' +
+          '<a class="ym-btn" href="#/join?plan=' + id + '">Choose this plan</a></div>';
+      }).join('') + '</div>' +
+      '<p class="ym-sub" style="font-size:12px;margin-top:18px">Already subscribed? <a href="#/account" style="text-decoration:underline">Go to your page</a></p>');
+  }
+
   function renderAccount() {
     if (!me) { renderLogin('#/account'); return; }
     if (!memReady) { shell('<span class="ym-eyebrow">Members</span><h1 class="ym-h1">Loading...</h1>'); return; }
@@ -1644,7 +1676,7 @@
     if (!subscribed) {
       shell(head + '<div class="ym-lockbox"><span class="ym-eyebrow">Not subscribed</span><h2 class="ym-h1" style="font-size:28px">You are not subscribed yet</h2>' +
         '<p class="ym-sub" style="margin:0 auto 18px">Pick a plan and send the payment. Your plan, files and diet show up here the moment Yusuf confirms it.</p>' +
-        '<a class="ym-btn" href="#/join?plan=' + (mem && mem.plan ? mem.plan : 'performance') + '">See the plans</a>' +
+        '<a class="ym-btn" href="#/plans">See the plans</a>' +
         '<a class="ym-btn ghost" href="https://wa.me/' + esc(SET.whatsapp || '201033616765') + '?text=' + encodeURIComponent('Hi Yusuf, I want to start training.') + '" target="_blank" rel="noopener" style="margin-top:10px">Message Yusuf</a></div>' + ordersBlock());
       loadOrders(); return;
     }
@@ -2165,5 +2197,55 @@
 })();
 
   </script>
+
+<script>
+(function () {
+  var DICT = {"YUSUF MAGDY — TRAINING, BUILT DIFFERENT": "يوسف مجدي — تدريب بمعايير مختلفة", "Sign in": "تسجيل الدخول", "The method": "الطريقة", "Programs": "البرامج", "Memberships": "الاشتراكات", "Free": "مجاني", "Yusuf's story": "قصة يوسف", "Join the standard": "ابدأ المعيار", "Online coaching / Cairo to everywhere": "تدريب أونلاين / من القاهرة للعالم", "Make your": "خلي", "discipline": "انضباطك", "visible.": "ظاهر.", "A clear online system to build strength, discipline, and visible progress.": "نظام أونلاين واضح يبني القوة والانضباط والتقدم اللي تشوفه بعينك.", "Start training": "ابدأ التدريب", "See the method": "شوف الطريقة", "Built for the committed / 01—365": "مصمّم للملتزمين / ٠١—٣٦٥", "No shortcuts / only standards": "مفيش طرق مختصرة / معايير بس", "Y.M. / 2025": "ي.م / ٢٠٢٥", "Strength that shows": "قوة تبان", "Discipline over mood": "الانضباط قبل المزاج", "The Yusuf Magdy method": "طريقة يوسف مجدي", "Built, not wished for": "مبني، مش أمنيات", "01 / The philosophy": "٠١ / الفلسفة", "Your body is the": "جسمك هو", "receipt.": "الإيصال.", "Training, food, recovery, and mindset moving in one direction.": "تمرين وأكل وراحة وتفكير ماشيين في اتجاه واحد.", "Less guessing.": "تخمين أقل.", "More progress.": "تقدم أكتر.", "A repeatable system. Clear sessions. Weekly targets. Real accountability.": "نظام تقدر تكرره. تمرينات واضحة. أهداف أسبوعية. متابعة حقيقية.", "Pillars that move": "أعمدة تحرّك", "everything forward": "كل حاجة لقدام", "02 / The system": "٠٢ / النظام", "Simple to": "سهل", "start.": "تبدأ.", "Hard to fake.": "صعب تتظاهر بيه.", "Clear training, honest feedback, better results.": "تمرين واضح، رأي صريح، نتايج أحسن.", "Body": "الجسم", "Train with intent.": "اتمرن بهدف.", "Structured sessions that make your effort count, whether you train at home or in a fully equipped gym.": "جلسات منظّمة بتخلي مجهودك يجيب نتيجة، سواء بتتمرن في البيت أو في جيم كامل.", "Fuel": "الوقود", "Eat like results matter.": "كل كأن النتيجة فارقة.", "Flexible nutrition built around your actual life, your goal, and the food you will keep eating after week one.": "تغذية مرنة مبنية على حياتك الحقيقية وهدفك والأكل اللي هتكمل عليه بعد أول أسبوع.", "Mind": "العقل", "Become consistent.": "خليك ثابت.", "Weekly accountability that closes the gap between what you know and what you actually do.": "متابعة أسبوعية تقفل الفرق بين اللي تعرفه واللي بتعمله فعلاً.", "03 / The programs": "٠٣ / البرامج", "Choose your": "اختار", "next level.": "مستواك الجاي.", "Every program is designed around a different starting point. Pick the one that matches the standard you are ready to hold.": "كل برنامج مبني على نقطة بداية مختلفة. اختار اللي يناسب المعيار اللي مستعد تلتزم بيه.", "Build strength": "ابني قوة", "Cut with control": "نشّف بتحكم", "Reset the standard": "ابدأ من جديد بمعيار", "PROGRAM / 01": "برنامج / ٠١", "Build": "ابني", "different.": "بشكل مختلف.", "Strength / Muscle / Performance": "قوة / عضل / أداء", "For the person who wants to get noticeably stronger": "للي عايز يبقى أقوى بشكل واضح", "The strength architecture.": "هندسة القوة.", "A progressive system that takes the guesswork out of building a powerful body. Your numbers move. Your shape follows.": "نظام متدرج بيشيل التخمين من بناء جسم قوي. أرقامك بتتحرك، وشكلك بيمشي وراها.", "Weeks": "أسابيع", "Sessions": "جلسات", "Check-ins / mo": "متابعات / شهر", "Support": "دعم", "Personal training plan": "خطة تمرين شخصية", "Exercise video library": "مكتبة فيديوهات التمرين", "Nutrition direction": "توجيه غذائي", "Weekly progress review": "مراجعة تقدم أسبوعية", "Order this program": "اطلب البرنامج", "PROGRAM / 02": "برنامج / ٠٢", "Cut": "نشّف", "clean.": "بشكل نظيف.", "Definition / Energy / Confidence": "تعريف / طاقة / ثقة", "For the person who wants to reveal the work": "للي عايز يظهر نتيجة شغله", "The definition protocol.": "بروتوكول التعريف.", "Lose fat without losing your strength, your energy, or your social life. A controlled approach built for a result that lasts.": "نزّل دهون من غير ما تخسر قوتك ولا طاقتك ولا حياتك الاجتماعية. طريقة محسوبة بنتيجة بتفضل.", "Goal-specific training": "تمرين مخصوص لهدفك", "Calorie and macro guide": "دليل السعرات والماكروز", "Weekly adjustments": "تعديلات أسبوعية", "Progress tracking": "متابعة التقدم", "PROGRAM / 03": "برنامج / ٠٣", "Reset": "ابدأ من جديد", "fully.": "بالكامل.", "Habits / Momentum / Clarity": "عادات / استمرارية / وضوح", "For the person ready to stop starting over": "للي جاهز يبطّل يبدأ من الأول كل مرة", "The consistency reset.": "إعادة ضبط الاستمرارية.", "Rebuild your routine from the ground up. This is the entry point for momentum, structure, and a standard you can repeat.": "ابني روتينك من الصفر. دي نقطة البداية للاستمرارية والنظام والمعيار اللي تقدر تكرره.", "Foundational workouts": "تمرينات أساسية", "Habit scorecard": "كارت تقييم العادات", "Daily direction": "توجيه يومي", "Accountability check-ins": "متابعات والتزام", "04 / Memberships": "٠٤ / الاشتراكات", "Invest in the": "استثمر في", "standard.": "المعيار.", "Choose your level of support. All plans are built to move you forward, not keep you subscribed.": "اختار مستوى الدعم. كل الخطط مبنية تقدّمك، مش تخلّيك مشترك وخلاص.", "Start here": "ابدأ من هنا", "Foundation": "الأساس", "The direction you need to finally make your training consistent.": "التوجيه اللي محتاجه عشان تمرينك يبقى منتظم أخيرًا.", "EGP / month": "جنيه / شهر", "Personalized training plan": "خطة تمرين مخصصة", "Nutrition starter guide": "دليل تغذية للمبتدئين", "Monthly progress review": "مراجعة تقدم شهرية", "Exercise technique library": "مكتبة تقنية التمرين", "Join this plan": "اشترك في الخطة دي", "Most chosen": "الأكثر اختيارًا", "Performance": "الأداء", "The full system for visible progress and weekly accountability.": "النظام الكامل لتقدم واضح ومتابعة أسبوعية.", "Fully personalized program": "برنامج مخصص بالكامل", "Nutrition plan with adjustments": "خطة تغذية بتعديلات", "Weekly check-in and review": "متابعة ومراجعة أسبوعية", "Direct WhatsApp support": "دعم مباشر على واتساب", "Progress dashboard": "لوحة التقدم", "For the serious": "للجادين", "Inner Circle": "الدائرة الخاصة", "High-touch coaching for a complete transformation with no blind spots.": "تدريب قريب جدًا لتحول كامل بدون نقاط عمياء.", "Everything in Performance": "كل حاجة في الأداء", "Two calls every month": "مكالمتين كل شهر", "Priority WhatsApp access": "أولوية في الواتساب", "Advanced nutrition strategy": "استراتيجية تغذية متقدمة", "Full lifestyle audit": "تقييم شامل لنمط الحياة", "Apply for this plan": "قدّم على الخطة دي", "All plans begin with a quick WhatsApp assessment so the right path is clear from day one.": "كل الخطط بتبدأ بتقييم سريع على واتساب عشان الطريق الصح يبقى واضح من أول يوم.", "Free / Start today": "مجاني / ابدأ النهاردة", "Your first week.": "أول أسبوع ليك.", "Already planned.": "متخطّط بالفعل.", "Download Yusuf's free 7-day training plan. Simple sessions, clear targets, zero excuses.": "حمّل خطة يوسف المجانية لـ٧ أيام. جلسات بسيطة، أهداف واضحة، وصفر أعذار.", "Download free PDF": "حمّل الـPDF المجاني", "Yusuf Magdy": "يوسف مجدي", "7 days / 01": "٧ أيام / ٠١", "The": "", "starter": "البداية", "week.": "أسبوع.", "Free / Take it now": "مجاني / خده دلوقتي", "Free, and": "مجاني، و", "actually useful.": "مفيد فعلاً.", "Guides and plans you can download right now. No account, no payment.": "أدلة وخطط تقدر تحمّلها دلوقتي. بدون حساب، بدون دفع.", "05 / The proof": "٠٥ / الدليل", "Quiet work.": "شغل هادي.", "Loud results.": "نتايج عالية.", "Real people. Real consistency. Real results.": "ناس حقيقية. استمرارية حقيقية. نتايج حقيقية.", "For the first time, I stopped negotiating with myself.": "لأول مرة بطّلت أفاوض نفسي.", "Omar / Performance member": "عمر / عضو الأداء", "The plan fit my life. That is why I finally stayed with it.": "الخطة ناسبت حياتي. عشان كده أخيرًا كملت عليها.", "Khaled / Foundation member": "خالد / عضو الأساس", "My strength changed, but my discipline changed more.": "قوتي اتغيرت، بس انضباطي اتغير أكتر.", "Ahmed / Inner Circle member": "أحمد / عضو الدائرة الخاصة", "06 / Meet Yusuf": "٠٦ / تعرّف على يوسف", "The standard": "المعيار", "starts": "يبدأ", "here.": "من هنا.", "I built this system for people who are tired of temporary motivation. Clear plans, honest feedback, and a stronger identity.": "بنيت النظام ده لناس تعبت من الحماس المؤقت. خطط واضحة، رأي صريح، وهوية أقوى.", "Yusuf Magdy / Coach & Founder": "يوسف مجدي / مدرب ومؤسس", "07 / No confusion": "٠٧ / بدون لبس", "Questions": "أسئلة", "before you": "قبل ما", "start?": "تبدأ؟", "Good. Read the answers, then send the message. The first step should feel clear.": "تمام. اقرأ الإجابات، وبعدها ابعت الرسالة. أول خطوة لازم تكون واضحة.", "Is the coaching fully online?": "التدريب أونلاين بالكامل؟", "Yes. Everything is delivered online through your personalized plan and WhatsApp check-ins. You can train wherever you are, with the equipment you have.": "أيوه. كل حاجة بتوصلك أونلاين من خلال خطتك المخصصة ومتابعة الواتساب. تقدر تتمرن في أي مكان وبأي أدوات متاحة.", "Do I need a gym to start?": "محتاج جيم عشان أبدأ؟", "No. Your program is built around your real environment. Tell Yusuf what equipment you have and the plan will meet you there.": "لأ. برنامجك مبني على بيئتك الحقيقية. قول ليوسف الأدوات اللي عندك والخطة هتتقابل معاك هناك.", "How do I choose the right membership?": "أختار الاشتراك المناسب إزاي؟", "Send a WhatsApp message with your goal, experience, and current routine. Yusuf will point you to the best starting level before you order.": "ابعت رسالة واتساب بهدفك وخبرتك وروتينك الحالي. يوسف هيدلك على أفضل مستوى تبدأ منه قبل ما تطلب.", "When do I receive my plan?": "أستلم خطتي إمتى؟", "After your first WhatsApp assessment, your personalized direction is prepared and sent with clear next steps to get moving immediately.": "بعد أول تقييم على واتساب، اتجاهك المخصص بيتجهز ويتبعتلك مع خطوات واضحة تبدأ بيها فورًا.", "Your next chapter starts with one message.": "فصلك الجاي يبدأ برسالة واحدة.", "Make it": "خليها", "undeniable.": "مش قابلة للنفي.", "Leave your name and goal. We will open WhatsApp with your message ready to send.": "سيب اسمك وهدفك. هنفتح واتساب ورسالتك جاهزة للإرسال.", "Open WhatsApp": "افتح واتساب", "Opening your WhatsApp conversation…": "بنجهّز محادثة الواتساب…", "YM": "ي.م", "Private Training System": "نظام تدريب خاص", "Training for people who are ready to stop waiting and start building.": "تدريب لناس جاهزة تبطّل استنى وتبدأ تبني.", "Explore": "اتصفح", "Connect": "تواصل", "WhatsApp": "واتساب", "Instagram": "إنستجرام", "Start a conversation": "ابدأ محادثة", "Back to top ↑": "لأعلى الصفحة ↑", "© 2026 Yusuf Magdy Training": "© ٢٠٢٦ يوسف مجدي للتدريب", "Built with discipline / Cairo, Egypt": "مبني بانضباط / القاهرة، مصر", "Chat on WhatsApp": "اتكلم على واتساب", "Create account": "إنشاء حساب", "Continue with Google": "المتابعة بجوجل", "Email": "البريد الإلكتروني", "Password": "كلمة السر", "Forgot password": "نسيت كلمة السر", "I already have an account": "عندي حساب بالفعل", "Name": "الاسم", "Phone / WhatsApp": "الموبايل / واتساب", "6+ characters": "٦ أحرف على الأقل", "you@email.com": "بريدك@مثال.com", "Full name": "الاسم الكامل", "01xxxxxxxxx": "٠١xxxxxxxxx", "Your password": "كلمة السر", "Email or password is wrong.": "البريد أو كلمة السر غلط.", "That email already has an account. Sign in instead.": "البريد ده عليه حساب بالفعل. سجّل دخول.", "Password is too short (6 characters minimum).": "كلمة السر قصيرة (٦ أحرف على الأقل).", "That email does not look right.": "البريد ده شكله غلط.", "Too many tries. Wait a minute and try again.": "محاولات كتير. استنى دقيقة وجرب تاني.", "Write your email first, then tap again.": "اكتب بريدك الأول وبعدين دوس تاني.", "Write your email first.": "اكتب بريدك الأول.", "Sent. Check your inbox (and spam) for the reset link.": "اتبعت. شوف بريدك (والسبام) على لينك إعادة التعيين.", "Sent. Check your inbox and spam.": "اتبعت. شوف بريدك والسبام.", "Google sign-in failed. Try email and password.": "تسجيل جوجل فشل. جرب البريد وكلمة السر.", "This domain is not authorised for Google sign-in yet.": "الدومين ده لسه مش مصرّح له بتسجيل جوجل.", "Your browser blocked the Google window. Allow pop-ups and try again.": "المتصفح منع نافذة جوجل. اسمح بالنوافذ المنبثقة وجرب تاني.", "My plan": "خطتي", "Site": "الموقع", "Sign out": "تسجيل خروج", "Account": "الحساب", "Admin": "الأدمن", "Back to site": "رجوع للموقع", "Loading...": "بيحمّل...", "Members": "الأعضاء", "Not subscribed": "غير مشترك", "You are not subscribed yet": "لسه مشتركتش", "Pick a plan and send the payment. Your plan, files and diet show up here the moment Yusuf confirms it.": "اختار خطة وابعت الدفع. خطتك وملفاتك والدايت بيظهروا هنا أول ما يوسف يأكد.", "See the plans": "شوف الخطط", "Message Yusuf": "كلم يوسف", "Plan locked": "الخطة مقفولة", "Payment due": "الدفع مستحق", "Payment overdue": "الدفع متأخر", "Payment pending": "الدفع في الانتظار", "Your files and diet plan are locked until the subscription is paid. Send the payment and Yusuf unlocks them right away.": "ملفاتك وخطة الدايت مقفولين لحد ما الاشتراك يتدفع. ابعت الدفع ويوسف هيفتحهم على طول.", "Pay now": "ادفع دلوقتي", "Active": "نشط", "Renew": "تجديد", "From Yusuf": "من يوسف", "Nothing here yet. Your plan, files and diet show up the moment Yusuf sends them.": "لسه مفيش حاجة. خطتك وملفاتك والدايت بيظهروا أول ما يوسف يبعتهم.", "Your orders": "طلباتك", "No orders yet.": "مفيش طلبات لسه.", "Could not load orders.": "مش قادرين نحمّل الطلبات.", "Could not load your files. Refresh the page.": "مش قادرين نحمّل ملفاتك. اعمل ريفريش للصفحة.", "Paid until": "مدفوع لحد", "No renewal date set": "مفيش تاريخ تجديد", "Your subscription ended": "اشتراكك انتهى", "Order received": "تم استلام الطلب", "You are in the queue.": "إنت في الدور.", "Open file": "افتح الملف", "Diet plan": "خطة دايت", "File": "ملف", "Note": "ملاحظة", "Nothing here yet.": "لسه مفيش حاجة هنا.", "Start your plan": "ابدأ خطتك", "Pick the level of support, transfer the amount, and send the order. Yusuf confirms it and your page unlocks.": "اختار مستوى الدعم، حوّل المبلغ، وابعت الطلب. يوسف يأكده وصفحتك تتفتح.", "01 / Choose your plan": "٠١ / اختار خطتك", "02 / Pay with a wallet": "٠٢ / ادفع بمحفظة", "Number you sent from": "الرقم اللي حوّلت منه", "Transfer screenshot": "صورة التحويل", "Send the order": "ابعت الطلب", "Coupon": "كوبون", "Apply": "تطبيق", "Copy": "نسخ", "Number copied": "تم نسخ الرقم", "Send": "إرسال", "Already a member?": "عضو بالفعل؟", "Choose a plan": "اختار خطة", "Choose this plan": "اختار الخطة دي", "Plans": "الخطط", "See plans": "شوف الخطط", "Direction, plan and monthly review.": "توجيه وخطة ومراجعة شهرية.", "Full system with weekly accountability.": "النظام الكامل بمتابعة أسبوعية.", "High-touch coaching, two calls a month.": "تدريب قريب، مكالمتين كل شهر.", "EGP": "جنيه", "Order": "طلب", "Total": "الإجمالي", "Discount": "الخصم"};
+  var PH = {'you@email.com':'بريدك@مثال.com','Full name':'الاسم الكامل','6+ characters':'٦ أحرف على الأقل','Your password':'كلمة السر','01xxxxxxxxx':'٠١xxxxxxxxx','you@example.com':'بريدك@مثال.com'};
+  var LANG = 'en';
+  try { LANG = localStorage.getItem('ym_lang') || 'en'; } catch (e) {}
+  function walk(root, fn) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(fn);
+  }
+  function apply() {
+    var ar = LANG === 'ar';
+    document.documentElement.lang = ar ? 'ar' : 'en';
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    document.querySelectorAll('.lang-btn, .ym-lang').forEach(function (b) { b.textContent = ar ? 'EN' : 'AR'; });
+    if (!ar) return;
+    walk(document.body, function (node) {
+      var raw = node.nodeValue, key = raw.trim();
+      if (!key || !/[A-Za-z]/.test(key)) return;
+      var ar2 = DICT[key];
+      if (ar2 !== undefined && raw.indexOf(ar2) === -1) node.nodeValue = raw.replace(key, ar2);
+    });
+    document.querySelectorAll('[placeholder]').forEach(function (el) {
+      var v = el.getAttribute('placeholder');
+      if (PH[v]) el.setAttribute('placeholder', PH[v]);
+    });
+  }
+  window.YM_APPLY_LANG = apply;
+  function toggle() {
+    LANG = (LANG === 'ar') ? 'en' : 'ar';
+    try { localStorage.setItem('ym_lang', LANG); } catch (e) {}
+    location.reload();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.lang-btn, .ym-lang') : null;
+    if (t) { e.preventDefault(); toggle(); }
+  }, true);
+  var pending = null;
+  function schedule() { if (pending) clearTimeout(pending); pending = setTimeout(function () { pending = null; apply(); }, 120); }
+  function start() {
+    apply();
+    var mo = new MutationObserver(function () { if (LANG === 'ar') schedule(); });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: false });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+
 </body>
 </html>
