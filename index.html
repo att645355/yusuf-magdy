@@ -1386,6 +1386,7 @@
     document.head.appendChild(s);
   }
 
+  var AUTH_READY = false;
   function start() {
     app = firebase.initializeApp(FB);
     auth = firebase.auth();
@@ -1393,6 +1394,7 @@
     fs = firebase.firestore.FieldValue;
     renderPricing(); loadPlans();
     auth.onAuthStateChanged(function (u) {
+      AUTH_READY = true;
       me = u;
       if (u) setTimeout(function () { loadPlans(); }, 800);
       if (u) loadProfile(); else { prof = null; mem = null; }
@@ -2040,7 +2042,7 @@
     track: track, PLANS: PLANS, money: money, dt: dt, dshort: dshort, esc: esc, toast: toast,
     isAdmin: isAdmin, shell: shell, go: go, S: S, renderAccount: renderAccount, plName: plName, egp: egp,
     renderPricing: renderPricing, loadPlans: loadPlans, get PLAN_LIST() { return PLAN_LIST; },
-    get db() { return db; }, get auth() { return auth; }, get me() { return me; }, get SET() { return SET; }, get fs() { return fs; }
+    get db() { return db; }, get auth() { return auth; }, get me() { return me; }, get authReady() { return AUTH_READY; }, get SET() { return SET; }, get fs() { return fs; }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
@@ -2063,7 +2065,10 @@
   function renderAdmin() {
     var Y = A();
     if (!Y || !Y.db) { return; }
-    if (!Y.me) { location.hash = '#/login'; return; }
+    if (!Y.me) {
+      if (!Y.authReady) { Y.shell('<p class="ym-sub" style="padding:40px 0;text-align:center">Loading…</p>'); return; }
+      location.hash = '#/login'; return;
+    }
     if (!Y.isAdmin()) { Y.shell('<h1 class="ym-h1">Not allowed</h1><p class="ym-sub">This page is for Yusuf\'s admin account.</p><a class="ym-btn ghost" href="#/">Back</a>'); return; }
     var tabs = [['orders', 'Orders'], ['members', 'Members'], ['plans', 'Plans'], ['send', 'Send'], ['files', 'Files'], ['coupons', 'Coupons'], ['stats', 'Stats'], ['settings', 'Settings']];
     Y.shell('<span class="ym-eyebrow">Admin</span><h1 class="ym-h1">Control room</h1>' +
