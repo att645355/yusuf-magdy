@@ -1340,7 +1340,7 @@
       var nm = (ar && x.nameAr) ? x.nameAr : x.name;
       var bl = (ar && x.blurbAr) ? x.blurbAr : x.blurb;
       var bd = (ar && x.badgeAr) ? x.badgeAr : x.badge;
-      return '<article class="price-card reveal' + (x.featured ? ' featured' : '') + '">' +
+      return '<article class="price-card' + (x.featured ? ' featured' : '') + '">' +
         (bd ? '<span class="price-badge">' + esc(bd) + '</span>' : '') +
         '<h3 class="display">' + esc(nm) + '</h3>' +
         '<p>' + esc(bl || '') + '</p>' +
