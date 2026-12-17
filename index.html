@@ -1539,7 +1539,7 @@
     };
     $('gtGo').onclick = function () {
       var em = $('gtEmail').value.trim(), pw = $('gtPass').value;
-      var done = function () { S.gateMode = null; if (mode === 'signup') { go('#/plans'); } else { go(nextHash || '#/account'); } };
+      var done = function () { S.gateMode = null; if (mode === 'signup') { go('#/plans'); } else { postAuthRoute(nextHash); } };
       if (mode === 'login') auth.signInWithEmailAndPassword(em, pw).then(done).catch(function (e) { $('gtMsg').innerHTML = '<div class="ym-note err">' + esc(fbErr(e)) + '</div>'; });
       else {
         var nm = ($('gtName') || {}).value || '', ph = ($('gtPhone') || {}).value || '', ag = ($('gtAge') || {}).value || '';
@@ -1557,6 +1557,19 @@
     if (c.indexOf('too-many-requests') > -1) return 'Too many tries. Wait a minute and try again.';
     return (e && e.message) ? e.message : 'Something went wrong.';
   }
+  function postAuthRoute(fallback) {
+    var u = (auth && auth.currentUser) || me;
+    var dest = fallback || '#/account';
+    S.pending = dest;
+    if (!u) { go(dest); return; }
+    db.doc('users/' + u.uid).get().then(function (d) {
+      var p = d.exists ? d.data() : {};
+      if (!p.phone || !p.age) { go('#/onboard'); return; }
+      S.pending = null;
+      go(dest);
+    }).catch(function () { go(dest); });
+  }
+
   var GOOGLE_BTN = '<button class="ym-google" type="button" id="ymGoogle"><img src="images/google.svg" width="18" height="18" alt=""> Continue with Google</button><div class="ym-or"><i></i><span>or</span><i></i></div>';
 
   function googleSignIn(nextHash) {
@@ -1570,7 +1583,7 @@
         return db.doc('users/' + u.uid).set({ name: (ex && ex.name) || u.displayName || '', email: u.email || '', phone: (ex && ex.phone) || u.phoneNumber || '', createdAt: (ex && ex.createdAt) || Date.now() }, { merge: true }).then(function () {
           prof = { name: (ex && ex.name) || u.displayName || '', email: u.email || '', phone: (ex && ex.phone) || '', age: (ex && ex.age) || '' };
           if (need) { go('#/onboard'); return; }
-          if (S.view === 'join') renderJoin(); else go(nextHash || '#/account');
+          if (S.view === 'join') renderJoin(); else postAuthRoute(nextHash);
         });
       });
     }).catch(function (e) {
@@ -1661,7 +1674,9 @@
         prof = prof || {};
         for (var k in doc) prof[k] = doc[k];
         applyAuthToSite();
-        go('#/account');
+        var back = S.pending || '#/account';
+        S.pending = null;
+        go(back);
       }).catch(function (e) { $('obMsg').innerHTML = '<div class="ym-note err">' + esc(fbErr(e)) + '</div>'; });
     };
   }
