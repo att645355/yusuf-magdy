@@ -1077,32 +1077,7 @@
             <p>Choose your level of support. All plans are built to move you forward, not keep you subscribed.</p>
           </div>
         </div>
-        <div class="pricing-grid">
-          <article class="price-card reveal">
-            <span class="price-badge">Start here</span>
-            <h3 class="display">Foundation</h3>
-            <p>The direction you need to finally make your training consistent.</p>
-            <div class="price"><strong>499</strong><span>EGP / month</span></div>
-            <ul class="price-features"><li>Personalized training plan</li><li>Nutrition starter guide</li><li>Monthly progress review</li><li>Exercise technique library</li></ul>
-            <a class="button button-outline order-button" href="#/join?plan=foundation">Join this plan <span class="button-arrow">↗</span></a>
-          </article>
-          <article class="price-card featured reveal">
-            <span class="price-badge">Most chosen</span>
-            <h3 class="display">Performance</h3>
-            <p>The full system for visible progress and weekly accountability.</p>
-            <div class="price"><strong>899</strong><span>EGP / month</span></div>
-            <ul class="price-features"><li>Fully personalized program</li><li>Nutrition plan with adjustments</li><li>Weekly check-in and review</li><li>Direct WhatsApp support</li><li>Progress dashboard</li></ul>
-            <a class="button button-dark order-button" href="#/join?plan=performance">Join this plan <span class="button-arrow">↗</span></a>
-          </article>
-          <article class="price-card reveal">
-            <span class="price-badge">For the serious</span>
-            <h3 class="display">Inner Circle</h3>
-            <p>High-touch coaching for a complete transformation with no blind spots.</p>
-            <div class="price"><strong>1,499</strong><span>EGP / month</span></div>
-            <ul class="price-features"><li>Everything in Performance</li><li>Two calls every month</li><li>Priority WhatsApp access</li><li>Advanced nutrition strategy</li><li>Full lifestyle audit</li></ul>
-            <a class="button button-outline order-button" href="#/join?plan=inner">Apply for this plan <span class="button-arrow">↗</span></a>
-          </article>
-        </div>
+        <div class="pricing-grid" id="pricingGrid"></div>
         <p class="pricing-note">All plans begin with a quick WhatsApp assessment so the right path is clear from day one.</p>
       </div>
     </section>
@@ -1315,10 +1290,50 @@
   var ADMIN = 'att645355@gmail.com';
   var ADMINS = ['att645355@gmail.com', 'admin@yusufmagdy.com'];
   var PLANS = {
-    foundation: { name: 'Foundation', amount: 499, blurb: 'Direction, plan and monthly review.' },
-    performance: { name: 'Performance', amount: 899, blurb: 'Full system with weekly accountability.' },
-    inner: { name: 'Inner Circle', amount: 1499, blurb: 'High-touch coaching, two calls a month.' }
+    foundation: { name: 'Foundation', nameAr: 'الأساس', amount: 499, blurb: 'Direction, plan and monthly review.', blurbAr: 'توجيه وخطة ومراجعة شهرية.', badge: 'Start here', badgeAr: 'ابدأ من هنا', features: ['Personalized training plan', 'Nutrition starter guide', 'Monthly progress review', 'Exercise technique library'], featuresAr: ['خطة تمرين مخصصة', 'دليل تغذية للمبتدئين', 'مراجعة تقدم شهرية', 'مكتبة تقنية التمرين'], order: 1, months: 1, featured: false },
+    performance: { name: 'Performance', nameAr: 'الأداء', amount: 899, blurb: 'Full system with weekly accountability.', blurbAr: 'النظام الكامل لتقدم واضح ومتابعة أسبوعية.', badge: 'Most chosen', badgeAr: 'الأكثر اختيارًا', features: ['Fully personalized program', 'Nutrition plan with adjustments', 'Weekly check-in and review', 'Direct WhatsApp support', 'Progress dashboard'], featuresAr: ['برنامج مخصص بالكامل', 'خطة تغذية بتعديلات', 'متابعة ومراجعة أسبوعية', 'دعم مباشر على واتساب', 'لوحة التقدم'], order: 2, months: 1, featured: true },
+    inner: { name: 'Inner Circle', nameAr: 'الدائرة الخاصة', amount: 1499, blurb: 'High-touch coaching, two calls a month.', blurbAr: 'تدريب قريب جدًا، مكالمتين كل شهر.', badge: 'For the serious', badgeAr: 'للجادين', features: ['Everything in Performance', 'Two calls every month', 'Priority WhatsApp access', 'Advanced nutrition strategy', 'Full lifestyle audit'], featuresAr: ['كل حاجة في الأداء', 'مكالمتين كل شهر', 'أولوية في الواتساب', 'استراتيجية تغذية متقدمة', 'تقييم شامل لنمط الحياة'], order: 3, months: 1, featured: false }
   };
+  var PLAN_LIST = Object.keys(PLANS).map(function (k) { var x = PLANS[k]; x.id = k; return x; });
+  function setPlans(list) {
+    if (!list || !list.length) return;
+    var map = {};
+    list.forEach(function (x) { map[x.id] = x; });
+    Object.keys(PLANS).forEach(function (k) { if (!map[k]) delete PLANS[k]; });
+    list.forEach(function (x) { PLANS[x.id] = { name: x.name, nameAr: x.nameAr, amount: Number(x.amount) || 0, blurb: x.blurb, blurbAr: x.blurbAr, months: Number(x.months) || 1 }; });
+    PLAN_LIST = list.slice();
+  }
+  function loadPlans() {
+    if (!db) return Promise.resolve();
+    return db.collection('plans').get().then(function (qs) {
+      if (qs.empty) return;
+      var list = [];
+      qs.forEach(function (d) { var x = d.data() || {}; x.id = d.id; list.push(x); });
+      list.sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
+      setPlans(list);
+      renderPricing();
+    }).catch(function () {});
+  }
+  function renderPricing() {
+    var grid = document.getElementById('pricingGrid');
+    if (!grid) return;
+    var ar = isAr();
+    var list = PLAN_LIST.filter(function (x) { return !x.archived; }).sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
+    grid.innerHTML = list.map(function (x) {
+      var feat = (ar && x.featuresAr && x.featuresAr.length ? x.featuresAr : x.features) || [];
+      var nm = (ar && x.nameAr) ? x.nameAr : x.name;
+      var bl = (ar && x.blurbAr) ? x.blurbAr : x.blurb;
+      var bd = (ar && x.badgeAr) ? x.badgeAr : x.badge;
+      return '<article class="price-card reveal' + (x.featured ? ' featured' : '') + '">' +
+        (bd ? '<span class="price-badge">' + esc(bd) + '</span>' : '') +
+        '<h3 class="display">' + esc(nm) + '</h3>' +
+        '<p>' + esc(bl || '') + '</p>' +
+        '<div class="price"><strong>' + money(x.amount) + '</strong><span>' + (ar ? 'جنيه / شهر' : 'EGP / month') + '</span></div>' +
+        '<ul class="price-features">' + feat.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+        '<a class="button ' + (x.featured ? 'button-dark' : 'button-outline') + ' order-button" href="#/join?plan=' + encodeURIComponent(x.id) + '">' +
+        (ar ? 'اشترك في الخطة دي' : 'Join this plan') + ' <span class="button-arrow">↗</span></a></article>';
+    }).join('');
+  }
   var app, auth, db, fs, me = null, prof = null, mem = null, memReady = false, memUnsub = null, SET = {};
   var S = { plan: 'performance', wallet: null, coupon: null, view: '', tab: 'orders', busy: false };
   var autoLanded = false;
@@ -1359,6 +1374,7 @@
     auth = firebase.auth();
     db = firebase.firestore();
     fs = firebase.firestore.FieldValue;
+    renderPricing(); loadPlans();
     auth.onAuthStateChanged(function (u) {
       me = u;
       if (u) loadProfile(); else { prof = null; mem = null; }
@@ -1479,16 +1495,19 @@
     var mode = S.gateMode || 'login';
     var head = '<h1 class="ym-h1">' + (mode === 'login' ? 'Sign in' : 'Create account') + '</h1>';
     var form = '<div class="ym-card">' + GOOGLE_BTN +
+      (mode === 'signup' ? '<div class="ym-field"><label>Profile photo</label>' + photoPickerHtml() + '</div>' : '') +
       (mode === 'signup' ? '<div class="ym-field"><label>Name</label><input class="ym-input" id="gtName" placeholder="Full name"></div>' : '') +
       '<div class="ym-field"><label>Email</label><input class="ym-input" id="gtEmail" type="email" placeholder="you@email.com"></div>' +
       '<div class="ym-field"><label>Password</label><input class="ym-input" id="gtPass" type="password" placeholder="6+ characters"></div>' +
       (mode === 'signup' ? '<div class="ym-field"><label>Phone / WhatsApp</label><input class="ym-input" id="gtPhone" placeholder="01xxxxxxxxx"></div>' : '') +
+      (mode === 'signup' ? '<div class="ym-field"><label>Age</label><input class="ym-input" id="gtAge" type="number" min="10" max="99" placeholder="18"></div>' : '') +
       '<button class="ym-btn" id="gtGo" type="button">' + (mode === 'login' ? 'Sign in' : 'Create account') + '</button>' +
       '<div class="ym-row" style="margin-top:12px;justify-content:space-between">' +
       (mode === 'login' ? '<button class="ym-btn ghost sm" id="gtReset" type="button">Forgot password</button><button class="ym-btn ghost sm" id="gtSwap" type="button">Create account</button>'
                         : '<button class="ym-btn ghost sm" id="gtSwap" type="button">I already have an account</button>') +
       '</div><div id="gtMsg"></div></div>';
     shell(head + form);
+    if (mode === 'signup') wirePhotoPicker();
     if ($('ymGoogle')) $('ymGoogle').onclick = function () { googleSignIn(mode === 'signup' ? '#/plans' : '#/join?plan=' + S.plan); };
     $('gtSwap').onclick = function () { S.gateMode = (mode === 'login' ? 'signup' : 'login'); renderAuthGate(); };
     if ($('gtReset')) $('gtReset').onclick = function () {
@@ -1501,8 +1520,8 @@
       var done = function () { S.gateMode = null; if (mode === 'signup') { go('#/plans'); } else { go(nextHash || '#/account'); } };
       if (mode === 'login') auth.signInWithEmailAndPassword(em, pw).then(done).catch(function (e) { $('gtMsg').innerHTML = '<div class="ym-note err">' + esc(fbErr(e)) + '</div>'; });
       else {
-        var nm = ($('gtName') || {}).value || '', ph = ($('gtPhone') || {}).value || '';
-        signUpAndContinue(nm.trim(), em, pw, ph.trim()).then(done).catch(function (e) { $('gtMsg').innerHTML = '<div class="ym-note err">' + esc(fbErr(e)) + '</div>'; });
+        var nm = ($('gtName') || {}).value || '', ph = ($('gtPhone') || {}).value || '', ag = ($('gtAge') || {}).value || '';
+        signUpAndContinue(nm.trim(), em, pw, ph.trim(), SIGNUP_PHOTO, ag).then(done).catch(function (e) { $('gtMsg').innerHTML = '<div class="ym-note err">' + esc(fbErr(e)) + '</div>'; });
       }
     };
   }
@@ -1538,10 +1557,51 @@
     });
   }
 
-  function signUpAndContinue(name, email, pass, phone) {
+  var SIGNUP_PHOTO = '';
+  function photoPickerHtml() {
+    var inner = SIGNUP_PHOTO
+      ? '<img src="' + SIGNUP_PHOTO + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block">'
+      : '<span style="font:700 26px/1 system-ui,sans-serif;color:#0b0b0b">+</span>';
+    return '<div class="ym-row" style="gap:14px;align-items:center">' +
+      '<button type="button" id="ppBtn" aria-label="Add profile photo" style="width:84px;height:84px;border-radius:50%;border:2px solid #c8f000;background:' + (SIGNUP_PHOTO ? '#0b0b0b' : '#c8f000') + ';overflow:hidden;padding:0;cursor:pointer;flex:0 0 84px">' + inner + '</button>' +
+      '<div class="meta" style="font-size:12px;line-height:1.5">Tap the circle to add a photo.<br>No photo? We show your first letter.</div>' +
+      '<input type="file" id="ppFile" accept="image/*" style="display:none"></div>';
+  }
+  function wirePhotoPicker() {
+    var btn = $('ppBtn'), file = $('ppFile');
+    if (!btn || !file) return;
+    btn.onclick = function () { file.click(); };
+    file.onchange = function () {
+      var f = file.files && file.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        var im = new Image();
+        im.onload = function () {
+          try {
+            var SZ = 160, c = document.createElement('canvas'); c.width = SZ; c.height = SZ;
+            var side = Math.min(im.width, im.height);
+            var sx = (im.width - side) / 2, sy = Math.min((im.height - side) / 2, im.height * 0.12);
+            c.getContext('2d').drawImage(im, sx, sy, side, side, 0, 0, SZ, SZ);
+            SIGNUP_PHOTO = c.toDataURL('image/jpeg', 0.82);
+            btn.style.background = '#0b0b0b';
+            btn.innerHTML = '<img src="' + SIGNUP_PHOTO + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block">';
+          } catch (e) {}
+        };
+        im.onerror = function () {};
+        im.src = r.result;
+      };
+      r.readAsDataURL(f);
+    };
+  }
+
+  function signUpAndContinue(name, email, pass, phone, photo, age) {
     return auth.createUserWithEmailAndPassword(email, pass).then(function (cred) {
       var u = cred.user;
-      return db.doc('users/' + u.uid).set({ name: name, email: email, phone: phone || '', createdAt: Date.now() }, { merge: true }).then(function () { prof = { name: name, email: email, phone: phone }; return u; });
+      var doc = { name: name, email: email, phone: phone || '', createdAt: Date.now() };
+      if (photo) doc.photo = photo;
+      if (age) doc.age = Number(age);
+      return db.doc('users/' + u.uid).set(doc, { merge: true }).then(function () { prof = { name: name, email: email, phone: phone }; return u; });
     });
   }
 
@@ -1556,7 +1616,7 @@
 
   function renderJoin() {
     if (!me) { renderAuthGate(); return; }
-    var p = PLANS[S.plan] || PLANS.performance;
+    var p = PLANS[S.plan] || PLANS[Object.keys(PLANS)[0]];
     var wallets = SET.wallets || [];
     var wsel = wallets.filter(function (w) { return w.id === S.wallet; })[0] || wallets[0] || null;
     var number = wsel ? (wsel.number || '') : '';
@@ -1919,6 +1979,7 @@
   window.YM = {
     track: track, PLANS: PLANS, money: money, dt: dt, dshort: dshort, esc: esc, toast: toast,
     isAdmin: isAdmin, shell: shell, go: go, S: S, renderAccount: renderAccount, plName: plName, egp: egp,
+    renderPricing: renderPricing, loadPlans: loadPlans, get PLAN_LIST() { return PLAN_LIST; },
     get db() { return db; }, get auth() { return auth; }, get me() { return me; }, get SET() { return SET; }, get fs() { return fs; }
   };
 
@@ -1944,7 +2005,7 @@
     if (!Y || !Y.db) { return; }
     if (!Y.me) { location.hash = '#/login'; return; }
     if (!Y.isAdmin()) { Y.shell('<h1 class="ym-h1">Not allowed</h1><p class="ym-sub">This page is for Yusuf\'s admin account.</p><a class="ym-btn ghost" href="#/">Back</a>'); return; }
-    var tabs = [['orders', 'Orders'], ['members', 'Members'], ['send', 'Send'], ['files', 'Files'], ['coupons', 'Coupons'], ['stats', 'Stats'], ['settings', 'Settings']];
+    var tabs = [['orders', 'Orders'], ['members', 'Members'], ['plans', 'Plans'], ['send', 'Send'], ['files', 'Files'], ['coupons', 'Coupons'], ['stats', 'Stats'], ['settings', 'Settings']];
     Y.shell('<span class="ym-eyebrow">Admin</span><h1 class="ym-h1">Control room</h1>' +
       '<div class="ym-tabs">' + tabs.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" class="' + (TAB === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div><div id="ymPane"></div>');
     Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) {
@@ -1953,6 +2014,7 @@
     if (TAB === 'orders') paneOrders();
     else if (TAB === 'members') paneMembers();
     else if (TAB === 'send') paneSend();
+    else if (TAB === 'plans') panePlans();
     else if (TAB === 'files') paneFiles();
     else if (TAB === 'coupons') paneCoupons();
     else if (TAB === 'stats') paneStats();
@@ -2137,6 +2199,95 @@
   }
 
   /* ---- coupons ---- */
+  var PLAN_EDIT = null;
+  function planForm(x) {
+    x = x || {};
+    function f(id, label, val, type, extra) {
+      return '<div class="ym-field"><label>' + label + '</label><input class="ym-input" id="' + id + '" type="' + (type || 'text') + '" value="' + esc(val == null ? '' : String(val)) + '" ' + (extra || '') + '></div>';
+    }
+    return '<div class="ym-field"><label>Plan id (letters, no spaces)</label><input class="ym-input" id="plId" value="' + esc(x.id || '') + '" ' + (x.id ? 'disabled' : '') + ' placeholder="foundation"></div>' +
+      f('plName', 'Name (English)', x.name) + f('plNameAr', 'Name (Arabic)', x.nameAr) +
+      f('plAmount', 'Price (EGP)', x.amount, 'number') + f('plMonths', 'Months per payment', x.months || 1, 'number') + f('plOrder', 'Display order', x.order || 1, 'number') +
+      f('plBlurb', 'Short line (English)', x.blurb) + f('plBlurbAr', 'Short line (Arabic)', x.blurbAr) +
+      f('plBadge', 'Badge (English)', x.badge) + f('plBadgeAr', 'Badge (Arabic)', x.badgeAr) +
+      '<div class="ym-field"><label>Features (English, one per line)</label><textarea class="ym-input" id="plFeat" rows="5" style="height:auto">' + esc((x.features || []).join('\n')) + '</textarea></div>' +
+      '<div class="ym-field"><label>Features (Arabic, one per line)</label><textarea class="ym-input" id="plFeatAr" rows="5" style="height:auto">' + esc((x.featuresAr || []).join('\n')) + '</textarea></div>' +
+      '<label class="ym-row" style="gap:8px;align-items:center;margin:6px 0 12px"><input type="checkbox" id="plFeatd" ' + (x.featured ? 'checked' : '') + '> <span>Featured (highlighted card)</span></label>' +
+      '<div class="ym-row"><button class="ym-btn" id="plSave" type="button">' + (x.id ? 'Save changes' : 'Create plan') + '</button>' +
+      (x.id ? '<button class="ym-btn ghost" id="plCancel" type="button">Cancel</button>' : '') + '</div><div id="plMsg"></div>';
+  }
+
+  function panePlans() {
+    var db = A().db;
+    $('ymPane').innerHTML = '<div class="ym-card"><span class="ym-eyebrow">' + (PLAN_EDIT ? 'Edit plan' : 'New plan') + '</span>' + planForm(PLAN_EDIT) + '</div><div id="plList" class="ym-list"><div class="ym-item"><p>Loading plans...</p></div></div>';
+    var cancel = $('plCancel');
+    if (cancel) cancel.onclick = function () { PLAN_EDIT = null; panePlans(); };
+    $('plSave').onclick = function () {
+      var id = (PLAN_EDIT && PLAN_EDIT.id) || ($('plId').value || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+      var name = $('plName').value.trim();
+      var amount = Number($('plAmount').value);
+      if (!id || !name || !amount) { $('plMsg').innerHTML = '<div class="ym-note err">Id, name and price are required.</div>'; return; }
+      function lines(v) { return v.split('\n').map(function (t) { return t.trim(); }).filter(function (t) { return t; }); }
+      var doc = {
+        name: name, nameAr: $('plNameAr').value.trim(), amount: amount,
+        months: Number($('plMonths').value) || 1, order: Number($('plOrder').value) || 1,
+        blurb: $('plBlurb').value.trim(), blurbAr: $('plBlurbAr').value.trim(),
+        badge: $('plBadge').value.trim(), badgeAr: $('plBadgeAr').value.trim(),
+        features: lines($('plFeat').value), featuresAr: lines($('plFeatAr').value),
+        featured: $('plFeatd').checked, archived: (PLAN_EDIT && PLAN_EDIT.archived) || false,
+        updatedAt: Date.now()
+      };
+      db.collection('plans').doc(id).set(doc, { merge: true }).then(function () {
+        PLAN_EDIT = null;
+        if (A().loadPlans) A().loadPlans();
+        A().toast('Plan saved');
+        panePlans();
+      }).catch(function (e) { $('plMsg').innerHTML = '<div class="ym-note err">' + esc(e.message || 'Could not save') + '</div>'; });
+    };
+    listPlans();
+  }
+
+  function listPlans() {
+    var db = A().db;
+    db.collection('plans').get().then(function (qs) {
+      var rows = [];
+      qs.forEach(function (d) { var x = d.data() || {}; x.id = d.id; rows.push(x); });
+      rows.sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
+      var box = $('plList');
+      if (!box) return;
+      if (!rows.length) { box.innerHTML = '<div class="ym-item"><p>No plans in Firestore yet. The site is showing the built-in three plans. Create one above to take over.</p></div>'; return; }
+      box.innerHTML = rows.map(function (x) {
+        return '<div class="ym-item"><div class="ym-row" style="justify-content:space-between"><b>' + esc(x.name || x.id) + '</b>' +
+          '<span class="ym-tag ' + (x.archived ? 'bad' : 'ok') + '">' + (x.archived ? 'archived' : 'live') + '</span></div>' +
+          '<div class="meta">' + esc(x.id) + ' - ' + money(x.amount) + ' EGP - order ' + (x.order || 0) + (x.featured ? ' - featured' : '') + '</div>' +
+          '<div class="ym-row" style="margin-top:10px"><button class="ym-btn sm" data-pedit="' + esc(x.id) + '">Edit</button>' +
+          '<button class="ym-btn ghost sm" data-pdel="' + esc(x.id) + '">Delete</button></div></div>';
+      }).join('');
+      Array.prototype.forEach.call(box.querySelectorAll('[data-pedit]'), function (b) {
+        b.onclick = function () {
+          var id = b.getAttribute('data-pedit');
+          PLAN_EDIT = rows.filter(function (x) { return x.id === id; })[0] || null;
+          panePlans();
+        };
+      });
+      Array.prototype.forEach.call(box.querySelectorAll('[data-pdel]'), function (b) {
+        b.onclick = function () {
+          var id = b.getAttribute('data-pdel');
+          if (!confirm('Delete plan "' + id + '"? If members are on it, it will be archived instead.')) return;
+          db.collection('members').where('plan', '==', id).get().then(function (ms) {
+            if (ms.size > 0) {
+              return db.collection('plans').doc(id).set({ archived: true }, { merge: true }).then(function () { A().toast('Plan archived (' + ms.size + ' member(s) on it)'); });
+            }
+            return db.collection('plans').doc(id).delete().then(function () { A().toast('Plan deleted'); });
+          }).then(function () {
+            if (A().loadPlans) A().loadPlans();
+            panePlans();
+          }).catch(function (e) { A().toast('Could not delete: ' + (e.message || '')); });
+        };
+      });
+    }).catch(function () { var box = $('plList'); if (box) box.innerHTML = '<div class="ym-item"><p>Could not load plans.</p></div>'; });
+  }
+
   function paneCoupons() {
     var db = A().db;
     $('ymPane').innerHTML = '<div class="ym-card"><span class="ym-eyebrow">New coupon</span>' +
