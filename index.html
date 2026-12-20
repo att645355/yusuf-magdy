@@ -1289,7 +1289,7 @@
   'use strict';
   var FB = { apiKey: "AIzaSyCpkbDCEsKcSwdV5gIb0UgipqXzyToY-q0", authDomain: "yusuf-magdy.firebaseapp.com", projectId: "yusuf-magdy", storageBucket: "yusuf-magdy.firebasestorage.app", messagingSenderId: "944566753531", appId: "1:944566753531:web:0be086059efddccb29f85e" };
   var ADMIN = 'att645355@gmail.com';
-  var ADMINS = ['att645355@gmail.com', 'admin@yusufmagdy.com'];
+  var ADMINS = ['att645355@gmail.com', 'admin@yusufmagdy.com', 'admin@yusufmagdy.app'];
   var PLANS = {
     foundation: { name: 'Foundation', nameAr: 'الأساس', amount: 499, blurb: 'Direction, plan and monthly review.', blurbAr: 'توجيه وخطة ومراجعة شهرية.', badge: 'Start here', badgeAr: 'ابدأ من هنا', features: ['Personalized training plan', 'Nutrition starter guide', 'Monthly progress review', 'Exercise technique library'], featuresAr: ['خطة تمرين مخصصة', 'دليل تغذية للمبتدئين', 'مراجعة تقدم شهرية', 'مكتبة تقنية التمرين'], order: 1, months: 1, featured: false },
     performance: { name: 'Performance', nameAr: 'الأداء', amount: 899, blurb: 'Full system with weekly accountability.', blurbAr: 'النظام الكامل لتقدم واضح ومتابعة أسبوعية.', badge: 'Most chosen', badgeAr: 'الأكثر اختيارًا', features: ['Fully personalized program', 'Nutrition plan with adjustments', 'Weekly check-in and review', 'Direct WhatsApp support', 'Progress dashboard'], featuresAr: ['برنامج مخصص بالكامل', 'خطة تغذية بتعديلات', 'متابعة ومراجعة أسبوعية', 'دعم مباشر على واتساب', 'لوحة التقدم'], order: 2, months: 1, featured: true },
@@ -2699,7 +2699,7 @@
         '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:14px">' + esc(c.name || t('member')) + '</b>' +
         '<span>' + stars(Number(c.rating) || 0, 13) + '</span>' +
         '<span style="font-size:11px;opacity:.5">' + esc(when(c.createdAt)) + '</span>' +
-        (me && (me.email === 'att645355@gmail.com' || me.email === 'admin@yusufmagdy.com') ? '<button type="button" data-cdel="' + esc(c.id) + '" title="' + esc(t('del')) + '" style="margin-left:auto;background:none;border:0;color:#ff5a5a;cursor:pointer;font-size:16px;line-height:1">&times;</button>' : '') +
+        (me && A().isAdmin() ? '<button type="button" data-cdel="' + esc(c.id) + '" title="' + esc(t('del')) + '" style="margin-left:auto;background:none;border:0;color:#ff5a5a;cursor:pointer;font-size:16px;line-height:1">&times;</button>' : '') +
         '</div><div style="font-size:14px;opacity:.85;margin-top:4px;white-space:pre-wrap;word-break:break-word">' + esc(c.text || '') + '</div>' +
         '</div></div>';
     });
